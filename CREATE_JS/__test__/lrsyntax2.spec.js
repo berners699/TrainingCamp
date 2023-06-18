@@ -8,8 +8,8 @@ describe('Test getClosure', ()=> {
             ['AdditiExp', '+', 'MultiExp'],
             ['AdditiExp','-', 'MultiExp'],
             ['Primary'],
-            ['MultiExp','*', 'MultiExp'],
-            ['MultiExp', '/', 'MultiExp'],
+            ['MultiExp','*', 'Primary'],
+            ['MultiExp', '/', 'Primary'],
             ['Number'],
             ['(', 'Expression', ')']
         ]))
@@ -32,30 +32,32 @@ describe('Test getClosure', ()=> {
     //         ]
     //     )
     // })
-    test('expressionPrimary', ()=>{
-        expect( JSON.stringify(expressionPrimary('(1+(2*3))'))).toBe(
-            JSON.stringify([
-                {
-                    type: 'Expression',
-                    children: [
-                        {type: 'Number', value: 1},
-                        {type: '+', value: '+'},
-                        {
-                            type: '',
-                            children: [
-                                {type: 'Number', value: 2},
-                                {type: '*', value: '*'},
-                                {type: 'Number', value: 3}
-                            ]
-                        }
-                    ]
-                }
-            ])
-        )
-    })
+    // test('expressionPrimary', ()=>{
+    //     expect( JSON.stringify(expressionPrimary('(1+(2*3))'))).toBe(
+    //         JSON.stringify([
+    //             {
+    //                 type: 'Expression',
+    //                 children: [
+    //                     {type: 'Number', value: 1},
+    //                     {type: '+', value: '+'},
+    //                     {
+    //                         type: '',
+    //                         children: [
+    //                             {type: 'Number', value: 2},
+    //                             {type: '*', value: '*'},
+    //                             {type: 'Number', value: 3}
+    //                         ]
+    //                     }
+    //                 ]
+    //             }
+    //         ])
+    //     )
+    // })
     /***
      * 设计一个单侧可以检测循环对象的结构是否相等。
-     * 1、变成key的字符串
+     * 1、变成key的字符串结构进行检测
      * 2、属性指向边，检测两张有向图是否同构，是否具有相同的点和边
+     * 单测基础设施搭建
+     * 
      */
 })

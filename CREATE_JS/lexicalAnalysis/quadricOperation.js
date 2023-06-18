@@ -1,6 +1,15 @@
 // 四则运算 加、减、乘、除
 // 数字 和 符号当作非终结符（nonterminalSymbol）
-// 基于产生式进行语法分析
+// 基于产生式, ll 进行语法分析
+/**
+ * 编译原理的术语
+ * reduce: 把好几项聚合起来,归约。
+ * shift: 处理list每个字符是什么，移入。
+ * closure
+ * LL 语法分析: 从左到右移入，从左到右归约。
+ * LR 语法分析：从左到右移入，从右到左归约。用栈数据结构
+ * 
+*/
 
 /***
  * BNF 产生式,巴克斯诺尔范式
@@ -66,29 +75,39 @@
  * ----------------------------------------------------------------------------
  * **/
 
-let reg = /(?<number>[1-9][0-9]{0,}(\.[0-9]+){0,1}|0\.[0-9]{1,}|0)|(?<operator>\+|\-|\*|\/)|(?<primary>\(|\))/g;
-let str = "1+(2-3)*4/6";
-let r = null,
-  list = [];
-const operatorMap = {};
-while ((r = reg.exec(str))) {
-  let {0: value} = r;
-  let {number, primary, bracket} = r.groups;
-  //console.log(r)
-  //console.log('---r.groups---',r.groups)
+const wordAnalysis = (str)=>{
+  let reg = /(?<number>[1-9][0-9]{0,}(\.[0-9]+){0,1}|0\.[0-9]{1,}|0)|(?<operator>\+|\-|\*|\/)|(?<primary>\(|\))/g;
+  //let str = "1+(2-3)*4/6";
+  let r = null,
+    list = [];
+  // 正则进行词法分析，
+  while ((r = reg.exec(str))) {
+    let {0: value} = r;
+    let {number, primary, operator} = r.groups;
+    //console.log(r)
+    //console.log('---r.groups---',r.groups)
+    list.push({
+      value,
+      //type: value
+      type: (number && 'number') || value
+    });
+  }
+
   list.push({
-    value,
-    type: value
-    //type: (number && 'number') || (primary && 'primary') || (bracket && 'bracket')
+    type: "EOF",
   });
+  expressionParser(list)
+  console.log(JSON.stringify(list, null, 4));
+  return list;
 }
 
-list.push({
-  type: "EOF",
-});
+wordAnalysis("1+(2-3)*4/6")
+// additive执行前，list是所有的token
 //additive(list);
+// additive执行后，list是构建的语法分析树
 
-console.log(JSON.stringify(list, null, 4));
+
+//console.log(JSON.stringify(list, null, 4));
 
 // 把树状结构遍历成表达式字符串
 function pick(obj) {
@@ -102,9 +121,10 @@ function pick(obj) {
 
 // 加减二合一
 // <AdditiveExpression> ::= 
-// 1、<MultiplicationExpression> | 
-// 2、<AdditiveExpression> '+' <MultiplicationExpression> | 
-// 3、<AdditiveExpression> '-' <MultiplicationExpression>
+// 1、<MultiplicationExpression> | addi
+// 2、<AdditiveExpression> '+' <MultiplicationExpression> | addi
+// 3、<AdditiveExpression> '-' <MultiplicationExpression> addi
+// additive能合的前提，首项是multiplicative
 function additive(list) {
   if (list[0].type === "number") {
     multiplicative(list);
@@ -120,7 +140,7 @@ function additive(list) {
     if (list[1].type === "EOF") {
       return;
     } else {
-      // 三合一
+      // 三合一,
       let children = list.splice(0, 2); //拿出前两个
       multiplicative(list); //执行完的第3个就出来了
       children.push(list.shift());
@@ -134,6 +154,14 @@ function additive(list) {
     }
   }
 }
+
+/**
+ * <MultiplicationExpression> ::=
+ * <MultiplicationExpression> '/' <Primary> | mult
+ * <MultiplicationExpression> '*' <Primary> | mult
+ * <Primary> | mult
+ * 
+*/
 
 // 乘除法
 function multiplicative(list) {
@@ -163,14 +191,6 @@ function multiplicative(list) {
 }
 
 /* 
- * <Expression> ::=
- * <AdditiveExpression> <EOF> expression
- * <AdditiveExpression> '+' <MultiplicationExpression> | addi
- * <AdditiveExpression> '-' <MultiplicationExpression> | addi
- * <MultiplicationExpression> | addi
- * <MultiplicationExpression> '/' <Primary> | multi
- * <MultiplicationExpression> '*' <Primary> | multi
- * <primary> | multi
  * <Number> | primary
  * "(" <Expression> ")" primary
  *
@@ -180,37 +200,127 @@ function multiplicative(list) {
  *
  * */
 function primaryParser(list) { //primary
-  
-}
-function additiveParser(list) { // addi
+  if(list[0].type === 'number') {
+    let symbol = {
+      children: [list.shift()],
+      type: "primary",
+    };
+    list.unshift(symbol)
+    //primaryParser(list);
+  } else if(list[0].type === '(') {
 
-}
-function mulitplicativeParser(list) { //multi
-  if(list[0].type === "number") {
-    let multiplicative = {
-      type: 'multiplicative'
+
+    let leftPrimay = {
+      type: 'primary',
+      children: [list.shift()]
     }
-    multiplicative.children = list.splice(0, 1, multiplicative);
-    mulitplicativeParser(list);
-  } else if(list[0].type === "multiplicative") {
-    if(['+', '-', 'EOP'].includes(list[1].type)) {
-      return;
+    expressionParser(list);
+    // [ <express> ) ... ]
+    // list.splice(0, 2, )
+    leftPrimay.children.push( list.shift() );
+    leftPrimay.children.push( list.shift() );
+    list.unshift(leftPrimay)
+  }
+}
+/**
+ * <AdditiveExpression> ::= 
+ * <MultiplicationExpression> | ->生成 addi
+ * <AdditiveExpression> '+' <MultiplicationExpression> | -> addi 
+ * <AdditiveExpression> '-' <MultiplicationExpression> | -> addi
+ * <Primary> | -> multi
+ * <MultiplicationExpression> '*' <Primary> | -> multi
+ * <MultiplicationExpression> '/' <Primary> | -> multi
+ * '(' <expression> ')' | -> primary
+ * <Number> -> primary
+*/
+function additiveParser(list) { // addi
+  if(list[0].type === 'number' || list[0].type === '(') {
+    primaryParser(list);
+    additiveParser(list);
+  } else if(list[0].type === 'multi') {
+    if(list[1].type === '*' || list[1].type === '/') {
+      mulitplicativeParser(list);
+      additiveParser(list);
     } else {
-      
+      const symbol = {
+        type: 'addi',
+        children: [list.shift()]
+      }
+      list.unshift( symbol );
+      additiveParser(list)
+    }
+  } else if(list[0].type === 'addi') {
+    if(list[1].type === '+' || list[1].type === '-') {
+      // 三合一,
+      let children = list.splice(0, 2); //拿出前两个
+      mulitplicativeParser(list); //执行完的第3个就出来了
+      children.push(list.shift());
+      let addSymbol = {
+        children,
+        type: "addi",
+      };
+      list.unshift(addSymbol);
+      additiveParser(list);
     }
   }
 }
+/**
+ * <MultiplicationExpression> ::= 
+ * <Primary> | -> multi
+ * <MultiplicationExpression> '/' <Primary> | -> multi
+ * <MultiplicationExpression> '*' <Primary> | -> multi
+ * '(' <expression> ')' | -> primary
+ * <Number> -> primary
+*/
+function mulitplicativeParser(list) { //multi
+  if(list[0].type === "number" || list[0].type === '(') {
+    primaryParser(list)
+    mulitplicativeParser(list);
+  } else if(list[0].type === "multi") {
+    if(list[1].type === '*' || list[1].type === '/') {
+      let children = list.splice(0, 2); //拿出前两个
+
+      primaryParser(list);
+
+      let symbol = {
+        children: [...children, list.shift()],
+        type: "multi",
+      };
+      list.unshift(symbol);
+      mulitplicativeParser(list);
+    }
+  } else if(list[0].type === 'primary') {
+    let symbol = {
+      type: 'multi',
+      children: [list.shift()]
+    }
+    list.unshift(symbol)
+    mulitplicativeParser(list)
+  }
+}
+/* -----------------------------------------------------------------
+* <expression> ::= 
+* <AdditiveExpression> 的 closure（包含集,首相展开的集合），把每个可能都展开。
+八个分支，3个函数，LL算法的核心
+* <AdditiveExpression> '+' <MultiplicationExpression> | addi
+* <AdditiveExpression> '-' <MultiplicationExpression> | addi
+* <MultiplicationExpression> | addi
+* <MultiplicationExpression> '/' <Primary> | multi
+* <MultiplicationExpression> '*' <Primary> | multi
+* <Primary> | multi
+* "(" <expression> ")" | primary
+* <Number> primary
+* ----------------------------------------------------------------------------
+* **/
 function expressionParser(list) {
   if (list[0].type === "number" ||
-    list[0].type === "primary") {
+    list[0].type === "(") {
     primaryParser(list);
     expressionParser(list);
   } else if (list[0].type === "addi") {
     if (list[1].type === "+"|| list[1].type === "-") {
       additiveParser(list);
       expressionParser(list);
-    }else if(list[1].type === 'EOF'){
-      return;
     }
   } else if(list[0].type === 'multi') {
     if(list[1].type === '*' || list[1].type === '/') {

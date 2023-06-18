@@ -18,12 +18,76 @@
  * 
  * <Expression>状态第一个symbol可能是 <MultiExp> | <AdditiExp> | <Primary> | <Number> | "(" <Expression> ")"
  * 第一个移入的是 <Number>    | "(" <Expression> ")"
- * 右结合 **, =
+ * 右结合 幂运算**, 赋值=
 */
+
+let str = "1 + 2";
+// 对表达式进行词法分析,生成list。
+const lexAnalyFun = (str)=> {
+    let reg = /(?<Number>[1-9][0-9]{0,}(\.[0-9]+){0,1}|0\.[0-9]{1,}|0)|(?<AdditiExp>[\+\-])|(?<MultiExp>[\*\/])|(?<left>\()|(?<right>\))/g;
+    
+    let r = null,
+    list = [];
+    while ((r = reg.exec(str))) {
+        for(let key in r.groups) {
+            if(r.groups[key] === undefined) {
+                delete r.groups[key]
+            }
+        }
+        list.push({
+            value: Object.values(r.groups)[0],
+            type: Object.keys(r.groups)[0],
+        });
+    }
+
+    list.push({
+        type: "EOF",
+    });
+
+    return list;
+}
+const strlist = lexAnalyFun(str);
+/*
+[     
+    {
+        "value": "1",
+        "type": "Number"
+    },
+    {
+        "value": "+",
+        "type": "AdditiExp"
+    },
+    {
+        "value": "2",
+        "type": "Number"
+    },
+    {
+        "value": "*",
+        "type": "MultiExp"
+    },
+    {
+        "value": "3",
+        "type": "Number"
+    },
+    {
+        "value": "+",
+        "type": "AdditiExp"
+    },
+    {
+        "value": "2",
+        "type": "Number"
+    },
+    {
+        "type": "EOF"
+    }
+]
+*/
+//console.log('---词法分析---', JSON.stringify(list, null, 4));
+
 
 // 1、使用数据结构存储这些规则
 // 2、求closure
-let str = "1+2*3+2";
+
 const mem = {
     'Expression': [['AdditiExp']],
     'AdditiExp': [['MultiExp'], ['AdditiExp', '+', 'MultiExp'], ['AdditiExp','-', 'MultiExp']],
@@ -56,6 +120,7 @@ function getClosure(symbol) {
                     closure: closure,
                     $reduce: current
                 }
+                //closure
             )
             const firstSymbol = closure[0];
             if(!dictionary.has( firstSymbol )) {
@@ -66,7 +131,77 @@ function getClosure(symbol) {
     }
     return rules;
 }
-//console.log(getClosure('Expression'))
+//const ExpressionClosure = getClosure('Expression');
+//console.log('---求Expression的closure---', JSON.stringify(ExpressionClosure, null, 4));
+/*
+[
+    {
+        "closure": [
+            "AdditiExp"
+        ],
+        "$reduce": "Expression"
+    },
+    {
+        "closure": [
+            "MultiExp"
+        ],
+        "$reduce": "AdditiExp"
+    },
+    {
+        "closure": [
+            "AdditiExp",
+            "+",
+            "MultiExp"
+        ],
+        "$reduce": "AdditiExp"
+    },
+    {
+        "closure": [
+            "AdditiExp",
+            "-",
+            "MultiExp"
+        ],
+        "$reduce": "AdditiExp"
+    },
+    {
+        "closure": [
+            "Primary"
+        ],
+        "$reduce": "MultiExp"
+    },
+    {
+        "closure": [
+            "MultiExp",
+            "*",
+            "Primary"
+        ],
+        "$reduce": "MultiExp"
+    },
+    {
+        "closure": [
+            "MultiExp",
+            "/",
+            "Primary"
+        ],
+        "$reduce": "MultiExp"
+    },
+    {
+        "closure": [
+            "Number"
+        ],
+        "$reduce": "Primary"
+    },
+    {
+        "closure": [
+            "(",
+            "Expression",
+            ")"
+        ],
+        "$reduce": "Primary"
+    }
+]
+*/
+
 // 右结合运算符： ** , =
 /**
  * 根据产生式closure判断是否可以移入
@@ -129,16 +264,21 @@ const states = {
 }
 
 const initStates = {
+    Expression: { EOF: {
+        $finish: true
+    }},
     AdditiExp: { $reduce: 'Expression'}
 }
 const extendedState = new Map();
 /**
  * @param {object} state 
  */
+// 不一定带括号的四则运算
 function getClosureStates(state) {
     extendedState.set( JSON.stringify( state ), state )
     for(let target of Object.keys(state)) {
         if(target.startsWith('$')) continue;
+        // 每个属性的 closure
         const closures = getClosure(target);
         //console.log('---target---', target)
         //console.log('---closures---', closures)
@@ -166,81 +306,9 @@ function getClosureStates(state) {
     } 
     return state;
 }
-//getClosureStates(initStates);
-//console.log('--value--state---', JSON.stringify(initStates, null, 2));
+// getClosureStates(initStates);
+// console.log('--value--state---', initStates);
 
-// function expressionPrimary(list) {
-    
-//     const initStates = {
-//         Expression: { EOF: {
-//             $finished: true
-//         }},
-//         AdditiExp: { $reduce: 'Expression'}
-//     }
-//     let stateStack = [initStates];
-    
-//     let stack = [];
-
-//     // 根据产生式求得closure
-//     getClosureStates(initStates);
-
-//     function shift(symbol) {
-//         while(!stateStack[stateStack.length - 1][symbol.type] && 
-//             stateStack[stateStack.length - 1].$reduce) {
-//             reduce();
-//         }
-//         stack.push( symbol );
-//         stateStack.push ( stateStack[stateStack.length - 1][symbol.type] );
-//     }
-//     // 把识别 ( 改成接受state的指导
-//     // 直接操作stack, 根据state去操作stack,归约是把stack里的几个symbol合到一起，最后push到stack里
-//     function reduce() { //根据state操作stack
-//         const children = [];
-//         const current = stateStack[stateStack.length - 1]
-//         const count = current.$count;
-//         for(let i=0; i< count; i++) {
-//             children.push( stack.pop() );
-//             // 操作stack的同时也要操作state的栈
-//             stateStack.pop();
-//         }
-//         const token = {
-//             type: current.$reduce,
-//             children
-//         }
-//         shift(token)
-//     }
-
-
-// }
-
-
-const express = '(1+(2*3))';
-// 对表达式进行词法分析,生成list。
-const lexAnalyFun = ()=> {
-    let reg = /(?<Number>[1-9][0-9]{0,}(\.[0-9]+){0,1}|0\.[0-9]{1,}|0)|(?<AdditiExp>[\+\-])|(?<MultiExp>[\*\/])|(?<left>\()|(?<right>\))/g;
-    
-    let r = null,
-    list = [];
-    while ((r = reg.exec(str))) {
-        for(let key in r.groups) {
-            if(r.groups[key] === undefined) {
-                delete r.groups[key]
-            }
-        }
-        list.push({
-            value: Object.values(r.groups)[0],
-            type: Object.keys(r.groups)[0],
-        });
-    }
-
-    list.push({
-        type: "EOF",
-    });
-
-    return list;
-}
-//const list = lexAnalyFun(express);
-//console.log('---词法分析---', JSON.stringify(list, null, 4));
 // 对List移入和归约，生成ast语法树
 const expressionParse = (list)=> {
 
@@ -250,7 +318,7 @@ const expressionParse = (list)=> {
         }},
         AdditiExp: { $reduce: 'Expression'}
     }
-    let stateStack = [initStates];
+    let stateStack = [initStates]; //state的栈stack
     
     
     // 根据产生式求得closure
@@ -258,25 +326,34 @@ const expressionParse = (list)=> {
 
     let stack = []; // 生成树
 
+    // shift的时候，state进行前进
     // 维护state 和 多次reduce的逻辑
     const shift = (symbol)=> {
+        console.log('--symbol--331---', symbol, stateStack[stateStack.length - 1][symbol.type], stateStack[stateStack.length - 1].$reduce)
         while(!stateStack[stateStack.length - 1][symbol.type] && 
             stateStack[stateStack.length - 1].$reduce) {
             reduce();
         }
-        stack.push( symbol );
+        if (!stateStack[stateStack.length - 1][symbol.type] && 
+            !stateStack[stateStack.length - 1].$reduce) {
+                return;
+        }
+        stack.push( symbol );//移入是把新的东西push到stack,本质上是把symbol移入进stack栈里。
         stateStack.push ( stateStack[stateStack.length - 1][symbol.type] );
     }
     // 把识别( 改成接受state的指导
-    // 直接操作stack, 根据state去操作stack,归约是把stack里的几个symbol合到一起，最后push到stack里
+    // 直接操作stack, 根据state去操作stack,
+    // 归约是把stack里的几个symbol合到一起，最后push到stack里
     const reduce = ()=> {
         const children = [];
         const current = stateStack[stateStack.length - 1]
-        const count = current.$count;
-        for(let i=0; i< count; i++) {
-            children.push( stack.pop() );
+        let count = current.$count;
+        while( count > 0 ) {
+            children.unshift( stack.pop() );
             // 操作stack的同时也要操作state的栈
+            // stateStack永远比stack多一个state的栈
             stateStack.pop();
+            count -= 1;
         }
         const token = {
             type: current.$reduce,
@@ -287,36 +364,8 @@ const expressionParse = (list)=> {
     for(let symbol of list) {
         shift( symbol )
     }
-    return stack[0];
+    return stack;
 }
-//const ast = expressionParse(list);
+const ast = expressionParse(strlist);
 
-//console.log('---ast---', JSON.stringify(ast, null, 4));
-// 求closoure, 生成状态机的序列
-function genState(symbols) {
-    const states = [];
-    symbols.forEach((symbol, index) => {
-        states.push((realSymbol)=>{
-            if(realSymbol.type === symbol) {
-                return states[index + 1]
-            }
-        })
-    });
-    return states[0];
-}
-
-//
-function start(symbol) {
-    if(symbol.type === 'Expression') {
-        return eof;
-    }
-}
-//
-function eof(symbol) {
-    if(symbol.type === 'EOF') {
-        return success;
-    }
-}
-function success() {
-    return success
-}
+console.log('---ast---', JSON.stringify(ast, null, 4));

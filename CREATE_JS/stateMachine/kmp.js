@@ -3,6 +3,7 @@
  * 在一个字符串里找另一个字符串
  * 最好的时间复杂度 o(m+n)
  * */
+
 // source 中找 pattern，
 // 暴力查找 时间复杂度：o(m*n)
 function find(source, pattern) {
@@ -31,7 +32,7 @@ function find1(source, pattern) {
     }
     return -1;
 }
-// console.log("-find1-", find1("abababc", "ababc"));
+console.log("-find1-", find1("abababc", "ababc"));
 
 /**
  * 假设pattern不会重复
@@ -52,7 +53,7 @@ const find2 = (source, pattern) => {
 }
 //console.log("-find2-", find2("abcdefg", "cde"));
 // 当pattern中有重复的字符，该算法不行，错误的根源在于current=0。
-console.log("-find2-", find2("abababc", "ababc"));
+console.log("-find2-", find2("abababc", "abc"));
 const find22 = (source, pattern) => {
     let current = 0;
     const next = [0,0,0,1,2]
@@ -95,7 +96,7 @@ const find3 = (source, pattern) => {
     }
     return -1;
 }
-
+console.log("-find3-", find3("abababc", "abc"));
 // 假设pattern字符没有重复，写个算法让他做到 m+n
 const handKmp = (source, pattern) => {
     const len = source.length;
@@ -118,6 +119,8 @@ const handKmp = (source, pattern) => {
     }
     return -1;
 }
+console.log("-handKmp-", handKmp("abababc", "ababc"));
+
 /**
  * 不重复字符的匹配算法，匹配不到回到next位
  * next走位：

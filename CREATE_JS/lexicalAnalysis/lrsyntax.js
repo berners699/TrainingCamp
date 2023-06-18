@@ -1,8 +1,9 @@
 /**
  * 括号匹配
  * ()[]{}
+ * 纯粹匹配括号
 */
-const isValid = (list)=> {
+function isValid(list) {
     const n = list.length;
     const map = new Map([[')', '('], [']','['], ['}','{']])
     const stack = [];
@@ -35,7 +36,7 @@ const isValid = (list)=> {
  * 加减二合一： <Addtiplacation>::= <Multiplacation> | '('+ <Multiplacation>'+'<Addtiplacation> +')' | '('+ <Multiplacation>'-'<Addtiplacation> +')'
  * (1+(2*3))
 */
-let str = "((1+2)*(3/4)-1-1+(2-1))";
+let str = "((2+3)*4-(5+3))";
 parse(str);
 function parse(str) {
     // let reg = /([1-9][0-9]{0,}(\.[0-9]+){0,1}|0\.[0-9]{1,}|0)|(\+)|(\-)|(\*)|(\/)/g;
@@ -61,9 +62,78 @@ function parse(str) {
     });
     expressionParse(list);
 
-    //console.log('--list--',JSON.stringify(list, null, 4));
+    /*
+    [
+    {
+        "value": "(",
+        "type": "left"
+    },
+    {
+        "value": "(",
+        "type": "left"
+    },
+    {
+        "value": "2",
+        "type": "decimal"
+    },
+    {
+        "value": "+",
+        "type": "add"
+    },
+    {
+        "value": "3",
+        "type": "decimal"
+    },
+    {
+        "value": ")",
+        "type": "right"
+    },
+    {
+        "value": "*",
+        "type": "take"
+    },
+    {
+        "value": "4",
+        "type": "decimal"
+    },
+    {
+        "value": "-",
+        "type": "redu"
+    },
+    {
+        "value": "(",
+        "type": "left"
+    },
+    {
+        "value": "5",
+        "type": "decimal"
+    },
+    {
+        "value": "+",
+        "type": "add"
+    },
+    {
+        "value": "3",
+        "type": "decimal"
+    },
+    {
+        "value": ")",
+        "type": "right"
+    },
+    {
+        "value": ")",
+        "type": "right"
+    },
+    {
+        "type": "EOF"
+    }
+]
+    */
+
+    console.log('--list--',JSON.stringify(list, null, 4));
     return list;
 }
+// 一定有括号的匹配
 function expressionParse(list) {
     let len = list.length;
     let stack = []; // 生成树
@@ -94,5 +164,64 @@ function expressionParse(list) {
             shift(char)
         }
     }
-    console.log('---移入归约---',JSON.stringify(stack, null, 4))
+
+    /*
+    [
+    {
+        "type": null,
+        "children": [
+            {
+                "type": null,
+                "children": [
+                    {
+                        "value": "2",    
+                        "type": "decimal"
+                    },
+                    {
+                        "value": "+",
+                        "type": "add"
+                    },
+                    {
+                        "value": "3",
+                        "type": "decimal"
+                    }
+                ]
+            },
+            {
+                "value": "*",
+                "type": "take"
+            },
+            {
+                "value": "4",
+                "type": "decimal"
+            },
+            {
+                "value": "-",
+                "type": "redu"
+            },
+            {
+                "type": null,
+                "children": [
+                    {
+                        "value": "5",
+                        "type": "decimal"
+                    },
+                    {
+                        "value": "+",
+                        "type": "add"
+                    },
+                    {
+                        "value": "3",
+                        "type": "decimal"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "type": "EOF"
+    }
+]
+    */
+    console.log('---移入归约生成ast---',JSON.stringify(stack, null, 4))
 }

@@ -36,10 +36,8 @@ export function check(source, pattern) {
         states.push( fn );
     }
     states.push(success);
-    // console.log(states)
     let state = states[0];
     for(let i=0; i<source.length; i++) {
-        // console.log(state(source[i]), source[i])
         state = state(source[i]);
         if(state === success) {
             return i - pattern.length + 1;
@@ -49,62 +47,25 @@ export function check(source, pattern) {
 
 }
 
-// export const check = (source)=> {
-//     let state = start;
-//     for (let c of source.slice('')) {
-//         //console.log(state.name, c);
-//         state = state(c);
-//     }
-//     if (state === success) {
-//         return true;
-//     }
-//     return false;
-// }
-
-// var afterB2 = genState('c', success, afterB);
-// var afterA2 = genState('b', afterB2, afterA);
-// var afterB = genState('a', afterA2, start);
-// var afterA = genState('b', afterB, start);
-
-// function afterA(char) {
-//     if(char === 'b') return afterB;
-//     return start(char);
-// }
-
-// function afterB(char) {
-//     if(char === 'a') return afterA2;
-//     return start(char);
-// }
-// function afterA2(char) {
-//     if(char === 'b') return afterB2;
-//     return afterA(char);
-// }
-// function afterB2(char) {
-//     if(char === 'c') return success;
-//     return afterB(char);
-// }
 function success() {
     return success;
 }
-function fail() {
-    return fail;
-}
 
-function genNext(pattern) {
-    const n = pattern.length;
-    const next = new Array(n).fill(0);
-    let i=1; j =0;
-    while(i < n) {
-        if(pattern[i] === pattern[j]) {
-            j++;
-            i++;
-            next[i] = j;
-        } else if(j === 0){
-            i++;
-            next[i] = j;
-        }else {
-            j = next[j];
-        }
-    }
-}
+// function genNext(pattern) {
+//     const n = pattern.length;
+//     const next = new Array(n).fill(0);
+//     let i=1; j =0;
+//     while(i < n) {
+//         if(pattern[i] === pattern[j]) {
+//             j++;
+//             i++;
+//             next[i] = j;
+//         } else if(j === 0){
+//             i++;
+//             next[i] = j;
+//         }else {
+//             j = next[j];
+//         }
+//     }
+// }
 

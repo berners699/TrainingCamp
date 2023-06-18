@@ -7,6 +7,6 @@ describe('test kuohao', ()=> {
         expect(isValid(['(',')',']','{','[',']','}'])).toBe(false);
     })
     it('isValid3', ()=>{
-        expect(isValid(['[','(',']',')','{','}','(',')'])).toBe(true)
+        expect(isValid(['[','(',']',')','{','}','(',')'])).toBe(false)
     })
 })

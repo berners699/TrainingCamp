@@ -1,4 +1,4 @@
-function* generateBody(str) {
+module.exports = function* generateBody(str) {
   let lengthStr = 0;
   let length = 0;
   let body = "";
