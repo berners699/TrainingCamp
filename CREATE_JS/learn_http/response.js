@@ -34,7 +34,7 @@ class Response {
             }
             line.lastIndex += (end +1);
             this.body = data.slice(start, end);
-            // console.log('----this.body---', this.body)
+            console.log('----this.body---', this.body)
             // while ((bodyLine = line.exec(data))) {
             //     this.body += bodyLine[0]
             // }
