@@ -17,7 +17,7 @@
 let tagToken;
 let attributeNameString = '';
 let attributeValueString = '';
-
+let emit;
 
 function start(char) {
     if (char === '<') {
@@ -53,7 +53,8 @@ function tag(char) {
 
 function closeTag(char) {
     if (char === '>') {
-        console.log('---closeTag---', tagToken);
+        // console.log('---closeTag---', tagToken);
+        emit(tagToken);
         return start;
     } else {
         tagToken.tagName += char;
@@ -63,7 +64,8 @@ function closeTag(char) {
 
 function openTag(char) {
     if (char === '>') {
-        console.log('---openTag---',tagToken);
+        // console.log('---openTag---',tagToken);
+        emit(tagToken);
         return start;
     } else if (char === ' ') {
         return beforeAttribute;
@@ -78,7 +80,8 @@ function beforeAttribute(char) {
         return beforeAttribute;
         
     } else if (char === '>') {
-        console.log('---beforeAttribute---',tagToken);
+        // console.log('---beforeAttribute---',tagToken);
+        emit(tagToken);
         return start;
     } else {
         attributeNameString = "";
@@ -118,11 +121,19 @@ function afterAttribute(char) {
     if (char === ' ') {
         return beforeAttribute;
     } else if (char === '>') {
-        console.log('---afterAttribute---', tagToken);
+        // console.log('---afterAttribute---', tagToken);
+        emit(tagToken);
         return start;
     } else {
         throw new Error('')
     }
 }
 
-module.exports = start;
+
+
+function setEmitCallback(newEmit) {
+    emit = newEmit;
+
+}
+
+module.exports = {start, setEmitCallback};
