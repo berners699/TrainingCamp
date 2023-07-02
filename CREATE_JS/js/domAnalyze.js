@@ -13,7 +13,6 @@
  * 
 */
 
-//
 let tagToken;
 let attributeNameString = '';
 let attributeValueString = '';
@@ -22,12 +21,18 @@ let emit;
 function start(char) {
     if (char === '<') {
         tagToken = {
+            type: 'tag',
             tagName: '',
             attributes: {},
             isClose: false
         }
         return tag;
     } else {
+        // 提交文本token
+        emit({
+            type: 'text',
+            value:  char
+        });
         return start;
     }
 }
@@ -53,7 +58,7 @@ function tag(char) {
 
 function closeTag(char) {
     if (char === '>') {
-        // console.log('---closeTag---', tagToken);
+        //console.log('---closeTag---', tagToken);
         emit(tagToken);
         return start;
     } else {
@@ -64,7 +69,7 @@ function closeTag(char) {
 
 function openTag(char) {
     if (char === '>') {
-        // console.log('---openTag---',tagToken);
+        //console.log('---openTag---',tagToken);
         emit(tagToken);
         return start;
     } else if (char === ' ') {
@@ -80,7 +85,7 @@ function beforeAttribute(char) {
         return beforeAttribute;
         
     } else if (char === '>') {
-        // console.log('---beforeAttribute---',tagToken);
+        //console.log('---beforeAttribute---',tagToken);
         emit(tagToken);
         return start;
     } else {
@@ -121,7 +126,7 @@ function afterAttribute(char) {
     if (char === ' ') {
         return beforeAttribute;
     } else if (char === '>') {
-        // console.log('---afterAttribute---', tagToken);
+        //console.log('---afterAttribute---', tagToken);
         emit(tagToken);
         return start;
     } else {
