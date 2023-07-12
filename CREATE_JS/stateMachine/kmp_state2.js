@@ -1,5 +1,5 @@
 /**
- * abababc的状态机
+ * ababc的状态机
 */
 
 function getNext(next, pattern) {

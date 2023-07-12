@@ -1,7 +1,7 @@
 module.exports = class ChunkBodyParser {
   constructor() {
     let lengthStr = 0;
-    let length = 0;
+    let length = 0; // body体的字符长度
     let body = "";
     this.currentState = readLength;
     this.write = (str) => {

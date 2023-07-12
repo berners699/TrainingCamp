@@ -1,15 +1,21 @@
 // 第一种封装方式
+// chunk 的格式不能用状态机来处理，
+// 使用类似于状态机的形式来处理
 const ChunkBodyParser = require("./chunkBodyParse.js");
 
+const generateBody = require('./generateParse.js');
+
+const stream = require('stream');
 //第二种封装思路
 // generate
 
+//reconsume 代表函数调用
 const response = {
   httpVersion: "",
   statusCode: "",
   statusText: "",
   headers: {},
-  body: "",
+  body: '',
 };
 let currentHeadKey = "";
 let currentHeadValue = "";
@@ -22,14 +28,11 @@ module.exports = function parse(source) {
         //console.log(state.name, c);
         state = state(c);
     }
-    console.log('---response---', response)
+    console.log(response)
 }
-
-// getStatusCode(char) reconsume
 
 // 得到http版本信息，状态机入口
 function start(char) {
-    //console.log('---start---', char)
     if(char === ' ') return getStatusCode;
     response.httpVersion += char;
     return start; // continue the cycle
@@ -59,35 +62,43 @@ function getStatusText(char) {
 
 }
 function clearlineN(char) {
+  //console.log('---clearn---', char==='\n')
   if (char === "\n") return getHeadersKey;
   return error;
 }
+
 // 取httpHeaders的信息
 function getHeadersKey(char) {
   if(char === '\r') return beforeBody;
-    if(char === ':') return afterHeadersValue;
-    currentHeadKey += char;
-    return getHeadersKey; // continue the cycle 
+  if(char === ':') return afterColon;
+  currentHeadKey += char;
+  return getHeadersKey; // continue the cycle 
 }
-// 取httpHeaders中key的信息
-function afterHeadersValue(char) {
-  if (char !== "") return getHeadersValue;
-  return afterHeadersValue;
+
+function afterColon(char) {
+  if (char === ' ') return getHeadersValue;
+  return error
 }
+
 // 取httpHeaders中value的信息
 function getHeadersValue(char) {
     if(char === '\r') {// 读取完一行的httpHeaders，拼接上key/value对，继续下一行
-        response.headers[currentHeadKey] = currentHeadValue;
-        currentHeadKey = '';
-        currentHeadValue = '';
-        return clearlineN;
+      response.headers[currentHeadKey] = currentHeadValue;
+      currentHeadKey = '';
+      currentHeadValue = '';
+      return clearlineN;
+    } else {
+      currentHeadValue += char;
     }
-    currentHeadValue += char;
     return getHeadersValue; // conitue the cycle
 }
+
+
 function beforeBody(char) {
   if (char === "\n") {
-    let body = new ChunkBodyParser(char).body;
+    //response.body = new stream.Writable();
+    // response.body = new ChunkBodyParser();
+    response.body = generateBody(char)
     return body;
   }
   return beforeBody;
@@ -104,8 +115,9 @@ function error() {
  */
 /**
  * 思考：状态函数是不是纯函数
- * 结论：状态函数不是纯函数。状态函数是可以有副作用的，副作用必须是写时的副作用，不能从外面读东西，
- * 只能从参数里读信息，比如 start 函数依赖外面的变量那就不是状态函数了，可以依赖产量。状态函数确定输入一定会
- * 导致确定的状态迁移。这是状态机的关键
+ * 结论：状态函数不是纯函数。状态函数是可以有副作用的，副作用必须是写型的副作用，不能从外面读东西进来，
+ * 不能是闭包，只能从参数里读信息，比如 start 函数依赖外面的变量那就不是状态函数了，可以依赖产量。
+ * 状态函数确定输入一定会导致确定的状态迁移。这是状态机的关键
+ * 
  * 纯函数：没有副作用的函数
  */
