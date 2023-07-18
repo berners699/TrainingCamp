@@ -1,21 +1,16 @@
 {
   "name": "create_js",
   "version": "1.0.0",
-  "description": "",
-  "main": "quadricOperation.js",
+  "description": "learn js",
+  "main": "index.js",
   "scripts": {
-    "test": "jest __test__/lrsyntax2.spec.js"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@babel/plugin-transform-modules-commonjs": "^7.20.11",
-    "jest": "^29.4.3",
-    "jest-environment-jsdom": "^29.4.3"
-  },
-  "dependencies": {
-    "css": "^3.0.0",
-    "pngjs": "^7.0.0",
-    "gl": "^6.0.2"
+    "@babel/plugin-transform-modules-commonjs": "^7.22.5",
+    "jest": "^29.6.1",
+    "jest-cli": "^29.6.1"
   }
 }

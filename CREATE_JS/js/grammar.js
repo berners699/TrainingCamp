@@ -11,7 +11,6 @@ js 里有什么
     && || ^ =
     ?: 
     ,
-
 */
 /** 
  * Literal 字面量，直接量
@@ -22,10 +21,11 @@ js 里有什么
  * Symbol Bigint 后加Symbol,大整数两种类型
  * 
  * string 有3种literal '123' "123" `123`
- * number 有1种literal 123 1e9 0b 0x 0o 科学计数法，八进制
+ * number 有2种literal 整数（十，十六，二，八进制）和浮点数。123 1e9 0b 0x 0o 科学计数法，八进制
  * boolean 有2种literal true false
  * object 有4种literal {} [] function(){} /^$/
  * bigint 有1种literal 1n
+ * null 有1种literal null
  * 
 */
 /**
@@ -74,9 +74,10 @@ js 里有什么
  * <Variable> ::= /^[_$A-Za-z][_$A-Za-z0-9\u200D\u200C]*$/;
  * 
  * 产生式
- * 
+ * Primary 字面量被括号括起来的表达式
  * <Literal> ::= <NumberLiteral> | <StringLiteral> | <BooleanLiteral> | <NullLiteral>
- * <Primary> ::="(" <Expression> ")" | <Literal> | <Variable>
+ * <Primary> ::="(" <Expression> ")" | <Literal> | <Identifier>
+ * //<UnaryExpression>
  * //<NewExpression> ::= "new" <Primary> "(" ")"
  * //<CallExpression> ::= "new" <Primary> "(" ")" | <Primary> "(" ")"
  * <MemberExpression> ::= <Primary> | 
@@ -92,18 +93,85 @@ js 里有什么
  * <Expression> ::= 
 */
 
+// const mem = {
+//     'Literal': [['NumberLiteral'], ['StringLiteral'], ['BooleanLiteral'], ['NullLiteral']],
+//     // 'Primary': [["(", 'Expression', ")"], ['Literal'], ['Identifier']],
+//     // 'MemberExpression': [
+//     //     ['Primary'], 
+//     //     ['MemberExpression', '.', 'Identifier'], 
+//     //     ['MemberExpression', '[', 'Expression', ']'], 
+//     //     ["new", "MemberExpression", "(", ")"], 
+//     //     ["MemberExpression", "(",")"]
+//     // ]
+// };
 const mem = {
     'Literal': [['NumberLiteral'], ['StringLiteral'], ['BooleanLiteral'], ['NullLiteral']],
-    'Primary': [["(", 'Expression', ")"], ['Literal'], ['Variable']],
-    'MemberExpression': [
-        ['Primary'], 
-        ['MemberExpression', '.', 'Identifier'], 
-        ['MemberExpression', '[', 'Expression', ']'], 
-        ["new", "MemberExpression", "(", ")"], 
-        ["MemberExpression", "(",")"]
-    ]
+    'Primary': [["(", 'Expression', ")"], ['Literal'], ['Identifier']],
+    // 'MemberExpression': [
+    //     ['Primary'], 
+    //     ['MemberExpression', '.', 'Identifier'], 
+    //     ['MemberExpression', '[', 'Expression', ']'], 
+    //     ["new", "MemberExpression", "(", ")"], 
+    //     ["MemberExpression", "(",")"]
+    // ]
 };
-
+// const mem = {
+//     'Literal': [['NumberLiteral'], ['StringLiteral'], ['BooleanLiteral'], ['NullLiteral']],
+//     'Primary': [["(", 'Expression', ")"], ['Literal'], ['Identifier']],
+//     'MemberExpression': [
+//         ['Primary'], 
+//         ['MemberExpression', '.', 'Identifier'], 
+//         ['MemberExpression', '[', 'Expression', ']']
+//     ]
+// };
+// const mem = {
+//     'Literal': [['NumberLiteral'], ['StringLiteral'], ['BooleanLiteral'], ['NullLiteral']],
+//     'Primary': [["(", 'Expression', ")"], ['Literal'], ['Identifier']],
+//     'MemberExpression': [
+//         ['Primary'], 
+//         ['MemberExpression', '.', 'Identifier'], 
+//         ['MemberExpression', '[', 'Expression', ']']
+//     ],
+//     'MultiExpression': [
+//         ['MemberExpression'],
+//         ['MultiExpression', '*', 'MemberExpression'],
+//         ['MultiExpression', '/', 'MemberExpression'],
+//         ['MultiExpression', '%', 'MemberExpression']
+//     ],
+//     'AddiExpression': [
+//         ['MultiExpression'],
+//         ['AddiExpression','+', 'MultiExpression'],
+//         ['AddiExpression','-', 'MultiExpression']
+//     ]
+// };
+// const mem = {
+//     'Literal': [['NumberLiteral'], ['StringLiteral'], ['BooleanLiteral'], ['NullLiteral']],
+//     'Primary': [["(", 'Expression', ")"], ['Literal'], ['Identifier']],
+//     'MemberExpression': [
+//         ['Primary'], 
+//         ['MemberExpression', '.', 'Identifier'], 
+//         ['MemberExpression', '[', 'Expression', ']']
+//     ],
+//     'MultiExpression': [
+//         ['LeftHandSideExpression'],
+//         ['MultiExpression', '*', 'LeftHandSideExpression'],
+//         ['MultiExpression', '/', 'LeftHandSideExpression'],
+//         ['MultiExpression', '%', 'LeftHandSideExpression']
+//     ],
+//     'AddiExpression': [
+//         ['MultiExpression'],
+//         ['AddiExpression','+', 'MultiExpression'],
+//         ['AddiExpression','-', 'MultiExpression']
+//     ],
+//     'LeftHandSideExpression': [
+//         ['MemberExpression']
+//     ],
+//     'AssignmentExpression': [
+//         ['AddiExpression'],
+//         ['LeftHandSideExpression', '=', 'AddiExpression'],
+        
+//     ]
+// };
 function getClosure(symbol) {
     const rules = [];
     const dictionary = new Set();
@@ -128,6 +196,22 @@ function getClosure(symbol) {
     }
     return rules;
 }
+function getClosure(type, mem) {
+    const extended = new Set();
+    let res = [];
+    const stack = [type];
+    while (stack.length > 0) {
+        const symbol = stack.shift();
+        if (extended.has(symbol)) continue;
+        extended.add(symbol);
+        const ruleBodys = mem.get(symbol) || [];
+        for (let ruleBody of ruleBodys) {
+            res.push({ ruleBody, $reduce: symbol });
+            stack.push(ruleBody[0]);
+        }
+    }
+    return res;
+}
 // 求rule的closure
 const ExpressionClosure = getClosure('MemberExpression');
 //console.log('----ExpressionClosure----', JSON.stringify(ExpressionClosure, null, 2))
@@ -137,22 +221,21 @@ const lexAnalyFun = (str)=> {
     let regStr = `(?<NumberLiteral>(0|[-]{0,1}[1-9][0-9]{0,})(\\.[0-9]{0,}){0,1}|[-]{0,1}\\.[0-9]{0,})
     (?<StringLiteral>(?:\\"([^\r\n\\"]|\\.){0,}\\")|(?:\\'([^\r\n\\']|\\.){0,}\\'))
     (?<BooleanLiteral>(?:true|false))
-    (?<keywords>new|let|var|const)
-    (?<identifier>[a-zA-Z_$][a-zA-Z_$0-9]*)
-    (?<operator>\\(|\\)|\\[|\\]|\\.|\\=)
     (?<NullLiteral>null)
+    (?<keywords>(?:new|let|var|const)(?![a-z0-9A-Z_$]))
+    (?<Identifier>[a-zA-Z_$][a-zA-Z_$0-9]*)
+    (?<Operator>\\(|\\)|\\[|\\]|\\.|\\=)
     (?<Variable>[_$A-Za-z][_$A-Za-z0-9\\u200D\\u200C]*)`;
-    let reg = new RegExp(regStr.replaceAll("\n","|").replaceAll(" ", ""), "g")
+    let reg = new RegExp(regStr.replace(/\n/g,"|").replace(/ /g, ""), "g")
     let r = null,
     list = [];
 
     
-
     while ((r = reg.exec(str))) {
-
+        //console.log('-r-', r)
         let { 0: value, index } = r;
         let { NumberLiteral, StringLiteral, BooleanLiteral,
-            keywords, identifier, NullLiteral, Variable } = r.groups;
+            keywords, Identifier, NullLiteral, Variable } = r.groups;
 
         //console.log('---r.groups---', r.groups)
         for(let key in r.groups) {
@@ -172,9 +255,9 @@ const lexAnalyFun = (str)=> {
 
     return list;
 }
-let str = "let a = 11";
+let str = "(1)";
 const strlist = lexAnalyFun(str);
-//console.log('-----strlist----', JSON.stringify(strlist, null, 4))
+console.log('-----strlist----', JSON.stringify(strlist, null, 4))
 
 const extendedState = new Map();
 /**
@@ -217,32 +300,53 @@ function getClosureStates(state) {
 // 对List移入和归约，生成ast语法树
 const expressionParse = (list)=> {
 
+    // const initStates = {
+    //     Literal: { EOF: {
+    //         $finish: true
+    //     }}
+    // }
     const initStates = {
-        MemberExpression: { EOF: {
+        Primary: { EOF: {
             $finish: true
-        }},
-        Primary: { $reduce: 'MemberExpression'}
+        }}
     }
+    // const initStates = {
+    //     'MemberExpression': { EOF: {
+    //         $finish: true
+    //     }}
+    // }
+    // const initStates = {
+    //     'AddiExpression': { EOF: {
+    //         $finish: true
+    //     }}
+    // }
+    // const initStates = {
+    //     'AssignmentExpression': { EOF: {
+    //         $finish: true
+    //     }}
+    // }
     let stateStack = [initStates]; //state的栈stack
-    
     
     // 根据产生式求得closure
     getClosureStates(initStates);
+    console.log('---求closure----', JSON.stringify(initStates, null, 2))
 
     let stack = []; // 生成树
 
     // shift的时候，state进行前进
     // 维护state 和 多次reduce的逻辑
     const shift = (symbol)=> {
+        //console.log('----shift---symbol---', symbol);
+        // if (!stateStack[stateStack.length - 1][symbol.type] && 
+        //     !stateStack[stateStack.length - 1].$reduce) {
+        //         return;
+        // }
         // console.log('--symbol--331---', symbol, stateStack[stateStack.length - 1][symbol.type], stateStack[stateStack.length - 1].$reduce)
         while(!stateStack[stateStack.length - 1][symbol.type] && 
             stateStack[stateStack.length - 1].$reduce) {
             reduce();
         }
-        if (!stateStack[stateStack.length - 1][symbol.type] && 
-            !stateStack[stateStack.length - 1].$reduce) {
-                return;
-        }
+        
         stack.push( symbol );//移入是把新的东西push到stack,本质上是把symbol移入进stack栈里。
         stateStack.push ( stateStack[stateStack.length - 1][symbol.type] );
     }
@@ -269,8 +373,12 @@ const expressionParse = (list)=> {
     for(let symbol of list) {
         shift( symbol )
     }
-    return stack;
+    return stack[0];
 }
 const ast = expressionParse(strlist);
+
+// module.exports = {
+//     expressionParse
+// }
 
 console.log('----ast---', JSON.stringify(ast, null, 2))
