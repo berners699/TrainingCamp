@@ -3,7 +3,7 @@
  * 
 */
 
-export const check = (source)=> {
+const check = (source)=> {
     let state = start;
     for (let c of source.slice('')) {
         //console.log(state.name, c);
@@ -14,6 +14,7 @@ export const check = (source)=> {
     }
     return false;
 }
+module.exports = check;
 function start(char) {
     if(char === 'a') return afterA;
     return start;

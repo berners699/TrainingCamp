@@ -196,22 +196,7 @@ function getClosure(symbol) {
     }
     return rules;
 }
-function getClosure(type, mem) {
-    const extended = new Set();
-    let res = [];
-    const stack = [type];
-    while (stack.length > 0) {
-        const symbol = stack.shift();
-        if (extended.has(symbol)) continue;
-        extended.add(symbol);
-        const ruleBodys = mem.get(symbol) || [];
-        for (let ruleBody of ruleBodys) {
-            res.push({ ruleBody, $reduce: symbol });
-            stack.push(ruleBody[0]);
-        }
-    }
-    return res;
-}
+
 // 求rule的closure
 const ExpressionClosure = getClosure('MemberExpression');
 //console.log('----ExpressionClosure----', JSON.stringify(ExpressionClosure, null, 2))
@@ -296,6 +281,7 @@ function getClosureStates(state) {
     } 
     return state;
 }
+
 
 // 对List移入和归约，生成ast语法树
 const expressionParse = (list)=> {

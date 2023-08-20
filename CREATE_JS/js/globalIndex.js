@@ -72,8 +72,6 @@ function getClosureState(state, mem) {
             current.$count = ruleBody.length;
         })
     }
-
-
     for (let target of Object.keys(state)) {
         if (target.startsWith('$')) continue;
         if (extendedState.has(JSON.stringify(state[target]))) {
