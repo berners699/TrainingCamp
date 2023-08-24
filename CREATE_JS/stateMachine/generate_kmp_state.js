@@ -32,13 +32,16 @@ const check = (pattern)=> {
 //         return redirectState(char);
 //     }
 // }
+function start(char) {
+    if(char === 'a') return afterA;
+    return start;
+}
 function afterA(char) {
-    if(char === 'a') return afterB;
+    if(char === 'b') return afterB;
     return start(char);
 }
-
 function afterB(char) {
-    if(char === 'b') return afterA2;
+    if(char === 'a') return afterA2;
     return start(char);
 }
 function afterA2(char) {
