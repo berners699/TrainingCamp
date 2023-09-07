@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="canvas" width="800px" height="800px" style="background: #c1c1c1;margin:20px"></canvas>
+    <script>
+        const c = document.getElementById('canvas');
+        const ctx = c.getContext('2d');
+
+        // ctx.fillStyle = 'red';
+        // ctx.fillRect(0,0,100,100);
+
+        // ctx.save() // 保存状态信息
+        
+        // // translate 平移
+        // ctx.translate(200, 100);
+        // ctx.fillRect(0,0, 100,100);
+        // ctx.restore() // 恢复
+
+        // ctx.fillStyle = 'black';
+        // ctx.fillRect(0,0,50,50);
+
+        // // 旋转
+        // ctx.save(); //保存坐标系在 00 点
+        // ctx.fillStyle = 'yellow';
+        // ctx.rotate(Math.PI/ 6);
+        // ctx.fillRect(100,100,50,50);
+        // ctx.restore();
+
+        // // 缩放
+        // ctx.save();
+        // ctx.fillStyle = 'pink';
+        // ctx.scale(0.5, 0.5);
+        // ctx.fillRect(400,400,100,100);
+        // ctx.restore();
+ 
+        //矩阵变换 ctx.transform(1,0,0,1,0,0)
+        //平移
+        ctx.save();
+        ctx.transform(1,0,0,1,200,200);
+        ctx.fillStyle = 'pink';
+        ctx.fillRect(0,0,100,100);
+        ctx.restore();
+        //缩放
+        ctx.save();
+        ctx.transform(0.5,0,0,0.5,0,0);
+        ctx.fillStyle = 'blue';
+        ctx.fillRect(50,50,100,100);
+        ctx.restore();
+        //倾斜
+        ctx.save();
+        ctx.transform(1,0.2,0.2,1,0,0);
+        ctx.fillStyle = 'purple';
+        ctx.fillRect(50,50,100,100);
+        ctx.restore();
+
+    </script>
+</body>
+</html>

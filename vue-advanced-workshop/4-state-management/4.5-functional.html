@@ -5,20 +5,33 @@
 <script>
 function app ({ el, model, view, actions }) {
   const wrappedActions = {}
-
+  // 将原始action映射到它的另一个版本以满足api要求。
+  // 在这个映射中，会调用原始action，向其提供当前
+  // model 然后接收下一个model，然后我们用下一个model
+  // 替换当前model 。
   Object.keys(actions).forEach(key => {
     const originalAction = actions[key]
     wrappedActions[key] = () => {
-      vm.model = originalAction(vm.model)
+      vm.model =  (vm.model)
     }
   })
-
+  // 这里从内部看是一个变异的东西，但暴露给外部的仍然只是
+  // 纯粹的函数。实际上您可以看到整个应用在任何地方都没有
+  // 改动，一切都只是函数，参数输入，参数输出。
+  /**
+   * 这个练习的重点是尽管存在表面上的差异，所以当我们谈论
+   * 更加函数式风格还是其他风格，更重要的是了解他们的之间的
+   * 规范，就像jsx 和 template, 函数式和非函数式，最重要
+   * 的是搞清楚自己的问题，他们在解决什么问题，而不是仅仅
+   * 坚持一件事情会比另外一件事情更好，他更早从事这项工作，
+   * 
+  */
   const vm = new Vue({
-    el,
+    el, // 创建vue实例后，准备el
     data: {
-      model
+      model //vue实例接收model然后让它具有响应性
     },
-    render (h) {
+    render (h) { //渲染视图
       return view(h, this.model, wrappedActions)
     },
     methods: actions
@@ -31,7 +44,7 @@ app({
   model: {
     count: 0
   },
-  actions: {
+  actions: { 
     inc: ({ count }) => ({ count: count + 1 }),
     dec: ({ count }) => ({ count: count - 1 })
   },

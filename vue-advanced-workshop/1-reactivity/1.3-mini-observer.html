@@ -1,4 +1,7 @@
 <script>
+/**
+ * 迷你观察者
+*/
 function isObject (obj) {
     return typeof obj === 'object'
       && !Array.isArray(obj)
@@ -32,26 +35,32 @@ function observe (obj) {
 
 window.Dep = class Dep {
   constructor () {
+    // 订阅者
     this.subscribers = new Set()
   }
 
   depend () {
     if (activeUpdate) {
       // register the current active update as a subscriber
+      // 将当前活动更新注册为订阅者
       this.subscribers.add(activeUpdate)
     }
   }
 
   notify () {
     // run all subscriber functions
+    // 运行所有订阅者功能
     this.subscribers.forEach(subscriber => subscriber())
   }
 }
 
 let activeUpdate
 
+//自动运行
 function autorun (update) {
+  // 包装更新
   function wrappedUpdate () {
+    // 活动更新
     activeUpdate = wrappedUpdate
     update()
     activeUpdate = null

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="canvas" width="800px" height="800px" style="background: #c1c1c1;margin:20px"></canvas>
+    <script>
+        const c = document.getElementById('canvas');
+        const ctx = c.getContext('2d');
+
+        ctx.lineWidth = 15;
+        ctx.lineCap = 'round';
+        // 线段样式
+        ctx.beginPath();
+        ctx.moveTo(50,50);
+        ctx.lineTo(300, 50);
+        ctx.stroke();
+
+        // 绘制虚线
+        ctx.beginPath();
+        ctx.moveTo(50,150);
+        ctx.setLineDash([20,40,50]);
+        ctx.lineWidth = 1;
+        ctx.lineTo(300, 150);
+        ctx.stroke();
+        
+        // 线性渐变 ctx.createLinearGradient(x0,y0,x1,y1)
+        // 径向渐变 ctx.createRadialGradient(x0,y0,r0,x1, y1,r1)
+        var gradient = ctx.createLinearGradient(0,0,200,0);
+        gradient.addColorStop(0, 'green');
+        gradient.addColorStop(1, 'blue');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(50, 200, 200, 100)
+
+        var linear = ctx.createRadialGradient(150, 450, 150, 150, 450, 0);
+        linear.addColorStop(1, 'white');
+        linear.addColorStop(0, 'green');
+        ctx.fillStyle = linear;
+        ctx.fillRect(50, 350, 200, 200);
+
+        //纹理样式 createPattern
+        var img = new Image();
+        img.src = './wenli_001.jpg';
+        img.onload = function(){
+            var pattern = ctx.createPattern(img, 'repeat');
+            ctx.fillStyle = pattern;
+            ctx.fillRect(50, 600, 300, 100)
+        }
+
+        
+
+
+    </script>
+</body>
+</html>

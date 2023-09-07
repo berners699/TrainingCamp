@@ -10,8 +10,49 @@
 
 // path-to-regexp usage:
 // const regex = pathToRegexp(pattern)
-// const match = regex.exec(path)
-
+// const   = regex.exec(path)
+/**
+ * 深层路由使用正则表达式时，
+ * 1、path为 user/
+ *    我们需要匹配
+ *    以 User 开头，后面部分可以是任何东西，
+ * 
+ * 2、path为 user/:username 为动态路由，
+ *    约定以冒号开头作为动态部分。
+ *    另外我们希望获取动态部分，将它们作为
+ *    prop或者data传递给我们组件，组件需要像
+ *    当前一样访问当前动态部分是什么，动态数据是
+ *    通过当前路由获取。
+ *    规则为/user/:username 是，
+ *    匹配 /user/123  会获取到{username: '123'}
+ *    匹配 /user/123?foo=bar 会得到
+ *    {path:'/user/123', params:{username: 123},
+ *     query:{foo: bar}
+ *    }
+ *    从本质上讲，我们正在将原始URL转换为JS对我们的组件
+ *    更容易使用的数据结构。
+ * 
+ *    外部库 path-to-regexp 转换器
+ *    自动将正则表达式转换成匹配规则，
+ *    它在运行时解析。
+ *    
+ * 3、怎么处理动态部分？
+ *    在组件渲染前，预编译正则表达式。
+ *    因为从性能的角度来看，最好进行预编译，
+ *    因为你不必每次渲染都进行编译。
+ *    如何确定要使用哪个组件？
+ *    与上一个练习的不同之处在于我们的路由表，
+ *    我们不能简单地使用key。
+ *    对象建访问检查以确定组件是否匹配。
+ *    所以我们只能遍历对象的每个可能的键，
+ *    直到找到匹配的键
+ * 
+ * 4、深入思考如何提取匹配逻辑，而不必在每个应用程序中编写它。
+ *    将这个匹配逻辑提取到一个称为 router-view 的组件，
+ *    这是我们在 vue 路由器中使用的组件。在应用中，只需要把它
+ *    放到 router-view,它会弄清楚应该在哪个地方渲染哪个组件，
+ *    
+*/
 const Foo = {
   props: ['id'],
   template: `<div>foo with id: {{ id }}</div>`
@@ -25,9 +66,14 @@ const routeTable = {
 }
 
 const compiledRoutes = []
+// 遍历原始路由表
 Object.keys(routeTable).forEach(key => {
+  // 在这里编译正则表达式，然后匹配。
+  // 它能运行，但是性能不太好。
   const dynamicSegments = []
+  // 我们得到了正则表达式，得到了动态参数
   const regex = pathToRegexp(key, dynamicSegments)
+  // 得到我们要渲染的组件
   const component = routeTable[key]
   compiledRoutes.push({
     component,
@@ -45,13 +91,21 @@ const app = new Vue({
   data: {
     url: window.location.hash.slice(1)
   },
+
   render (h) {
     const path = '/' + this.url
-
+    // 找到对应的组件
     let componentToRender
+    // 找到动态参数给路由对应组件
     let props = {}
-
+  
     compiledRoutes.some(route => {
+      /**
+       * 我们要检测传入路径是否匹配到组件，
+       * 匹配到就会终止迭代显示组件，
+       * 匹配不到显示NotFound
+       * 
+      */
       const match = route.regex.exec(path)
       componentToRender = NotFound
       if (match) {

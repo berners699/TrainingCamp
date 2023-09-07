@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="canvas" width="800px" height="800px" style="background: #c1c1c1;margin:20px"></canvas>
+    <script>
+        const c = document.getElementById('canvas');
+        const ctx = c.getContext('2d');
+
+        //合成
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = 'blue';
+        ctx.fillRect(10,10,100,100);
+
+        ctx.fillStyle = 'red';
+        ctx.fillRect(50,50,100,100);
+
+       
+
+
+    </script>
+</body>
+</html>

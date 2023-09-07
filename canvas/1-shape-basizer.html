@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="canvas" width="800px" height="800px" style="background: #c1c1c1;margin:20px"></canvas>
+    <script>
+        const c = document.getElementById('canvas');
+        const ctx = c.getContext('2d');
+
+        // 二阶贝塞尔曲线
+        ctx.beginPath();
+        ctx.moveTo(100, 100);//起始点
+        ctx.quadraticCurveTo(200, 500, 400, 400); //贝塞尔曲线：前俩是控制点，后俩是结束点
+
+        // ctx.lineWidth = 1;
+        // ctx.strokeStyle = 'green';
+        ctx.stroke();
+        // 画辅助点
+        ctx.beginPath();
+        ctx.strokeStyle = 'green';
+        ctx.fillRect(100,100,10,10);
+        ctx.fillRect(200,500,10,10);
+        ctx.fillRect(400,400,10,10);
+        
+
+        // 三阶贝塞尔曲线
+        ctx.beginPath();
+        ctx.moveTo(20,20);
+        ctx.bezierCurveTo(20,700,200,100,700,500);
+        ctx.stroke();
+
+        // 贝塞尔曲线可以做橡皮筋的应用
+
+    </script>
+</body>
+</html>

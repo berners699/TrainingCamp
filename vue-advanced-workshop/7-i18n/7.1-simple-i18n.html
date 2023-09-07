@@ -9,7 +9,20 @@
 
 <script>
 const i18nPlugin = {
-  // Implement this!
+  install(Vue, locales) {
+    /**
+     * 原型上的方法，整个Vue实例都可以使用 。
+     * 这样更高效是因为它不会在运行时造成查找
+     * methods 属性，然后设置 method 的相关开销
+     * 
+     * 这里的本质其实就一个知识点，插件与响应式
+     * 之间的结合，因为这是切换语言的关键。
+     * 
+     * */ 
+    Vue.prototype.$t = (id)=> {
+      return locales[this.$root.lang][id]
+    }
+  }
 }
 
 Vue.use(i18nPlugin, /* option */ {

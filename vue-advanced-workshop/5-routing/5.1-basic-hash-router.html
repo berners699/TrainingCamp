@@ -20,6 +20,23 @@
 </div>
 
 <script>
+/**
+ * 一个非常简单的基于哈希的路由解决方案：
+ * 它不是一个路由器，只是直接使用浏览器API进行路由。
+ * 浏览器进行路由有两个种方法：哈希；HTML5 History API。
+ * history 支持弹出状态，URL看起来会更好。但是它需要某种服务器配置。
+ * 当访问深层链接时，服务器仍会呈现相同的静态 HTML页面供客户端
+ * 路由器使用，
+ * 
+ * hash模式运行机制是，vue结合 hashchange事件，
+ * 当hash变化时，更新vue实例中的数据，
+ * vue根据开发者配置好的路由表，根据路由与
+ * 组件匹配的规则找到对应的组件并且渲染。
+ * 如果找不到就会显示404页面。
+ * 触发vue响应性机制，更新视图。
+ * 
+ * 
+*/
 window.addEventListener('hashchange', () => {
   app.url = window.location.hash.slice(1)
 })

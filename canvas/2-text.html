@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="canvas" width="800px" height="800px" style="background: #c1c1c1;margin:20px"></canvas>
+    <script>
+        const c = document.getElementById('canvas');
+        const ctx = c.getContext('2d');
+
+        // strokeText fillText
+        ctx.font = '88px Times New Roman'
+        ctx.shadowOffsetX = 2;
+        ctx.shadowOffsetY = 2;
+        ctx.shadowBlur = 2;
+        ctx.shadowColor = 'rgba(255,0,0,0.5)';
+        //ctx.fillText('hello canvas', 100, 100)
+        
+        //用纹理
+        var img = new Image();
+        img.src = './wenli_001.jpg';
+        img.onload = function() {
+            var pattern = ctx.createPattern(img, 'repeat');
+            ctx.fillStyle = pattern;
+            ctx.fillText('hello Canvas', 100, 100)
+        }
+    </script>
+</body>
+</html>
