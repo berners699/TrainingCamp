@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas</title>
+  <style>
+    canvas {
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+  <!-- 插入canvas标签，设置画布宽高 -->
+  <canvas width="512" height="512"></canvas>
+  <script>
+    /**
+     * 通过绘制一个红色正方形例子，来讲一讲 canvas的基本用法
+    */
+    //1. 获取canvas上下文
+    //1.1. 通过DOM API获取canvas元素
+    const canvas = document.querySelector('canvas');
+    //1.2. 通过getContext方法拿到canvas的2d上下文对象
+    const context = canvas.getContext('2d');
+    const rectSize = [100, 100];
+
+    let angle = 0;
+    //2. 利用canvas上下文绘制图形
+    function draw() {
+      // context的设置状态、绘制指令API
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      //暂存画布状态
+      context.save();
+      //设置填充样式
+      context.fillStyle = 'red';
+      //平移画布中心点和正方形中心点同位置
+      context.translate(0.5 * canvas.width, 0.5 * canvas.height);
+      context.rotate(angle += 0.01);
+      context.translate(-0.5 * rectSize[0], -0.5 * rectSize[1]);
+      //开始绘制路径
+      context.beginPath();
+      //绘制一个正方形，参数为x,y坐标和宽高
+      context.rect(0, 0, ...rectSize);
+      //将绘制的内容输出到画布
+      context.fill();
+      //恢复画布状态
+      context.restore();
+      //requestAnimationFrame接受一个回调函数作为参数，并且在下次浏览器重绘之前执行
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+
+
+    // context.fillStyle = 'blue';
+    // context.beginPath();
+    // context.moveTo(100, 100);
+    // context.lineTo(100, 200);
+    // context.lineTo(200, 200);
+    // context.closePath();
+    // context.fill();
+    // context.fillStyle = 'green';
+    // context.beginPath();
+    // context.moveTo(100, 100);
+    // context.lineTo(200, 100);
+    // context.lineTo(200, 200);
+    // context.closePath();
+    // context.fill();
+  </script>
+</body>
+</html>
