@@ -1,0 +1,22 @@
+{
+  "name": "itcast-cli",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bin": {
+    "itcast": "./index.js"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "download-git-repo": "^3.0.2",
+    "handlebars": "^4.7.8",
+    "inquirer": "^8.2.6",
+    "ora": "^8.0.1"
+  }
+}

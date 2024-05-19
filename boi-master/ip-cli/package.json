@@ -1,0 +1,15 @@
+{
+  "name": "ip-cli-lyjkfz",
+  "version": "1.1.0",
+  "description": "cli for ip",
+  "main": "index.js",
+  "scripts": {
+    "ip": "./index.js"
+  },
+  "keywords": [
+    "ip",
+    "cli"
+  ],
+  "author": "",
+  "license": "ISC"
+}
