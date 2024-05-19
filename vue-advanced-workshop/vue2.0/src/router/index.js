@@ -1,19 +1,21 @@
-import Vue from 'vue'
-import Router from 'vue-router'
-import HelloWorld from '@/components/HelloWorld'
-import IndexC from '@/components/IndexC'
-Vue.use(Router)
+import Vue from "vue";
+import Router from "vue-router";
+import HelloWorld from "@/components/HelloWorld";
+import Atemp from "@/components/Atemp";
+
+Vue.use(Router);
 
 export default new Router({
   routes: [
     {
-      path: '/',
-      name: 'HelloWorld',
+      path: "/",
+      name: "HelloWorld",
       component: HelloWorld
-    }, {
-      path: '/index',
-      name: 'Index',
-      component: IndexC
+    },
+    {
+      path: "/a",
+      name: "Atemp",
+      component: Atemp
     }
   ]
-})
+});
