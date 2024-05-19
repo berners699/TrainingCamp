@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>脏值检测机制</title>
+</head>
+<body>
+    <input type="text" id="input" qg-event="value" qg-bind="value">
+    <span id="el" qg-event="text" qg-bind="value"></span>
+    <script>
+        let elems = [
+            document.getElementById('el'),
+            document.getElementById('input')
+        ];
+        let data = { value: 'hello' }
+        // 定义 directive
+        let directive = {
+            text: function(text) {
+                this.innerHTML = text;
+            },
+            value: function(str) {
+                this.setAttribute('value', str);
+            }
+        }
+        
+        // 初始化扫描节点
+        scan(elems)
+        $digest('value')
+
+        // 输入框数据绑定监听
+        if (document.addEventListener) {
+            elems[1].addEventListener('keyup', function(e) {
+                data.value = e.target.value;
+                $digest(e.target.getAttribute('qg-bind'))
+            }, false)
+        } else {
+            elems[1].attachEvent('onkeyup', function(e) {
+                data.value = e.target.value;
+                $digest(e.target.getAttribute('qg-bind'))
+            }, false)
+        }
+
+        setTimeout(function() {
+            data.value = 'hello ouvenzhang';
+            // 执行 $digest 方法来启动脏值检测
+            $digest('value')
+        }, 2000)
+
+        function scan() {
+            // 扫描带指令的节点属性
+            for (let elem of elems) {
+                elem.directive = [];
+            }
+        }
+
+        // 可以理解为数据劫持监听
+        function $digest(value) {
+            let list = document.querySelectorAll('[qg-bind='+ value +']')
+            digest(list)
+        }
+
+        // 脏值循环检测
+        function digest(elems) {
+            // 扫描带指令的节点属性
+            for (let i=0, len = elems.length; i < len; i++) {
+                let elem = elems[i];
+                for (let j =0, len1 = elem.attributes.legnth; j < len1; j++) {
+                    let attr = elem.attributes[j];
+                    if (attr.nodeName.indexOf('qg-event') >= 0) {
+                        // 调用属性指令
+                        let dataKey = elem.getAttribute('qg-bind') || undefined
+                        // 进行脏值检测，如果数据改变，则重新执行指令，否则跳过
+                        if (elem.directive[attr.nodeValue] !== data[dataKey]) {
+                            directive[attr.nodeValue].call(elem, data[dataKey]);
+                            elem.directive[attr.nodeValue] = data[dataKey]
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -29,7 +29,7 @@ const RulesPlugin = {
   }
 }
 
-Vue.use(RulesPlugin)
+//Vue.use(RulesPlugin)
 
 /* eslint-disable no-new */
 new Vue({
