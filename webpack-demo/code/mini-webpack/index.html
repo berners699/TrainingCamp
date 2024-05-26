@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mini-webpack</title>
+</head>
+<body>
+    
+</body>
+</html>
+<!-- <script src="./src/index.js"></script> -->
+<script>
+/**
+ * 1.浏览器不支持 commonjs 规范
+ * 2.模拟 exports 对象和 requrie 函数
+ * 这个就是bundle.js 的原型，webpack 最终打包结果的样子，
+ * webpack 的原理就是通过 nodejs 语言，把 bundle.js 拼装出来。
+ * 自运行函数是固定的，最重要的就是根据模块的依赖关系找出依赖图
+ * webpack 原理解析：
+ * 1.执行一个大的自运行函数
+ * 2.解析入口文件，收集依赖
+ * 3.把解析到的文件名作为依赖图的 key, 文件内容从ES6转ES5，作为依赖图的value
+ * 4.在自运行函数中提供 require 函数和 exports 对象，
+ * 5.浏览器解析执行 bundle.js，根据依赖图关系执行代码
+*/
+// (function(list){
+//     function require(file) {
+//         // 自运行函数
+//         var exports = {};
+//         (function(exports, code){
+//             eval(code);
+//         })(exports, list[file]);
+//         return exports;
+//     }
+//     // 入口
+//     require('index.js');
+// })({
+//     'add.js': 'exports.default = (a,b) =>  a + b',
+//     'index.js': 'import add from "add.js";console.log(add(2,4))'
+// })
+
+</script>
+<script src="./dist/bundle.js"></script>

@@ -1,5 +1,5 @@
 {
-  "name": "itcast-cli",
+  "name": "my-cli-t0t0t0111",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -17,6 +17,8 @@
     "download-git-repo": "^3.0.2",
     "handlebars": "^4.7.8",
     "inquirer": "^8.2.6",
+    "itcast-cli": "^1.0.1",
+    "my-cli-t0t0t0111": "^1.0.0",
     "ora": "^8.0.1"
   }
 }
