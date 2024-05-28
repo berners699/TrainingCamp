@@ -1,0 +1,11 @@
+{
+  "modules": [
+    "E:\\code\\TrainingCamp\\webpack-demo\\code\\loader-plugin\\src\\index.js",
+    "E:\\code\\TrainingCamp\\webpack-demo\\code\\loader-plugin\\src\\style.css",
+    "E:\\code\\TrainingCamp\\webpack-demo\\code\\loader-plugin\\src\\less.less",
+    null,
+    null,
+    null,
+    null
+  ]
+}
