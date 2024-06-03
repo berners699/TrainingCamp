@@ -32,7 +32,27 @@ module.exports =  {
         }, {
             test: /\.less$/,
             //resource: {
-            use: [path.join(__dirname, 'loaders/style-loader'), path.join(__dirname, 'loaders/less-loader')],
+            //use: [path.join(__dirname, 'loaders/style-loader'), path.join(__dirname, 'loaders/less-loader')],
+            use: [
+                {
+                    loader: MiniCssExtractPlugin.loader,
+                    options: {
+                        publicPath: '../' // 异步css的加载路径
+                    }
+                },
+                {
+                    loader: 'css-loader',
+                    options: {
+                        sourceMap: true
+                    }
+                },
+                {
+                    loader: 'less-loader',
+                    options: {
+                        sourceMap: true
+                    } 
+                }
+            ]
             //},
             // issuer: {
             //     test: /\.js$/,
@@ -40,12 +60,20 @@ module.exports =  {
             // }
         }, {
             test: /\.scss$/,
-            use: ['style-loader', {
+            use: [
+                {
+                    loader: MiniCssExtractPlugin.loader,
+                    options: {
+                        publicPath: '../' // 异步css的加载路径
+                    }
+                }, {
                 loader: 'css-loader',
                 options: {
                     sourceMap: true
                 }
-            }, {
+            }, 
+            'postcss-loader',
+            {
                 loader: 'sass-loader',
                 options: {
                     sourceMap: true

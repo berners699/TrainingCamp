@@ -1,5 +1,6 @@
 $primary-color: #09c;
 .container {
+    display: grid;
     .title {
         color: $primary-color;
     }
