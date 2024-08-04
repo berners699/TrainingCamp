@@ -9,6 +9,17 @@
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
+/***/ "../babel.js":
+/*!*******************!*\
+  !*** ../babel.js ***!
+  \*******************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+eval("__webpack_require__.r(__webpack_exports__);\nObject(function webpackMissingModule() { var e = new Error(\"Cannot find module '@babel/runtime-corejs3/core-js-stable/set'\"); e.code = 'MODULE_NOT_FOUND'; throw e; }());\n\n\n\nvar a = '1234';\nvar abb = function abb(a, b) {\n  return a + b;\n};\nvar set = new Object(function webpackMissingModule() { var e = new Error(\"Cannot find module '@babel/runtime-corejs3/core-js-stable/set'\"); e.code = 'MODULE_NOT_FOUND'; throw e; }())([1, 2, 3, 4]);\n\n//# sourceURL=webpack:///../babel.js?");
+
+/***/ }),
+
 /***/ "./add-content.js":
 /*!************************!*\
   !*** ./add-content.js ***!
@@ -16,7 +27,7 @@
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (/* export default binding */ __WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n\n\nconst add = (__webpack_require__(/*! ./calculator.js */ \"./calculator.js\").add);\nconsole.log('----add-content.js--add-1-');\nconsole.log(add(1, 2));\n/* harmony default export */ function __WEBPACK_DEFAULT_EXPORT__() {\n  document.write('Hello world!!!!!!');\n}\n\n//# sourceURL=webpack:///./add-content.js?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (/* export default binding */ __WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n\n\nvar add = (__webpack_require__(/*! ./calculator.js */ \"./calculator.js\").add);\nconsole.log('----add-content.js--add-1-');\nconsole.log(add(1, 2));\n/* harmony default export */ function __WEBPACK_DEFAULT_EXPORT__() {\n  document.write('Hello world!!!!!!');\n}\n\n//# sourceURL=webpack:///./add-content.js?");
 
 /***/ }),
 
@@ -27,7 +38,7 @@ eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpac
 /***/ ((module) => {
 
 "use strict";
-eval("\n\nconsole.log('running 111calculator.js');\nmodule.exports = {\n  name: 'calculator',\n  add: function (a, b) {\n    return a + b;\n  }\n};\n\n//# sourceURL=webpack:///./calculator.js?");
+eval("\n\nconsole.log('running 111calculator.js');\nmodule.exports = {\n  name: 'calculator',\n  add: function add(a, b) {\n    return a + b;\n  }\n};\n\n//# sourceURL=webpack:///./calculator.js?");
 
 /***/ }),
 
@@ -38,7 +49,17 @@ eval("\n\nconsole.log('running 111calculator.js');\nmodule.exports = {\n  name: 
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _style_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./style.css */ \"./style.css\");\n/* harmony import */ var _add_less__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./add.less */ \"./add.less\");\n/* harmony import */ var _saindex_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./saindex.scss */ \"./saindex.scss\");\n/* harmony import */ var _add_content_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./add-content.js */ \"./add-content.js\");\n/* harmony import */ var _example_ts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./example.ts */ \"./example.ts\");\n/* harmony import */ var _header_html__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./header.html */ \"./header.html\");\n/* harmony import */ var _content_handlebars__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./content.handlebars */ \"./content.handlebars\");\n/* harmony import */ var _content_handlebars__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_content_handlebars__WEBPACK_IMPORTED_MODULE_6__);\n/* harmony import */ var _images_down_png__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./images/down.png */ \"./images/down.png\");\n\n\n\n\n\n\n\n\n\n\nconst add = (__webpack_require__(/*! ./calculator.js */ \"./calculator.js\").add);\nconsole.log('----index.js--add--');\ndocument.write('My first Webpack app.<br />');\n__webpack_require__.e(/*! import() */ \"next-page_js\").then(__webpack_require__.bind(__webpack_require__, /*! ./next-page */ \"./next-page.js\"));\n(0,_add_content_js__WEBPACK_IMPORTED_MODULE_3__[\"default\"])();\nconst sum = add(2, 3);\ndocument.write('sum:', sum, '<br />');\nconst moduleName = (__webpack_require__(/*! ./calculator.js */ \"./calculator.js\").name);\nconsole.log('end');\nlet greeter = new _example_ts__WEBPACK_IMPORTED_MODULE_4__[\"default\"](\"TS1\");\ndocument.write(greeter.greet());\ndocument.write(_header_html__WEBPACK_IMPORTED_MODULE_5__[\"default\"]);\nconst div = document.createElement('div');\ndiv.innerHTML = _content_handlebars__WEBPACK_IMPORTED_MODULE_6___default()({\n  title: 'Handlebars',\n  body: 'Handlebars is a simple templating language.'\n});\ndocument.body.appendChild(div);\nconsole.log(_images_down_png__WEBPACK_IMPORTED_MODULE_7__[\"default\"]);\n\n//# sourceURL=webpack:///./index.js?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _style_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./style.css */ \"./style.css\");\n/* harmony import */ var _add_less__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./add.less */ \"./add.less\");\n/* harmony import */ var _saindex_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./saindex.scss */ \"./saindex.scss\");\n/* harmony import */ var _babel_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../babel.js */ \"../babel.js\");\n/* harmony import */ var _add_content_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./add-content.js */ \"./add-content.js\");\n/* harmony import */ var _example_ts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./example.ts */ \"./example.ts\");\n/* harmony import */ var _header_html__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./header.html */ \"./header.html\");\n/* harmony import */ var _content_handlebars__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./content.handlebars */ \"./content.handlebars\");\n/* harmony import */ var _content_handlebars__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_content_handlebars__WEBPACK_IMPORTED_MODULE_7__);\n/* harmony import */ var _images_down_png__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./images/down.png */ \"./images/down.png\");\n\n\n\n\n\n\n\n\n\n\n\nvar add = (__webpack_require__(/*! ./calculator.js */ \"./calculator.js\").add);\nconsole.log('----index.js--add--');\ndocument.write('My first Webpack app.<br />');\n__webpack_require__.e(/*! import() */ \"next-page_js\").then(__webpack_require__.bind(__webpack_require__, /*! ./next-page */ \"./next-page.js\"));\n(0,_add_content_js__WEBPACK_IMPORTED_MODULE_4__[\"default\"])();\nvar sum = add(2, 3);\ndocument.write('sum:', sum, '<br />');\nvar moduleName = (__webpack_require__(/*! ./calculator.js */ \"./calculator.js\").name);\nconsole.log('end');\nvar greeter = new _example_ts__WEBPACK_IMPORTED_MODULE_5__[\"default\"](\"TS1\");\ndocument.write(greeter.greet());\ndocument.write(_header_html__WEBPACK_IMPORTED_MODULE_6__[\"default\"]);\nvar div = document.createElement('div');\ndiv.innerHTML = _content_handlebars__WEBPACK_IMPORTED_MODULE_7___default()({\n  title: 'Handlebars',\n  body: 'Handlebars is a simple templating language.'\n});\ndocument.body.appendChild(div);\nconsole.log(_images_down_png__WEBPACK_IMPORTED_MODULE_8__[\"default\"]);\nvar dsBridge = __webpack_require__(/*! dsbridge */ \"../node_modules/.pnpm/dsbridge@3.1.3/node_modules/dsbridge/index.js\");\nconsole.log('-----dsBridge--------', dsBridge);\n\n//# sourceURL=webpack:///./index.js?");
+
+/***/ }),
+
+/***/ "../node_modules/.pnpm/dsbridge@3.1.3/node_modules/dsbridge/index.js":
+/*!***************************************************************************!*\
+  !*** ../node_modules/.pnpm/dsbridge@3.1.3/node_modules/dsbridge/index.js ***!
+  \***************************************************************************/
+/***/ (function(module) {
+
+eval("var bridge = {\n    default:this,// for typescript\n    call: function (method, args, cb) {\n        var ret = '';\n        if (typeof args == 'function') {\n            cb = args;\n            args = {};\n        }\n        var arg={data:args===undefined?null:args}\n        if (typeof cb == 'function') {\n            var cbName = 'dscb' + window.dscb++;\n            window[cbName] = cb;\n            arg['_dscbstub'] = cbName;\n        }\n        arg = JSON.stringify(arg)\n\n        //if in webview that dsBridge provided, call!\n        if(window._dsbridge){\n           ret=  _dsbridge.call(method, arg)\n        }else if(window._dswk||navigator.userAgent.indexOf(\"_dsbridge\")!=-1){\n           ret = prompt(\"_dsbridge=\" + method, arg);\n        }\n\n       return  JSON.parse(ret||'{}').data\n    },\n    register: function (name, fun, asyn) {\n        var q = asyn ? window._dsaf : window._dsf\n        if (!window._dsInit) {\n            window._dsInit = true;\n            //notify native that js apis register successfully on next event loop\n            setTimeout(function () {\n                bridge.call(\"_dsb.dsinit\");\n            }, 0)\n        }\n        if (typeof fun == \"object\") {\n            q._obs[name] = fun;\n        } else {\n            q[name] = fun\n        }\n    },\n    registerAsyn: function (name, fun) {\n        this.register(name, fun, true);\n    },\n    hasNativeMethod: function (name, type) {\n        return this.call(\"_dsb.hasNativeMethod\", {name: name, type:type||\"all\"});\n    },\n    disableJavascriptDialogBlock: function (disable) {\n        this.call(\"_dsb.disableJavascriptDialogBlock\", {\n            disable: disable !== false\n        })\n    }\n};\n\n!function () {\n    if (window._dsf) return;\n    var ob = {\n        _dsf: {\n            _obs: {}\n        },\n        _dsaf: {\n            _obs: {}\n        },\n        dscb: 0,\n        dsBridge: bridge,\n        close: function () {\n            bridge.call(\"_dsb.closePage\")\n        },\n        _handleMessageFromNative: function (info) {\n            var arg = JSON.parse(info.data);\n            var ret = {\n                id: info.callbackId,\n                complete: true\n            }\n            var f = this._dsf[info.method];\n            var af = this._dsaf[info.method]\n            var callSyn = function (f, ob) {\n                ret.data = f.apply(ob, arg)\n                bridge.call(\"_dsb.returnValue\", ret)\n            }\n            var callAsyn = function (f, ob) {\n                arg.push(function (data, complete) {\n                    ret.data = data;\n                    ret.complete = complete!==false;\n                    bridge.call(\"_dsb.returnValue\", ret)\n                })\n                f.apply(ob, arg)\n            }\n            if (f) {\n                callSyn(f, this._dsf);\n            } else if (af) {\n                callAsyn(af, this._dsaf);\n            } else {\n                //with namespace\n                var name = info.method.split('.');\n                if (name.length<2) return;\n                var method=name.pop();\n                var namespace=name.join('.')\n                var obs = this._dsf._obs;\n                var ob = obs[namespace] || {};\n                var m = ob[method];\n                if (m && typeof m == \"function\") {\n                    callSyn(m, ob);\n                    return;\n                }\n                obs = this._dsaf._obs;\n                ob = obs[namespace] || {};\n                m = ob[method];\n                if (m && typeof m == \"function\") {\n                    callAsyn(m, ob);\n                    return;\n                }\n            }\n        }\n    }\n    for (var attr in ob) {\n        window[attr] = ob[attr]\n    }\n    bridge.register(\"_hasJavascriptMethod\", function (method, tag) {\n         var name = method.split('.')\n         if(name.length<2) {\n           return !!(_dsf[name]||_dsaf[name])\n         }else{\n           // with namespace\n           var method=name.pop()\n           var namespace=name.join('.')\n           var ob=_dsf._obs[namespace]||_dsaf._obs[namespace]\n           return ob&&!!ob[method]\n         }\n    })\n}();\n\nmodule.exports = bridge;\n\n//# sourceURL=webpack:///../node_modules/.pnpm/dsbridge@3.1.3/node_modules/dsbridge/index.js?");
 
 /***/ }),
 
@@ -366,7 +387,7 @@ eval("\nObject.defineProperty(exports, \"__esModule\", ({ value: true }));\n// å
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (\"./public/assets/c8f13f.png\");\n\n//# sourceURL=webpack:///./images/down.png?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__webpack_require__.p + \"c8f13f.png\");\n\n//# sourceURL=webpack:///./images/down.png?");
 
 /***/ }),
 
@@ -377,7 +398,7 @@ eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpac
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
-eval("module.exports = __webpack_require__.p + \"19a11797a7046405cbd7.png\";\n\n//# sourceURL=webpack:///./images/daiban.png?");
+eval("module.exports = __webpack_require__.p + \"f4aed8b9f758ef7b6033.png\";\n\n//# sourceURL=webpack:///./images/daiban.png?");
 
 /***/ })
 
@@ -401,7 +422,7 @@ eval("module.exports = __webpack_require__.p + \"19a11797a7046405cbd7.png\";\n\n
 /******/ 		};
 /******/ 	
 /******/ 		// Execute the module function
-/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 		__webpack_modules__[moduleId].call(module.exports, module, module.exports, __webpack_require__);
 /******/ 	
 /******/ 		// Return the exports of the module
 /******/ 		return module.exports;
@@ -464,6 +485,18 @@ eval("module.exports = __webpack_require__.p + \"19a11797a7046405cbd7.png\";\n\n
 /******/ 			// return url for filenames based on template
 /******/ 			return "" + chunkId + ".css";
 /******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/global */
+/******/ 	(() => {
+/******/ 		__webpack_require__.g = (function() {
+/******/ 			if (typeof globalThis === 'object') return globalThis;
+/******/ 			try {
+/******/ 				return this || new Function('return this')();
+/******/ 			} catch (e) {
+/******/ 				if (typeof window === 'object') return window;
+/******/ 			}
+/******/ 		})();
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
@@ -530,7 +563,25 @@ eval("module.exports = __webpack_require__.p + \"19a11797a7046405cbd7.png\";\n\n
 /******/ 	
 /******/ 	/* webpack/runtime/publicPath */
 /******/ 	(() => {
-/******/ 		__webpack_require__.p = "/public/";
+/******/ 		var scriptUrl;
+/******/ 		if (__webpack_require__.g.importScripts) scriptUrl = __webpack_require__.g.location + "";
+/******/ 		var document = __webpack_require__.g.document;
+/******/ 		if (!scriptUrl && document) {
+/******/ 			if (document.currentScript)
+/******/ 				scriptUrl = document.currentScript.src;
+/******/ 			if (!scriptUrl) {
+/******/ 				var scripts = document.getElementsByTagName("script");
+/******/ 				if(scripts.length) {
+/******/ 					var i = scripts.length - 1;
+/******/ 					while (i > -1 && (!scriptUrl || !/^http(s?):/.test(scriptUrl))) scriptUrl = scripts[i--].src;
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 		// When supporting browsers where an automatic publicPath is not supported you must specify an output.publicPath manually via configuration
+/******/ 		// or pass an empty string ("") and set the __webpack_public_path__ variable from your code to use your own logic.
+/******/ 		if (!scriptUrl) throw new Error("Automatic publicPath is not supported in this browser");
+/******/ 		scriptUrl = scriptUrl.replace(/#.*$/, "").replace(/\?.*$/, "").replace(/\/[^\/]+$/, "/");
+/******/ 		__webpack_require__.p = scriptUrl;
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/css loading */

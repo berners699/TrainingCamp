@@ -1,6 +1,7 @@
 import './style.css';
 import './add.less';
 import './saindex.scss';
+import '../babel.js';
 import addContent from './add-content.js';
 import Greeter from './example.ts';
 import headerHtml from './header.html';
@@ -23,3 +24,6 @@ const div = document.createElement('div');
 div.innerHTML = handlebarTemplate({title: 'Handlebars', body: 'Handlebars is a simple templating language.'});
 document.body.appendChild(div);
 console.log(avatarImage)
+
+const dsBridge = require("dsbridge");
+console.log('-----dsBridge--------', dsBridge);

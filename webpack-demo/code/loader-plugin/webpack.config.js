@@ -1,14 +1,21 @@
 
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CleanWebpackPlugin = require('clean-webpack-plugin');
+const webpack = require('webpack');
 module.exports =  {
     context: path.join(__dirname, 'src'),
     entry: {
         'app': './index.js',
-        'vendor': ['less']
+        // 'vendor': ['less']
+        // 'pageOne': './src/pageOne/index.js',
+        // 'pageTwo': './src/pageTwo/index.js',
+        // 'pageThree': './src/pageThree/index.js'
     },
     module: {
-        rules: [{
+        rules: [
+            {
             test: /\.js$/,
             exclude: /node_modules/,
             use: [{
@@ -17,14 +24,15 @@ module.exports =  {
                     sourceMap: true
                 }
             }, 'babel-loader']
-        }, {
+        },
+         {
             test: /\.css$/,
             // use: [path.join(__dirname, 'loaders/style-loader')],
             use: [
                 {
                     loader: MiniCssExtractPlugin.loader,
                     options: {
-                        publicPath: '../' // 异步css的加载路径
+                        publicPath: './asyncSS/' // 异步css的加载路径
                     }
                 },
                 'css-loader'
@@ -37,7 +45,7 @@ module.exports =  {
                 {
                     loader: MiniCssExtractPlugin.loader,
                     options: {
-                        publicPath: '../' // 异步css的加载路径
+                        publicPath: './asyncLess/' // 异步css的加载路径
                     }
                 },
                 {
@@ -64,7 +72,7 @@ module.exports =  {
                 {
                     loader: MiniCssExtractPlugin.loader,
                     options: {
-                        publicPath: '../' // 异步css的加载路径
+                        publicPath: './asyncScss/' // 异步css的加载路径
                     }
                 }, {
                 loader: 'css-loader',
@@ -107,8 +115,7 @@ module.exports =  {
                 loader: 'url-loader',
                 options: {
                     limit: 2,
-                    name: '[contenthash:6].[ext]',
-                    publicPath: './public/assets'
+                    name: '[contenthash:6].[ext]'
                 }
             }
         }
@@ -118,35 +125,36 @@ module.exports =  {
         new MiniCssExtractPlugin({
             filename: '[name].css', //同步加载的CSS资源名
             chunkFilename: '[id].css'//异步加载的CSS资源名
-        })
+        }),
+        new webpack.ProgressPlugin(),
+        new HtmlWebpackPlugin('./dist/index.html')
     ],
-    optimization: {
-        splitChunks: {
-            chunks: 'async',
-            minSize: 20000,
-            minRemainingSize: 0,
-            minChunks: 1,
-            maxAsyncRequests: 30,
-            maxInitialRequests: 30,
-            enforceSizeThreshold: 50000,
-            cacheGroups: {
-                defaultVendors: {
-                    test: /[\\/]node_modules[\\/]/,
-                    priority: -10,
-                    reuseExistingChunk: true,
-                },
-                default: {
-                    minChunks: 2,
-                    priority: -20,
-                    reuseExistingChunk: true,
-                },
-            },
-        },
-    },
+    // optimization: {
+    //     splitChunks: {
+    //         chunks: 'async',
+    //         minSize: 20000,
+    //         minRemainingSize: 0,
+    //         minChunks: 1,
+    //         maxAsyncRequests: 30,
+    //         maxInitialRequests: 30,
+    //         enforceSizeThreshold: 50000,
+    //         cacheGroups: {
+    //             defaultVendors: {
+    //                 test: /[\\/]node_modules[\\/]/,
+    //                 priority: -10,
+    //                 reuseExistingChunk: true,
+    //             },
+    //             default: {
+    //                 minChunks: 2,
+    //                 priority: -20,
+    //                 reuseExistingChunk: true,
+    //             },
+    //         },
+    //     },
+    // },
     output: {
         'filename': '[name].js',
-        'path': path.join(__dirname, 'public'),
-        'publicPath': '/public/',
+        'path': path.join(__dirname, 'dist')
     
     },
     mode: 'development',
