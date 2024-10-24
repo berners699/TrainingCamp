@@ -197,6 +197,7 @@
         backgroundColor: '#000',
         tooltip: {
             trigger: 'axis',
+    		alwaysShowContent: true,
             axisPointer: {
                 type: 'cross',
                 lineStyle: {
@@ -389,6 +390,13 @@
 
                     // 渲染图表
                     myChart.setOption(option)
+                    // myChart.on('rendered', function() {  
+                        console.log('-----rendered-----')
+                        myChart.dispatchAction({  
+                            type: 'showTip',  
+                            position: 'center'
+                        });
+                    //}); 
                 });
             });
         })

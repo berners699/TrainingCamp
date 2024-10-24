@@ -1,0 +1,8 @@
+POST http://localhost:3080/create
+content-type: application/json
+
+{
+    "url": "https://zce.me&slug=zce",
+    "slug": "zce"
+}
+#### REST Client 插件

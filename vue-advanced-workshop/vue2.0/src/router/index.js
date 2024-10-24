@@ -1,5 +1,6 @@
 import Vue from "vue";
 import Router from "vue-router";
+import upload from "@/components/upload";
 import HelloWorld from "@/components/HelloWorld";
 import Atemp from "@/components/Atemp";
 
@@ -9,8 +10,8 @@ export default new Router({
   routes: [
     {
       path: "/",
-      name: "HelloWorld",
-      component: HelloWorld
+      name: "upload",
+      component: upload
     },
     {
       path: "/a",

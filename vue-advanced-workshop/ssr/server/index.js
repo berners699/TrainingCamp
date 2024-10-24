@@ -7,7 +7,7 @@ const { createBundleRenderer } = require('vue-server-renderer');
 const serverBundle = require('../dist/server/vue-ssr-server-bundle.json');
 // 客户端清单
 const clientManifest = require('../dist/client/vue-ssr-client-manifest.json');
-const renderer = createBundleRenderer(serverBundle, clientManifest, {
+const renderer = createBundleRenderer(serverBundle, {
     runInNewContext: false,
     template: require('fs').readFileSync('../public/index.template.html', 'utf-8'),
     clientManifest
@@ -28,18 +28,20 @@ const vm = new Vue({
 
 
 // 将路由的处理交给vue
-app.get('*', async (req, res) => {
+app.get('*', (req, res) => {
     try {
         const context = {
             url: req.url,
             title: 'ssr test'
         }
-        const html = await renderer.renderToString(context);
-        res.send(html);
+        renderer.renderToString(context).then(html => {
+            res.send(html);
+        })
+        
     } catch(err) {
         res.status(500).send('服务器错误')
     }
 })
-app.listen(3000, () => {
+app.listen(30000, () => {
     console.log('服务器渲染开始')
 });

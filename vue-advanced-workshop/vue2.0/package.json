@@ -10,9 +10,11 @@
     "build": "node build/build.js"
   },
   "dependencies": {
+    "ant-design-vue": "^1.7.8",
     "echarts": "^5.4.3",
     "echarts-gl": "^2.0.9",
     "vue": "^2.5.2",
+    "vue-cropper": "^0.6.5",
     "vue-router": "^3.0.1"
   },
   "devDependencies": {
