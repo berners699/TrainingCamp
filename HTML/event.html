@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENT 事件</title>
+    <style>
+        .outer {
+            background-color: aqua;
+            padding: 20px;
+        }
+        .inter {
+            background-color: black;
+            width: 200px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="outer">
+        <div class="inter"></div>
+    </div>
+</body>
+</html>
+<script>
+    var outer = document.querySelector('.outer');
+    var inter = document.querySelector('.inter');
+    outer.addEventListener('click', function(event) {
+        console.log('-----外层事件捕获-------');
+    }, true);
+    inter.addEventListener('click', function(event) {
+        event.stopPropagation();
+        console.log('-----内层事件冒泡-------');
+    }, false);
+</script>

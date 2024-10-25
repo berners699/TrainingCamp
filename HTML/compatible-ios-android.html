@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>标题1</h1>
+    <h2>标题2</h2>
+    <table style="border-top: 1px solid #ccc;border-left: 1px solid #ccc;border: 0;">
+        <tr>
+          <th style="border-bottom:2px solid #ccc;text-align:center;background-color:#f1f1f1;border-right:1px solid #ccc;padding: 3px 5px;min-height: 30px;height: 30px;">姓</th>
+          <th style="border-bottom:2px solid #ccc;text-align:center;background-color:#f1f1f1;border-right:1px solid #ccc;padding: 3px 5px;min-height: 30px;height: 30px;">名</th>
+        </tr>
+        <tr>
+          <td style="border-bottom:2px solid #ccc;text-align:center;background-color:#f1f1f1;border-right:1px solid #ccc;padding: 3px 5px;min-height: 30px;height: 30px;">John</td>
+          <td style="border-bottom:2px solid #ccc;text-align:center;background-color:#f1f1f1;border-right:1px solid #ccc;padding: 3px 5px;min-height: 30px;height: 30px;">Doe</td>
+        </tr>
+        <tr>
+          <td>Jane</td>
+          <td>Doe</td>
+        </tr>
+      </table>
+      <pre>
+        L          TE
+          A       A
+            C    V
+             R A
+             DOU
+             LOU
+            REUSE
+            QUE TU
+            PORTES
+          ET QUI T'
+          ORNE O CI
+           VILISÉ
+          OTE-  TU VEUX
+           LA    BIEN
+          SI      RESPI
+                  RER       - Apollinaire
+      </pre>
+      <p>
+        The <code>push()</code> method adds one or more elements to the end of an array and returns the new length of the
+        array.
+      </p>
+      <u>多劳多得</u><strike>共同进步</strike><font>先让一部分人富起来</font><blockquote>引用内容</blockquote>
+      <ul>
+        <li>Milk</li>
+        <li>
+          Cheese
+          <ul>
+            <li>Blue cheese</li>
+            <li>Feta</li>
+          </ul>
+        </li>
+      </ul>
+      <hr/>
+      <p>
+        L          TE
+          A       A
+            C    V
+             R A
+             DOU
+             LOU
+            REUSE
+            QUE TU
+            PORTES
+          ET QUI T'
+          ORNE O CI
+           VILISÉ
+          OTE-  TU VEUX
+           LA    BIEN
+          SI      RESPI
+                  RER       - Apollinaire
+      </p>
+      <span style="color:red;display:inline;margin-bottom: 50px;">
+        <span style="color:red;display:inline;">
+            <span style="color:red;display:inline;">政策</span>
+        </span>
+    </span>
+    <a href="http://www.baidu.com">跳转到百度</a>
+</body>
+</html>
+<script>
+    document.querySelectorAll('span').forEach(function(span) {
+        if(span.style.color === 'red') {
+            span.onclick = function(event) {
+                event.stopPropagation();
+                // window.webkit.messageHandlers.observer.postMessage(span.innerText);
+            };
+        }
+    });
+</script>

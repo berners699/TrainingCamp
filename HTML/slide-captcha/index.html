@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>滑动验证码</title>
+  </head>
+  <body>
+    <!-- 实现滑动验证码：
+      实现步骤：
+        1、需要一个镂空背景图
+        2、需要一个补片图
+        3、监听用户的滑动效果是否使补片和镂空图重合
+        4、重合与否都执行响应的回调
+    
+      实现方案：
+        1、监听滑块mousedown鼠标按下，mousemove鼠标移动，mouseup鼠标抬起事件
+        2、监听事件求得鼠标移动偏移量，赋值给补片图实现动画效果
+        3、mouseup事件校验图片是否重合，然后执行相应的回调
+        4、图片可以通过后端生成（返回给前端base64格式图片），校验重合逻辑也是通过后端判断
+        5、图片也可以通过前端生成（使用canvas实现），校验重合逻辑通过前端判断
+    -->
+    <canvas id="cns"></canvas>
+  </body>
+</html>
+<script async>
+  function getRandomInt(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  // 使用示例
+  console.log(getRandomInt(1, 10)); // 输出1到10之间的随机整数
+</script>

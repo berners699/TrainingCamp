@@ -7,8 +7,8 @@
  * @FilePath: \apps\app-report\src\views\energyEffciencyReport\output-as-pdf.js
  */
 import domToImage from "./node_modules/dist/dom-to-image.min.js";
-import JsPdf from "./node_modulesjspdf";
-import { base64ToTmpUrl, base64ToUint8Arr } from "./node_modulesakaba-tool-env-browser";
+import JsPdf from "./node_modules/jspdf";
+import { base64ToTmpUrl, base64ToUint8Arr } from "./node_modules/akaba-tool-env-browser";
 //import { appPageDivider } from "@js-pces-vue-v3/shared-report/utils/pager-divider/PageDivider";
 
 const a4PageSize = {
