@@ -2,17 +2,40 @@
   <div>
     <div class="hello" ref="chart1"></div>
     <div class="hello" ref="chart2"></div>
+    <vueCropper
+      class="cropper-box"
+      ref="cropperef"
+      :img="option.img"
+      :outputSize="option.size"
+      :outputType="option.outputType"
+      :autoCrop="option.autoCrop"
+      :autoCropWidth="option.autoCropWidth"
+      :autoCropHeight="option.autoCropHeight"
+      :fixedBox="option.fixedBox"
+    ></vueCropper>
+    <button @click="getCropData">获取裁剪后的图片</button>
   </div>
 </template>
 
 <script>
 import * as echarts from "echarts";
 import "echarts-gl";
+import { VueCropper }  from 'vue-cropper' 
+
 export default {
   name: "HelloWorld",
   data() {
     return {
-      foo: 10
+      foo: 10,
+      option: {
+        img: '',
+        size: 1,
+        outputType: 'jpg',
+        autoCrop: true,
+        autoCropWidth: 200,
+        autoCropHeight: 200,
+        fixedBox: true
+      }
     }
   },
   rules: {
@@ -21,12 +44,21 @@ export default {
       message: 'foo must be greater than one'
     }
   },
+  components: {
+    VueCropper
+  },
   mounted() {
-    console.log(this.$options.rules)
-    this.loadChart1();
+    // console.log(this.$options, this.$options.data, this.$options.methods, this.$options.rules)
+    // this.loadChart1();
     //this.loadChart2();
   },
   methods: {
+    getCropData() {
+      console.log('--getCropData---')
+      this.$refs.cropperef.getCropData(data => {
+        console.log(data)
+      })
+    },
     loadChart1() {
       const myChart = echarts.init(this.$refs.chart1);
       let selectedIndex = "";
@@ -422,7 +454,11 @@ export default {
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .hello {
-  width: 600px;
-  height: 600px;
+  width: 200px;
+  height: 200px;
+}
+.cropper-box {
+  width: 200px;
+  height: 200px;
 }
 </style>

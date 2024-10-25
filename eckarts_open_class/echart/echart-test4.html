@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fetch</title>
+</head>
+
+<body>
+    <div>
+        <div>柱形图显示开盘价、收盘价、最低价、最高价</div>
+        <div>阴阳烛显示开盘价、收盘价、最低价、最高价</div>
+        <div>图表线显示收盘价</div>
+        <div>交易量开启各个图增加柱图，显示成交量tickVolume</div>
+
+        <h3>改变图表类型：</h3>
+        <label><input type="radio" name="chart" value="1">柱形图</label>
+        <label><input type="radio" name="chart" value="2">阴阳烛</label>
+        <label><input type="radio" name="chart" value="3">图表线</label>
+    </div>
+    <div id="main" style="width: 100%;height:400px;"></div>
+</body>
+
+</html>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>
+    var upColor = '#ec0000';
+    var upBorderColor = '#8A0000'
+    var downColor = '#00da3c'
+    var downBorderColor = '#008F28'
+    var myChart = echarts.init(document.getElementById('main'));
+    var chartSet = {
+        '1': [{
+            type: 'custom',
+            renderItem: function (params, api) {
+                var xValue = api.value(0);
+                var openPoint = api.coord([xValue, api.value(1)]);
+                var closePoint = api.coord([xValue, api.value(2)]);
+                var lowPoint = api.coord([xValue, api.value(3)]);
+                var highPoint = api.coord([xValue, api.value(4)]);
+                var width = api.size([1, 0])[0] * 0.8;
+
+                var style = api.style({
+                    stroke: api.value(2) > api.value(1) ? '#ec0000' : '#00da3c'
+                });
+
+                return {
+                    type: 'group',
+                    children: [{
+                        type: 'line',
+                        shape: {
+                            x1: lowPoint[0], y1: lowPoint[1],
+                            x2: highPoint[0], y2: highPoint[1]
+                        },
+                        style: style
+                    }, {
+                        type: 'line',
+                        shape: {
+                            x1: openPoint[0] - width / 2, y1: openPoint[1],
+                            x2: openPoint[0], y2: openPoint[1]
+                        },
+                        style: style
+                    }, {
+                        type: 'line',
+                        shape: {
+                            x1: closePoint[0], y1: closePoint[1],
+                            x2: closePoint[0] + width / 2, y2: closePoint[1]
+                        },
+                        style: style
+                    }]
+                };
+            },
+            data: [] // 首位为索引，后三列分别为开盘价、收盘价、最低价、最高价  
+        }, {
+            name: 'Volume',
+            type: 'bar',
+            data: [],
+            xAxisIndex: 1,
+            yAxisIndex: 1,
+            barMaxWidth: '1px',
+            itemStyle: {
+                color: upColor
+            }
+        }
+        ],
+        '2': [
+            {
+                symbolSize: 0,
+                symbol: 'none',
+                name: '日K',
+                type: 'candlestick',
+                stack: 'NZDUSD',
+                data: [],
+                color: '#c0e966',
+                itemStyle: {
+                    color: upColor,
+                    color0: downColor,
+                    borderColor: upBorderColor,
+                    borderColor0: downBorderColor
+                },
+                markPoint: {
+                    label: {},
+                    markLine: {
+                        tooltip: {
+                            show: false
+                        },
+                        symbol: ['none', 'none'],
+                        data: [
+                            [
+                                {
+                                    name: 'from lowest to highest',
+                                    type: 'min',
+                                    valueDim: 'lowest',
+                                    symbol: 'circle',
+                                    symbolSize: 10,
+                                    label: {
+                                        show: false
+                                    },
+                                    emphasis: {
+                                        label: {
+                                            show: false
+                                        }
+                                    },
+
+                                },
+                                {
+                                    type: 'max',
+                                    valueDim: 'highest',
+                                    symbol: 'circle',
+                                    symbolSize: 10,
+                                    label: {
+                                        show: false
+                                    },
+                                    emphasis: {
+                                        label: {
+                                            show: false
+                                        }
+                                    }
+                                }
+                            ],
+                            {
+                                name: 'min line on close',
+                                type: 'min',
+                                valueDim: 'close'
+                            },
+                            {
+                                name: 'max line on close',
+                                type: 'max',
+                                valueDim: 'close'
+                            }
+                        ]
+                    }
+                }
+            }, {
+                name: 'Volume',
+                type: 'bar',
+                data: [],
+                xAxisIndex: 1,
+                yAxisIndex: 1,
+                barMaxWidth: '1px',
+                itemStyle: {
+                    color: upColor
+                }
+            }
+        ],
+        '3': [
+            {
+                data: [],
+                type: 'line',
+                symbolSize: 0
+            }, {
+                name: 'Volume',
+                type: 'bar',
+                data: [],
+                xAxisIndex: 1,
+                yAxisIndex: 1,
+                barMaxWidth: '1px',
+                itemStyle: {
+                    color: upColor
+                }
+            }
+        ]
+    };
+    var option = {
+        title: {
+            text: 'GBPUSD H1,1.29 1.289 1.28729 1.28739',
+            left: 0,
+            top: "30",
+            textStyle: {
+                color: '#999',
+                fontSize: 12,
+                fontWeight: 'normal'
+            }
+        },
+        backgroundColor: '#000',
+        tooltip: {
+            trigger: 'axis',
+    		alwaysShowContent: true,
+            axisPointer: {
+                type: 'cross',
+                lineStyle: {
+                    type: 'solid',
+                    color: '#fff',
+                    width: 1,
+                    opacity: 1
+                }
+            }
+        },
+        legend: {
+            show: false,
+            data: ['日K', 'Volume']
+        },
+        grid: [{
+            show: true,
+            left: '0%',
+            right: '1%',
+            bottom: '0%',
+            borderColor: "#999",
+            borderWidth: 1,
+            width: 'auto',
+            height: '95%',
+            containLabel: true,
+            splitLine: {
+                lineStyle: {
+                    type: 'dashed', // 设置虚线类型
+                }
+            }
+        }, {
+            left: '0%',
+            bottom: '20',
+            height: '20%',
+            width: 'auto',
+            containLabel: true,
+        }],
+        xAxis: [{
+            type: 'category',
+            boundaryGap: false,
+            axisLine: { onZero: true },
+            gridIndex: 0,
+            min: 'dataMin',
+            max: 'dataMax',
+            nameTextStyle: {
+                color: '#ffffff',
+                fontSize: 12,
+                lineHeight: 30
+            },
+            axisTick: {
+                show: false,
+            },
+            splitLine: {
+                show: true,
+                lineStyle: {
+                    color: "rgba(122, 122, 122, 0.6)",
+                    width: '1',
+                    type: 'dashed'
+                },
+                axisPointer: {
+                    z: 100
+                }
+            },
+            data: [] // 时间轴
+        }, {
+            type: 'category',
+            nameTextStyle: {
+                color: '#ffffff',
+                fontSize: 12,
+                lineHeight: 30
+            },
+            gridIndex: 1,
+            data: [],
+            boundaryGap: false,
+            axisLine: { onZero: true },
+            axisTick: { show: false },
+            splitLine: { show: false },
+            axisLabel: { show: false },
+            min: 'dataMin',
+            max: 'dataMax',
+            show: false
+        }],
+        yAxis: [{
+            scale: true,
+            type: 'value',
+            position: 'right',
+            gridIndex: 0,
+            axisLine: {
+                lineStyle: { color: '#999' },
+            },
+            splitLine: {
+                show: true,
+                lineStyle: {
+                    color: "rgba(122, 122, 122, 0.6)",
+                    width: '1',
+                    type: 'dashed'
+                }
+            }
+        }, {
+            position: 'right',
+            scale: true,
+            gridIndex: 1,
+            type: 'value',
+            nameLocation: 'end',
+            axisLabel: { show: false },
+            axisLine: { show: true },
+            axisTick: { show: false },
+            splitLine: { show: false },
+            show: false,
+        }],
+        dataZoom: [
+            {
+                filerMode: 'filter',
+                textStyle: {
+                    color: '#8392A5'
+                },
+                type: 'inside',
+                xAxisIndex: [0, 1],
+                zoomLock: false,
+                show: false,
+                start: 95,
+                end: 100,
+                brushSelect: true
+            },
+            {
+                filerMode: 'filter',
+                textStyle: {
+                    color: '#8392A5'
+                },
+                type: 'inside',
+                xAxisIndex: [0, 1],
+                zoomLock: false,
+                show: false,
+                start: 95,
+                end: 100,
+                brushSelect: true
+            }
+        ],
+        series: []
+    };
+
+    var token = 'eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI4MmZmNjRjZmRhYjc0NTE0YjhkMmQyODJhNmNiYmFiZCIsInBlcm1pc3Npb25zIjpbXSwiYWNjZXNzUnVsZXMiOlt7ImlkIjoidHJhZGluZy1hY2NvdW50LW1hbmFnZW1lbnQtYXBpIiwibWV0aG9kcyI6WyJ0cmFkaW5nLWFjY291bnQtbWFuYWdlbWVudC1hcGk6cmVzdDpwdWJsaWM6KjoqIl0sInJvbGVzIjpbInJlYWRlciIsIndyaXRlciJdLCJyZXNvdXJjZXMiOlsiYWNjb3VudDokVVNFUl9JRCQ6OGI2ODQxNTgtM2YwMy00YTVhLTkyNTMtZmI5MzQ2OGFiOWZlIl19LHsiaWQiOiJtZXRhYXBpLXJlc3QtYXBpIiwibWV0aG9kcyI6WyJtZXRhYXBpLWFwaTpyZXN0OnB1YmxpYzoqOioiXSwicm9sZXMiOlsicmVhZGVyIiwid3JpdGVyIl0sInJlc291cmNlcyI6WyJhY2NvdW50OiRVU0VSX0lEJDo4YjY4NDE1OC0zZjAzLTRhNWEtOTI1My1mYjkzNDY4YWI5ZmUiXX0seyJpZCI6Im1ldGFhcGktcnBjLWFwaSIsIm1ldGhvZHMiOlsibWV0YWFwaS1hcGk6d3M6cHVibGljOio6KiJdLCJyb2xlcyI6WyJyZWFkZXIiLCJ3cml0ZXIiXSwicmVzb3VyY2VzIjpbImFjY291bnQ6JFVTRVJfSUQkOjhiNjg0MTU4LTNmMDMtNGE1YS05MjUzLWZiOTM0NjhhYjlmZSJdfSx7ImlkIjoibWV0YWFwaS1yZWFsLXRpbWUtc3RyZWFtaW5nLWFwaSIsIm1ldGhvZHMiOlsibWV0YWFwaS1hcGk6d3M6cHVibGljOio6KiJdLCJyb2xlcyI6WyJyZWFkZXIiLCJ3cml0ZXIiXSwicmVzb3VyY2VzIjpbImFjY291bnQ6JFVTRVJfSUQkOjhiNjg0MTU4LTNmMDMtNGE1YS05MjUzLWZiOTM0NjhhYjlmZSJdfSx7ImlkIjoibWV0YXN0YXRzLWFwaSIsIm1ldGhvZHMiOlsibWV0YXN0YXRzLWFwaTpyZXN0OnB1YmxpYzoqOioiXSwicm9sZXMiOlsicmVhZGVyIl0sInJlc291cmNlcyI6WyJhY2NvdW50OiRVU0VSX0lEJDo4YjY4NDE1OC0zZjAzLTRhNWEtOTI1My1mYjkzNDY4YWI5ZmUiXX0seyJpZCI6InJpc2stbWFuYWdlbWVudC1hcGkiLCJtZXRob2RzIjpbInJpc2stbWFuYWdlbWVudC1hcGk6cmVzdDpwdWJsaWM6KjoqIl0sInJvbGVzIjpbInJlYWRlciIsIndyaXRlciJdLCJyZXNvdXJjZXMiOlsiYWNjb3VudDokVVNFUl9JRCQ6OGI2ODQxNTgtM2YwMy00YTVhLTkyNTMtZmI5MzQ2OGFiOWZlIl19LHsiaWQiOiJtZXRhYXBpLXJlYWwtdGltZS1zdHJlYW1pbmctYXBpIiwibWV0aG9kcyI6WyJtZXRhYXBpLWFwaTp3czpwdWJsaWM6KjoqIl0sInJvbGVzIjpbInJlYWRlciIsIndyaXRlciJdLCJyZXNvdXJjZXMiOlsiYWNjb3VudDokVVNFUl9JRCQ6OGI2ODQxNTgtM2YwMy00YTVhLTkyNTMtZmI5MzQ2OGFiOWZlIl19LHsiaWQiOiJjb3B5ZmFjdG9yeS1hcGkiLCJtZXRob2RzIjpbImNvcHlmYWN0b3J5LWFwaTpyZXN0OnB1YmxpYzoqOioiXSwicm9sZXMiOlsicmVhZGVyIiwid3JpdGVyIl0sInJlc291cmNlcyI6WyJhY2NvdW50OiRVU0VSX0lEJDo4YjY4NDE1OC0zZjAzLTRhNWEtOTI1My1mYjkzNDY4YWI5ZmUiXX1dLCJ0b2tlbklkIjoiMjAyMTAyMTMiLCJpbXBlcnNvbmF0ZWQiOmZhbHNlLCJyZWFsVXNlcklkIjoiODJmZjY0Y2ZkYWI3NDUxNGI4ZDJkMjgyYTZjYmJhYmQiLCJpYXQiOjE3MjE1NDEwODcsImV4cCI6MTcyNDEzMzA4N30.lBPfxVn4xRYjDYPiJIFRQNMp-XNodqNE6F-MSc1jE8FY_qflQIZmKmQhEHA7ukxNL1Z9yfNmKOQFbdfNVxgnlCz8M4Z090xPhUyheuRw2TMZTADOr-FSXgKW2t84y7288LPJ7b91PItGymyCBu3yyKUW7IDfBEoIcJvh6Q_akHmzIH7cRK2eiFdyVd6HlIX0Nvn1xE8QRABHb67JyVHAvYZJtXHpPoOouUBNQ6M8rD9Ap75CGCtAkdftR2PcFWvUxWBOlCC0T_Eb_nC5Z6kRH12uUijPZDMSpVVxGC8_Pyab3PJHmVia3BYJEkq5VSOcay8wCWXrQJIu6_wiYX7Sa1bagrpmBXesD30DHjH0Blqxii5rkOjTX92E3YVjby2_7zzkLwBsHsf-GtD8LWuq89ZlaZ2dHT39ORLg2xOLI35GrgOCgGqhPigpWbkNpA6v5ToipKySio0WmsSSU7pLtfcM6jopQLn0e6QIjzddbtdRdJmLRFGPEwmKdMoueE8y-xIjWzdNX0TkfHQg27GRk3Ni3tFq1xYCDtVwN9IsoSmL0QZ4oXf7D7izlAAuR6u1z2b2VSwSYGRoztUGzeZWEN0CqtpVIurpLHvMWFqtmHt4rgN8JLbVKyNEmfTVunwoljNTgk2utb2o6rLcDLYJYOHm5vrtMqY_2vhae0jL7to';
+
+    fetch('https://mt-market-data-client-api-v1.new-york.agiliumtrade.ai/users/current/accounts/8b684158-3f03-4a5a-9253-fb93468ab9fe/historical-market-data/symbols/EURUSD/timeframes/5m/candles?startTime=2024-08-16T15:40:48.301Z&limit=1000',
+        {
+            method: 'GET',
+            headers: {
+                'auth-token': token
+            }
+        })
+        .then(response => response.json())
+        .then(fetchReturnData => {
+            console.log(fetchReturnData);
+            document.querySelectorAll('input[type="radio"]').forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                    console.log(this.name + ' 组选择了: ' + this.value);
+
+                    // 获取当前选中的 radio
+                    // 赋值 X 轴
+                    var xData = [];
+
+
+                    // 赋值 series
+                    var seriesData0 = [];
+                    var seriesData1 = [];
+                    for (var i = 0; i < fetchReturnData.length; i++) {
+                        var arr = [];
+                        if (this.value === '1') {
+                            arr.push(i);
+                        };
+                        if (this.value === '2' || this.value === '1') {
+                            arr.push(fetchReturnData[i].open);//开盘价
+                            arr.push(fetchReturnData[i].close);//收盘价
+                            arr.push(fetchReturnData[i].low);//最低价
+                            arr.push(fetchReturnData[i].high);//最高价
+                            seriesData0.push(arr);
+                        }
+                        if (this.value === '3') {
+                            seriesData0.push(fetchReturnData[i].close);
+                        }
+                        xData.push(fetchReturnData[i].time.slice(0, 10));
+                        seriesData1.push(fetchReturnData[i].tickVolume);
+                    }
+
+
+                    option.xAxis[0].data = xData;
+                    option.xAxis[1].data = xData;
+                    chartSet[this.value][0].data = seriesData0;
+                    chartSet[this.value][1].data = seriesData1;
+                    option.series = chartSet[this.value];
+
+                    // 渲染图表
+                    myChart.setOption(option)
+                    // myChart.on('rendered', function() {  
+                        console.log('-----rendered-----')
+                        myChart.dispatchAction({  
+                            type: 'showTip',  
+                            position: 'center'
+                        });
+                    //}); 
+                });
+            });
+        })
+        .catch(error => console.error('Error:', error)); 
+</script>

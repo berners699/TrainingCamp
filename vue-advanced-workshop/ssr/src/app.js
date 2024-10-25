@@ -1,0 +1,13 @@
+// 通用入口，核心作用创建vue实例
+import Vue from 'vue'
+import App from './App.vue'
+import createRouter from './router'
+
+export default function createApp() {
+  const router = createRouter()
+  const app = new Vue({
+    router,
+    render: h => h(App)
+  });
+  return {app, router}
+}
