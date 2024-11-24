@@ -1,0 +1,264 @@
+{
+    "state": true,
+    "data": [
+        {
+            "userId": "f328a8c43b3540ff9003b68aeb5d114b",
+            "organId": "b3d813dcca914b35bebc862d71511648",
+            "creditCode": "895435476159875315",
+            "industry": "B000,0600,0610",
+            "empRel": "1",
+            "province": "110000",
+            "city": "110100",
+            "isSelect": "1",
+            "organType": "2",
+            "businessModule": "",
+            "loginName": "yjl127",
+            "organCode": "1652681616594",
+            "userType": "3",
+            "businessURL": "",
+            "organName": "测试统一",
+            "organRel": "1",
+            "id": "a2f2047bd4df11ec838f84139f49ec4f",
+            "createTime": "2022-05-16 14:15:52",
+            "isDel": "0",
+            "isDefault": "0"
+        },
+        {
+            "isDefault": "0",
+            "city": "110100",
+            "businessModule": "",
+            "organId": "8ab3e996d3d24cc09f13210a74b0ddda",
+            "organType": "2",
+            "province": "110000",
+            "organRel": "1",
+            "organCode": "1703557871972",
+            "businessURL": "",
+            "organName": "127",
+            "creditCode": "1233212211",
+            "userType": "5",
+            "loginName": "yjl127",
+            "industry": "A000",
+            "isSelect": "0",
+            "userId": "f328a8c43b3540ff9003b68aeb5d114b",
+            "id": "a52f8ad6b44e11ee933284139f4a3ab5",
+            "isDel": "0",
+            "createTime": "2024-01-16 17:07:17"
+        },
+        {
+            "city": "131100",
+            "loginName": "yjl127",
+            "isSelect": "0",
+            "id": "337856285bed11ed9d1d84139f4a3ab5",
+            "empRel": "1",
+            "userId": "f328a8c43b3540ff9003b68aeb5d114b",
+            "province": "130000",
+            "organId": "4d04f14dddff44038139a87fce994a4b",
+            "industry": "D000,4600,4690",
+            "organCode": "1667530877472",
+            "businessModule": "",
+            "businessURL": "",
+            "isDefault": "0",
+            "organType": "2",
+            "organRel": "1",
+            "organName": "2022051601改服务商",
+            "creditCode": "856498564851565898",
+            "isDel": "0",
+            "userType": "5",
+            "createTime": "2022-11-04 11:03:05"
+        },
+        {
+            "province": "110000",
+            "businessURL": "",
+            "userId": "f328a8c43b3540ff9003b68aeb5d114b",
+            "isSelect": "0",
+            "isDel": "0",
+            "organId": "3129679b8ef342b584ce169eb7fcf4e6",
+            "industry": "A000,0100",
+            "organName": "测试i6000",
+            "creditCode": "12345678900987654321",
+            "createTime": "2024-06-11 18:16:44",
+            "isDefault": "0",
+            "businessModule": "",
+            "id": "b38b8aab27db11ef933284139f4a3ab5",
+            "city": "110100",
+            "userType": "3",
+            "loginName": "yjl127",
+            "organCode": "1718099395458",
+            "organRel": "1",
+            "organType": "1"
+        },
+        {
+            "organId": "d0ab7ac58b194a22829a3eed5fc09bc0",
+            "organCode": "1704939223089",
+            "isDel": "0",
+            "businessURL": "",
+            "organName": "验证字符长度之十字符验证字符长度之十字符验证字符长度之十字符验证字符长度之十字符验证字符长度之十字符",
+            "organType": "1",
+            "userType": "3",
+            "organRel": "1",
+            "province": "130000",
+            "businessModule": "",
+            "industry": "C000,1500",
+            "id": "6aa51ae0b04a11ee933284139f4a3ab5",
+            "creditCode": "123123213212222222",
+            "userId": "f328a8c43b3540ff9003b68aeb5d114b",
+            "isSelect": "0",
+            "loginName": "yjl127",
+            "city": "130200",
+            "createTime": "2024-01-11 14:26:56",
+            "isDefault": "0"
+        },
+        {
+            "isSelect": "0",
+            "organRel": "2",
+            "loginName": "yjl127",
+            "businessModule": "",
+            "createTime": "2022-09-19 15:09:18",
+            "organType": "1",
+            "id": "93c2b65f37e911ed9d1d84139f4a3ab5",
+            "organName": "测试2345",
+            "empRel": "2",
+            "city": "140400",
+            "userId": "f328a8c43b3540ff9003b68aeb5d114b",
+            "creditCode": "989898989812121212",
+            "organCode": "1663570414961",
+            "organId": "ceb0dd22e4834ddfa10fbb26890a07a8",
+            "isDefault": "0",
+            "isDel": "0",
+            "businessURL": "",
+            "province": "140000",
+            "userType": "3",
+            "industry": "C000,1500"
+        },
+        {
+            "creditCode": "648913456216482134",
+            "userType": "3",
+            "province": "110000",
+            "id": "65002498fe6411ec9d1d84139f4a3ab5",
+            "userId": "f328a8c43b3540ff9003b68aeb5d114b",
+            "industry": "A000,0100",
+            "loginName": "yjl127",
+            "isDefault": "0",
+            "organType": "1",
+            "createTime": "2022-07-08 10:19:29",
+            "isSelect": "0",
+            "organCode": "1657246702967",
+            "organRel": "1",
+            "organId": "208b84bd99074d3a8781f1a815e263d7",
+            "businessURL": "",
+            "businessModule": "",
+            "city": "110100",
+            "organName": "测试退回已认证有数据",
+            "isDel": "0"
+        },
+        {
+            "businessModule": "",
+            "organRel": "1",
+            "organId": "f49fb4cbfe0d4f82a920e89e8b50fa33",
+            "industry": "K000,7000,7010",
+            "loginName": "yjl127",
+            "createTime": "2022-05-20 17:48:59",
+            "userType": "3",
+            "isDel": "0",
+            "isSelect": "0",
+            "id": "12144ccbd82211ecaaa884139f49ec4f",
+            "creditCode": "91210102793163423L",
+            "organCode": "1653040115477",
+            "organName": "沈阳中驰房地产开发有限公司",
+            "province": "210000",
+            "isDefault": "0",
+            "organType": "1",
+            "city": "210100",
+            "businessURL": "",
+            "userId": "f328a8c43b3540ff9003b68aeb5d114b"
+        },
+        {
+            "businessURL": "",
+            "organRel": "1",
+            "industry": "D000,4600,4690",
+            "loginName": "yjl127",
+            "organType": "1",
+            "createTime": "2022-05-16 16:14:39",
+            "isDefault": "0",
+            "userType": "3",
+            "organName": "2022051601",
+            "creditCode": "856498564851565898",
+            "isDel": "0",
+            "isSelect": "0",
+            "organId": "7e9dae6777204d69aa084a18d8063302",
+            "id": "3b3f37e2d4f011ec838f84139f49ec4f",
+            "businessModule": "",
+            "userId": "f328a8c43b3540ff9003b68aeb5d114b",
+            "organCode": "1652688800149",
+            "province": "130000",
+            "city": "131100"
+        }
+    ],
+    "timestamp": 1729046940758,
+    "salt": "1yxjhthzbqk"
+}
+
+{
+    "body": {
+        "orders": [
+            {
+                "column": "createTime",
+                "order": "desc"
+            }
+        ],
+        "page": {
+            "pageNo": 1,
+            "pageSize": 10
+        },
+        "queryFilters": [
+            {
+                "name": "providerId",
+                "value": "b3d813dcca914b35bebc862d71511648"
+            },
+            {
+                "name": "startTime",
+                "value": "2024-10-15 00:00:00"
+            },
+            {
+                "name": "endTime",
+                "value": "2024-10-16 00:01:01"
+            }
+        ]
+    },
+    "formData": {},
+    "method": "post"
+}
+{
+    "body": {
+        "orders": [
+            {
+                "column": "createTime",
+                "order": "desc"
+            }
+        ],
+        "page": {
+            "pageNo": 3,
+            "pageSize": 10
+        },
+        "queryFilters": [
+            {
+                "name": "providerId",
+                "value": "b3d813dcca914b35bebc862d71511648"
+            },
+            {
+                "name": "startTime",
+                "value": "2024-10-14 00:00:00"
+            },
+            {
+                "name": "endTime",
+                "value": "2024-10-15 00:00:00"
+            },
+            {
+                "name": "progressStatus",
+                "value": "0"
+            }
+        ]
+    },
+    "formData": {},
+    "method": "post"
+}

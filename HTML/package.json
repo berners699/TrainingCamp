@@ -12,5 +12,8 @@
     "akaba-tool-env-browser": "^1.2.1",
     "dom-to-image": "^2.6.0",
     "jspdf": "^2.5.1"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.5.136"
   }
 }

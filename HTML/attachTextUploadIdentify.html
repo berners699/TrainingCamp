@@ -1,0 +1,75 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>附件文本上传识别</title>
+</head>  
+<body>  
+    <h1>上传文本文件</h1>  
+    <input type="file" id="fileInput" accept=".txt,.csv,.pdf,.doc,.docx,.png" />  
+    <button id="uploadBtn" style="color: #21A3A1">上传并识别</button>  
+    <h2>识别结果：</h2>  
+    <pre id="result"></pre>  
+    <script src="./javascript/pdf.mjs" type="module"></script>
+    <script type="module">
+        var { pdfjsLib } = globalThis;
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "./pdf.worker.mjs";
+        document.getElementById('uploadBtn').addEventListener('click', function () {  
+            const fileInput = document.getElementById('fileInput');  
+            const file = fileInput.files[0];  
+
+            if (!file) {
+                alert('请选择一个文件！');  
+                return;  
+            }  
+
+            const reader = new FileReader();  
+
+            if (file.type === 'application/pdf') {  
+                // 处理 PDF 文件  
+                reader.onload = function (e) {  
+                    const pdfData = e.target.result;  
+                    // 使用 PDF.js 库解析 PDF  
+                    extractTextFromPDF(pdfData);  
+                };  
+                reader.readAsArrayBuffer(file);  
+            } else {
+                debugger;
+                // 处理文本文件  
+                reader.onload = function (e) {  
+                    const text = e.target.result;  
+                    document.getElementById('result').textContent = text;  
+                };  
+                reader.readAsText(file);  
+            }  
+        });  
+
+        // PDF 文件识别函数  
+        function extractTextFromPDF(pdfData) {
+            debugger;
+            const loadingTask = pdfjsLib.getDocument({ data: pdfData });  
+            loadingTask.promise.then(pdf => {  
+                let textContent = '';  
+                const numPages = pdf.numPages;  
+
+                const pagePromises = [];
+                for (let i = 1; i <= numPages; i++) {
+                    pagePromises.push(pdf.getPage(i).then(page => {
+                        return page.getTextContent().then(text => {
+                            text.items.forEach(item => {
+                                console.log('-----item--pdf内容------', item);
+                                textContent += item.str + ' ';
+                            });
+                        });
+                    }));
+                }  
+
+                Promise.all(pagePromises).then(() => {  
+                    document.getElementById('result').textContent = textContent;  
+                });  
+            });  
+        }
+    </script>  
+</body>  
+</html>  

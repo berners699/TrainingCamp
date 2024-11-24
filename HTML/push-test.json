@@ -1,0 +1,56 @@
+[
+    2024/08/15 - 09: 19: 13
+] [HTTP
+] - 200 |  1.133848746s |   39.106.136.24 | POST    
+"http://172.30.144.171:31011/gateway/api/grsg/rest/news/policy/push/create"
+
+(Request Headers)
+X-Request-Id: 40406c6344ceaa7beff246782c5b139b
+Content-Length: 1054
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36
+X-Scheme: https
+x-finger: browserKey_625afb637f97b005254f75edcc151a28
+Accept: */*
+X-Forwarded-Proto: https
+X-Original-Uri: /apiv1/rest/news/policy/push/create
+Accept-Language: zh-CN,zh;q=0.9
+AppCode: 1cc1114d059b4fc5a1f852c05bd7a631
+Sec-Ch-Ua-Platform: "Windows"
+Sec-Fetch-Dest: empty
+authorization: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyYW5kb20iOiIxZjg1OWQ1NyIsIm5hbWUiOiJwdHl5Z2x5IiwiYXBwLWNvZGUiOiIxY2MxMTE0ZDA1OWI0ZmM1YTFmODUyYzA1YmQ3YTYzMSIsImV4cCI6MTcyMzcwNTg1NiwidHlwZSI6IlVTRVIiLCJhdXRoLXR5cGUiOiJQTEFURk9STSJ9.52cJ8LKxgjs8JWSFea5fOfc2IfycnrFlPb5wqR4or_k
+Sec-Ch-Ua-Mobile: ?0
+Cookie: __GU_VER=BLACK_UAT__GU_; __BAIDUMAPDEVAK0=54C1E4B48593D7117590EABDDD2E9444E1A2C086C114A93DEF8A187193878C703CD109109F9F145DF8C485689636A8BC4AFCC1143D42C66F4A30C81A5AC978811C43D75424DDDB9882A09E4B6390E1778846AF7283D4EA9ABCEE6FA1C801C9290AB42FBCC57E3FAE4FC48A9911D4C294BECE373CFD8BE371EB9B9C7323690814S2F42B917A564CB40
+Content-Type: application/json; charset=utf-8
+X-Forwarded-Host: message.xt.nfjbill.ren
+X-Forwarded-Port: 443
+Origin: https://message.xt.nfjbill.ren:30004
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-origin
+Connection: upgrade
+Referer: https://message.xt.nfjbill.ren:30004/policyLibrary/polifyPushGlCz
+X-Real-Ip: 172.23.3.1
+IPAddress: 39.106.136.24
+x-gu-route-group: CLN_GREEN_ALL
+x-gu-route-name: BLACK
+Sec-Ch-Ua: "Not/A)Brand";v="8", "Chromium";v="126", "Google Chrome";v="126"
+x-gu-route-ver: BLACK_UAT
+Accept-Encoding: gzip, deflate, br, zstd
+
+(Request)
+{
+    "addType": "1",
+    "isDel": "0",
+    "isPush": "0",
+    "isSync": "1",
+    "isTimedPush": "0",
+    "msgContent": "北京：持续优化节能降碳管理",
+    "namedUserType": "6",
+    "namedUserTypeSub": "0",
+    "policyId": "9d69126e59fb11efb5cd84139f49ec49",
+    "policyTitle": "北京：持续优化节能降碳管理 推动绿色北京建设",
+    "sendUser": "yjl127",
+    "shieldType": "0",
+    "shieldTypeGroupIds": "",
+    "shieldUser": "",
+    "typeGroupIds": ""
+}
