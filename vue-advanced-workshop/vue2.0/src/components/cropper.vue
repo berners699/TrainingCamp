@@ -101,7 +101,7 @@ export default {
         autoCrop: true, // 是否默认生成截图框
         autoCropWidth: 330, // 默认生成截图框宽度
         autoCropHeight: 280, // 默认生成截图框高度
-        fixed: false, // 是否开启截图框宽高固定比例
+        fixed: true, // 是否开启截图框宽高固定比例
         fixedNumber: [3, 2], // 截图框的宽高比例
         full: false, // false按原比例裁切图片，不失真
         fixedBox: false, // 固定截图框大小，不允许改变
@@ -118,7 +118,14 @@ export default {
       imgeds: []
     };
   },
+  mounted() { 
+    this.counter();
+  },
   methods: {
+    counter() {
+      // static count = (count || 0) + 1;
+      console.log(`Count: `);
+    },
     // 初始化函数
     imgLoad(msg) {
       console.log("工具初始化函数=====" + msg);
