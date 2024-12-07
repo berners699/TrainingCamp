@@ -9,7 +9,7 @@ class App extends React.Component {
   render() {
     return <div className="search-text">
       <img src={logo} />
-      Hello react
+      Hello react 更变内容235555
     </div>
   }
 }
