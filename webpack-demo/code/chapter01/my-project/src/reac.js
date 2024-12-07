@@ -2,10 +2,11 @@
 
 import React from 'react';
 import ReactDOM from 'react-dom';
+import './search.css';
 
 class App extends React.Component {
   render() {
-    return <div>Hello react</div>
+    return <div className="search-text">Hello react</div>
   }
 }
 
