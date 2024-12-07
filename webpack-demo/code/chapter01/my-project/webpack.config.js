@@ -18,10 +18,11 @@ module.exports = {
                 test: /\.js$/,
                 use: 'babel-loader'
             },{
-                test: /\.css$/,
+                test: /\.less$/,
                 use: [
                     'style-loader',
-                    'css-loader'
+                    'css-loader',
+                    'less-loader'
                 ]
             }
         ]
