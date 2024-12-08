@@ -1,16 +1,46 @@
 'use strict';
 
 const path = require('path');
+const global = require('glob');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CleanWebpackPlugin = require('clean-webpack-plugin');
+const setMPA = () => {
+    const entry = {};
+    const htmlWebpackPlugins = [];
+    const entryFiles = global.sync(path.join(__dirname, './src/*/index.js'));
+    Object.keys(entryFiles).forEach(index => {
+        const entryFile = entryFiles[index];
+        const match = entryFile.match(/src\/(.*)\/index\.js/);
+        console.log('---match---', match)
+        const pageName = match && match[1];
+        entry[pageName] = entryFile;
+        htmlWebpackPlugins.push(
+            new HtmlWebpackPlugin({
+                template: path.join(__dirname, `src/${pageName}/index.html`),
+                filename: `${pageName}.html`,
+                chunks: [pageName],
+                inject: true,
+                minify: {
+                    html5: true,
+                    collapseWhitespace: true,
+                    preserveLineBreaks: false,
+                    minifyCSS: true,
+                    minifyJS: true,
+                    removeComments: false
+                }
+            }) 
+        )
+    })
+    return {
+        entry,
+        htmlWebpackPlugins
+    }
+}
+const { entry, htmlWebpackPlugins } = setMPA();
 module.exports = {
-    entry: {
-        'index': './src/index.js',
-        'search': './src/search.js',
-        'reac': './src/reac.js'
-    }, // 入口
+    entry, // 入口
     output: {   // 出口
         path: path.join(__dirname, 'dist'), // 出口路径
         filename: '[name]_[chunkhash:8].js'   // 出口文件
@@ -70,34 +100,7 @@ module.exports = {
             assetNameRegExp: /\.css$/g,
             cssProcessor: require('cssnano')
         }),
-        new CleanWebpackPlugin(),
-        new HtmlWebpackPlugin({
-            template: path.join(__dirname, 'src/index.html'),
-            filename: 'index.html',
-            chunks: ['index'],
-            inject: true,
-            minify: {
-                html5: true,
-                collapseWhitespace: true,
-                preserveLineBreaks: false,
-                minifyCSS: true,
-                minifyJS: true,
-                removeComments: false
-            }
-        }),
-        new HtmlWebpackPlugin({
-            template: path.join(__dirname, 'src/search.html'),
-            filename: 'search.html',
-            chunks: ['search'],
-            inject: true,
-            minify: {
-                html5: true,
-                collapseWhitespace: true,
-                preserveLineBreaks: false,
-                minifyCSS: true,
-                minifyJS: true,
-                removeComments: false
-            }
-        })  
-    ]
+        new CleanWebpackPlugin()
+         
+    ].concat(htmlWebpackPlugins)
 };
