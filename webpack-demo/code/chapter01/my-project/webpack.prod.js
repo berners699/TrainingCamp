@@ -102,5 +102,7 @@ module.exports = {
         }),
         new CleanWebpackPlugin()
          
-    ].concat(htmlWebpackPlugins)
+    ].concat(htmlWebpackPlugins),
+    mode: 'node',
+    devtool: 'source-map'
 };
