@@ -1,7 +1,6 @@
 import Vue from "vue";
 import Router from "vue-router";
 import upload from "@/components/upload";
-import HelloWorld from "@/components/HelloWorld";
 import Atemp from "@/components/Atemp";
 import Index from "@/components/Index";
 

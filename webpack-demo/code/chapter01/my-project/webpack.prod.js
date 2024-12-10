@@ -7,6 +7,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CleanWebpackPlugin = require('clean-webpack-plugin');
+const HtmlWebpackExternalsPlugin = require('html-webpack-externals-plugin');
 const setMPA = () => {
     const entry = {};
     const htmlWebpackPlugins = [];
@@ -14,14 +15,14 @@ const setMPA = () => {
     Object.keys(entryFiles).forEach(index => {
         const entryFile = entryFiles[index];
         const match = entryFile.match(/src\/(.*)\/index\.js/);
-        console.log('---match---', match)
+        // console.log('---match---', match)
         const pageName = match && match[1];
         entry[pageName] = entryFile;
         htmlWebpackPlugins.push(
             new HtmlWebpackPlugin({
                 template: path.join(__dirname, `src/${pageName}/index.html`),
                 filename: `${pageName}.html`,
-                chunks: [pageName],
+                chunks: ['verdors', 'commons', pageName],
                 inject: true,
                 minify: {
                     html5: true,
@@ -102,8 +103,44 @@ module.exports = {
             assetNameRegExp: /\.css$/g,
             cssProcessor: require('cssnano')
         }),
-        new CleanWebpackPlugin()
+        /* new HtmlWebpackExternalsPlugin({
+            externals: [{
+                module: 'react',
+                entry: 'https://unpkg.com/react@18/umd/react.development.js',
+                global: 'React'
+            },
+            {
+                module: 'react-dom',
+                entry: 'https://unpkg.com/react-dom@18/umd/react-dom.development.js',
+                global: 'ReactDom'
+            }]
+         }), */
          
+        new CleanWebpackPlugin()
     ].concat(htmlWebpackPlugins),
-    mode: 'production'
+    /*optimization: { //分离基础库
+        splitChunks: {
+            cacheGroups: {
+                commons: {
+                    test: /(react|react-dom)/,
+                    name: 'verdors',
+                    chunks: 'all'
+                }
+            }
+        }
+    },*/
+    optimization: { //分离公共模块
+        splitChunks: {
+            minSize: 0,
+            cacheGroups: {
+                commons: {
+                    name: 'commons',
+                    chunks: 'all',
+                    minChunks: 2
+                }
+            }
+        }
+    },
+    mode: 'production',
+    // devtool: 'source-map'
 };

@@ -49,7 +49,7 @@ export default {
   },
   mounted() {
     // console.log(this.$options, this.$options.data, this.$options.methods, this.$options.rules)
-    // this.loadChart1();
+    this.loadChart1();
     //this.loadChart2();
   },
   methods: {
