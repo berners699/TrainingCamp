@@ -1,0 +1,168 @@
+{
+    "state": true,
+    "data": {
+        "lastModifyLoginname": "cs_nw01",
+        "reportFrom": "1",
+        "timeUpdateFlag": true,
+        "esOT": "2024-01-01",
+        "bussKind": "2",
+        "seITName": "模型测算电量（有检测）",
+        "authUnit": "认证单位3",
+        "isDeviationName": "",
+        "deptCode": "10000028",
+        "projectName": "测试项目名称1",
+        "businessModelTwo": "030202",
+        "ts": "0201002,0201001",
+        "hasMoni": "01",
+        "effNote": "成效备注3",
+        "saveElecParamList": [
+            {
+                "monthly": "202410",
+                "deptCode": "10000028",
+                "bussVal": "{\"postReformElectricPumpEfficiency\":4,\"electricPumpAnnualOperatingHours\":3,\"averageAnnualUtilizationHours\":5,\"postReformElectricPumpAvgPower\":2,\"pn\":\"123\",\"preReformElectricPumpEfficiency\":1,\"tc\":\"0201\",\"ts\":\"0201002\"}",
+                "id": "tj-11",
+                "pn": "tj-1",
+                "tcName": "电机拖动类",
+                "tsName": "电动泵改造项目",
+                "bussValMap": {
+                    "electricPumpAnnualOperatingHours": 3,
+                    "averageAnnualUtilizationHours": 5,
+                    "postReformElectricPumpAvgPower": 2,
+                    "pn": "123",
+                    "preReformElectricPumpEfficiency": 1,
+                    "tc": "0201",
+                    "ts": "0201002",
+                    "postReformElectricPumpEfficiency": 4
+                },
+                "reportType": "M01",
+                "ts": "0201002",
+                "calculateSe": 2,
+                "tc": "0201",
+                "bussValColumList": [
+                    {
+                        "columnName": "postReformElectricPumpAvgPower",
+                        "columnComment": "p2改造后电动泵平均功率kw"
+                    },
+                    {
+                        "columnName": "electricPumpAnnualOperatingHours",
+                        "columnComment": "t0电动泵年平均运行小时数"
+                    },
+                    {
+                        "columnName": "postReformElectricPumpEfficiency",
+                        "columnComment": "η2改造后电动泵效率%"
+                    },
+                    {
+                        "columnName": "preReformElectricPumpEfficiency",
+                        "columnComment": "η1改造前电动泵效率%"
+                    },
+                    {
+                        "columnName": "averageAnnualUtilizationHours",
+                        "columnComment": "h省级电网企业统调发电设备年平均利用小时数"
+                    }
+                ],
+                "calculateSp": 1
+            },
+            {
+                "tc": "0201",
+                "bussVal": "{\"preReformAirCompressorEfficiency\":5,\"postReformAirCompressorAvgPower\":4,\"postReformAirCompressorEfficiency\":3,\"airCompressorAnnualOperatingHours\":1,\"averageAnnualUtilizationHours\":2,\"pn\":\"123\",\"tc\":\"0201\",\"ts\":\"0201001\"}",
+                "calculateSp": 3,
+                "calculateSe": 4,
+                "id": "tj-12",
+                "reportType": "M01",
+                "monthly": "202410",
+                "pn": "tj-1",
+                "tcName": "电机拖动类",
+                "tsName": "空压机改造项目",
+                "bussValMap": {
+                    "preReformAirCompressorEfficiency": 5,
+                    "postReformAirCompressorAvgPower": 4,
+                    "postReformAirCompressorEfficiency": 3,
+                    "airCompressorAnnualOperatingHours": 1,
+                    "averageAnnualUtilizationHours": 2,
+                    "pn": "123",
+                    "tc": "0201",
+                    "ts": "0201001"
+                },
+                "bussValColumList": [
+                    {
+                        "columnName": "postReformAirCompressorAvgPower",
+                        "columnComment": "p2改造后空压机平均功率kw"
+                    },
+                    {
+                        "columnName": "airCompressorAnnualOperatingHours",
+                        "columnComment": "t0空压机年平均运行小时数"
+                    },
+                    {
+                        "columnName": "postReformAirCompressorEfficiency",
+                        "columnComment": "η2改造后空压机效率%"
+                    },
+                    {
+                        "columnComment": "η1改造前空压机效率%",
+                        "columnName": "preReformAirCompressorEfficiency"
+                    },
+                    {
+                        "columnComment": "h省级电网企业统调发电设备年平均利用小时数",
+                        "columnName": "averageAnnualUtilizationHours"
+                    }
+                ],
+                "deptCode": "10000028",
+                "ts": "0201001"
+            }
+        ],
+        "businessDomainAttr": "1",
+        "authSp": 333,
+        "serialNumber": 0,
+        "businessModelThree": "03020201",
+        "customerIndustryThree": "04020301",
+        "note": "",
+        "bussKindName": "实施社会项目节约电力电量",
+        "eleSavingTypesName": "节约电力",
+        "statusFlagExtend": "1",
+        "authSe": 444,
+        "lastModifyTime": "2024-11-10 09:36:56",
+        "projectServiceContent": "本工程为工程类项目，在武汉市水务集团蔡甸区自来水公司净水厂一期开展综合能源服务项目",
+        "versionNum": "3",
+        "businessDomainAttrName": "重点业务领域",
+        "seIT": "2",
+        "statusFlagExtendName": "审核通过",
+        "serviceDetail": "0102020102",
+        "orginDU": "初步设计单位3",
+        "statusFlag": "1",
+        "projectNum": 1,
+        "deviceManu": "主要设备厂家3",
+        "proCU": "项目建设单位3",
+        "lastModifyUserid": "97924286edb24cf1be7c67228733467f",
+        "monthly": "202410",
+        "customerIndustryTwo": "040203",
+        "projectFrom": "0202",
+        "proMU": "项目运维单位3",
+        "se": 222,
+        "proCT": "13812121212",
+        "hasMoniName": "是",
+        "moniMethod": "监测方式3",
+        "orginRU": "初设评审单位3",
+        "reportTime": "2022-01-05 17:08:21",
+        "projectCode": "tj-1",
+        "yearIncome": 236.7,
+        "customerGroup": "010202",
+        "convFac": 0.85,
+        "operNote": "投运备注3",
+        "projectAttachmentList": [],
+        "lastModifyUsername": "测试内网总部",
+        "tc": "0201",
+        "sp": 111,
+        "businessType": "0102",
+        "businessModelOne": "0302",
+        "isNew": "2",
+        "userName": "用户名称1",
+        "eleSavingTypes": "01",
+        "energySystem": "01020201",
+        "customerIndustryOne": "0402",
+        "seProNum": "tj-311111",
+        "proLeader": "项目负责人1",
+        "isDel": "0",
+        "id": "tj-1",
+        "userAddr": "用户地址1"
+    },
+    "timestamp": 1731291309099
+}

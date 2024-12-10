@@ -3,6 +3,7 @@
         <ul>
             <li @click="comp = 'funtor'">柯里化|偏函数|thunk</li>
             <li @click="comp = 'tuple'">元组</li>
+            <li @click="comp = 'echarts'">3D 饼图</li>
         </ul>
         <component :is="comp"/>
     </div>
@@ -10,6 +11,7 @@
 <script>
 import funtor from './funtor.vue'
 import tuple from './tuple.vue'
+import echarts from './echarts.vue'
 export default {
     data() {
         return {
@@ -17,7 +19,7 @@ export default {
         }
     },
     components: {
-        funtor, tuple
+        funtor, tuple, echarts
     }
 }
 </script>
