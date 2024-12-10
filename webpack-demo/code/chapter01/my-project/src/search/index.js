@@ -7,9 +7,26 @@ import logo from './images/logo.png';
 import './search.less';
 
 class App extends React.Component {
+  constructor() {
+    super(...arguments);
+    this.state = {
+      Text: null
+    }
+  }
+  loadComponent() {
+    import('./text.js').then(res => {
+      this.setState({
+        Text: res.default
+      })
+    })
+  }
   render() {
+    const { Text } = this.state
     return <div className="search-text">
-      <img src={logo} />
+      {
+        Text ? <Text /> : null
+      }
+      <img src={logo} onClick={ this.loadComponent.bind(this)}/>
       Hello react 更变内容235555
     </div>
   }

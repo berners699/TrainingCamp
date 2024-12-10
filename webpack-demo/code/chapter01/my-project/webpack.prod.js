@@ -2,6 +2,7 @@
 
 const path = require('path');
 const global = require('glob');
+const webpack = require('webpack');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
@@ -49,7 +50,8 @@ module.exports = {
         rules: [
             {
                 test: /\.js$/,
-                use: 'babel-loader'
+                use: 'babel-loader',
+                // use: ['babel-loader', 'eslint-loader']
             },{
                 test: /\.less$/,
                 use: [
@@ -103,6 +105,5 @@ module.exports = {
         new CleanWebpackPlugin()
          
     ].concat(htmlWebpackPlugins),
-    mode: 'node',
-    devtool: 'source-map'
+    mode: 'production'
 };
