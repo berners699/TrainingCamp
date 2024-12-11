@@ -142,5 +142,6 @@ module.exports = {
         }
     },
     mode: 'production',
+    stats: 'errors-only'
     // devtool: 'source-map'
 };
