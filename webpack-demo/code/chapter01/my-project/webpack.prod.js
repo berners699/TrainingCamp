@@ -8,6 +8,7 @@ const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CleanWebpackPlugin = require('clean-webpack-plugin');
 const HtmlWebpackExternalsPlugin = require('html-webpack-externals-plugin');
+const FirendlyErrorsWebpackPlugin = require('friendly-errors-webpack-plugin');
 const setMPA = () => {
     const entry = {};
     const htmlWebpackPlugins = [];
@@ -103,7 +104,7 @@ module.exports = {
             assetNameRegExp: /\.css$/g,
             cssProcessor: require('cssnano')
         }),
-        /* new HtmlWebpackExternalsPlugin({
+        new HtmlWebpackExternalsPlugin({
             externals: [{
                 module: 'react',
                 entry: 'https://unpkg.com/react@18/umd/react.development.js',
@@ -114,9 +115,18 @@ module.exports = {
                 entry: 'https://unpkg.com/react-dom@18/umd/react-dom.development.js',
                 global: 'ReactDom'
             }]
-         }), */
-         
-        new CleanWebpackPlugin()
+        }),
+        new CleanWebpackPlugin(),
+        new FirendlyErrorsWebpackPlugin(),
+        function() {
+            this.hooks.done.tap('done', (stats) => {
+                if (stats.compilation.errors && stats.compilation.errors.length && process.argv.indexOf('--watch') == -1)
+                {
+                    console.log('build error');
+                    process.exit(1);
+                }
+            })
+        },
     ].concat(htmlWebpackPlugins),
     /*optimization: { //分离基础库
         splitChunks: {

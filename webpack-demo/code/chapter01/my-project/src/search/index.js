@@ -31,7 +31,6 @@ class App extends React.Component {
         Text ? <Text /> : null
       }
       <img src={logo} onClick={ this.loadComponent.bind(this)}/>
-      Hello react 更变内容235555
     </div>
   }
 }
