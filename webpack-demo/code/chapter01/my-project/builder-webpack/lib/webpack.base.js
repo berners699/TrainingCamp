@@ -113,7 +113,7 @@ module.exports = {
     }),
     new CleanWebpackPlugin(), // 目录清理
     new FirendlyErrorsWebpackPlugin(), // 命令行信息显示优化
-    () => { // 错误捕获和处理
+    function errorPlugin { // 错误捕获和处理
       this.hooks.done.tap('done', (stats) => {
         if (stats.compilation.errors && stats.compilation.errors.length && process.argv.indexOf('--watch') === -1) {
           process.exit(1);
