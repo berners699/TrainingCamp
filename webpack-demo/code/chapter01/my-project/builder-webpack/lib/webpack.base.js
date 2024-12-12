@@ -1,12 +1,13 @@
 
 
-const global = require('glob');
-const path = require('path');
+
 const autoprefixer = require('autoprefixer');
+const glob = require('glob');
+const path = require('path');
 const CleanWebpackPlugin = require('clean-webpack-plugin');
+const FriendlyErrorsWebpackPlugin = require('friendly-errors-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const FirendlyErrorsWebpackPlugin = require('friendly-errors-webpack-plugin');
 /**
  * 基础配置
  * @param {*Object} webpackConfig
@@ -19,43 +20,53 @@ const FirendlyErrorsWebpackPlugin = require('friendly-errors-webpack-plugin');
  * 错误捕获和处理
  * CSS提取
 */
+
+// template 目录
+const projectRoot = process.cwd();
+
 const setMPA = () => {
   const entry = {};
   const htmlWebpackPlugins = [];
-  const entryFiles = global.sync(path.join(__dirname, './src/*/index.js'));
-  Object.keys(entryFiles).forEach((index) => {
-    const entryFile = entryFiles[index];
-    const match = entryFile.match(/src\/(.*)\/index\.js/);
-    // console.log('---match---', match)
-    const pageName = match && match[1];
-    entry[pageName] = entryFile;
-    htmlWebpackPlugins.push(
-      new HtmlWebpackPlugin({
-        template: path.join(__dirname, `src/${pageName}/index.html`),
-        filename: `${pageName}.html`,
-        chunks: ['verdors', 'commons', pageName],
-        inject: true,
-        minify: {
-          html5: true,
-          collapseWhitespace: true,
-          preserveLineBreaks: false,
-          minifyCSS: true,
-          minifyJS: true,
-          removeComments: false,
-        },
-      }),
-    );
-  });
+  const entryFiles = glob.sync(path.join(projectRoot, './src/*/index.js'));
+
+  Object.keys(entryFiles)
+    .map((index) => {
+      const entryFile = entryFiles[index];
+      const match = entryFile.match(/src\/(.*)\/index\.js/);
+      const pageName = match && match[1];
+
+      entry[pageName] = entryFile;
+      return htmlWebpackPlugins.push(
+        new HtmlWebpackPlugin({
+          inlineSource: '.css$',
+          template: path.join(projectRoot, `./src/${pageName}/index.html`),
+          filename: `${pageName}.html`,
+          chunks: ['vendors', pageName],
+          inject: true,
+          minify: {
+            html5: true,
+            collapseWhitespace: true,
+            preserveLineBreaks: false,
+            minifyCSS: true,
+            minifyJS: true,
+            removeComments: false,
+          },
+        })
+      );
+    });
+
   return {
     entry,
     htmlWebpackPlugins,
   };
 };
+
 const { entry, htmlWebpackPlugins } = setMPA();
+
 module.exports = {
   entry, // 多页面入口
   output: { // 多页面出口
-    path: path.join(__dirname, 'dist'), // 出口路径
+    path: path.join(projectRoot, 'dist'), // 出口路径
     filename: '[name]_[chunkhash:8].js', // 出口文件
   },
   // 资源解析
@@ -65,6 +76,12 @@ module.exports = {
         test: /\.js$/, // 解析es6
         use: 'babel-loader',
         // use: ['babel-loader', 'eslint-loader']
+      }, {
+        test: /.css$/,
+        use: [
+          MiniCssExtractPlugin.loader,
+          'css-loader',
+        ],
       }, {
         test: /\.less$/,
         use: [
@@ -76,7 +93,7 @@ module.exports = {
             options: {
               plugins: () => [
                 autoprefixer({ // css前缀补齐
-                  browsers: ['last 2 versions', '> 1%', 'ios 7'],
+                  browsers: ['last 2 version', '> 1%', 'ios 7'],
                 }),
               ],
             },
@@ -112,8 +129,8 @@ module.exports = {
       filename: '[name]_[contenthash:8].css',
     }),
     new CleanWebpackPlugin(), // 目录清理
-    new FirendlyErrorsWebpackPlugin(), // 命令行信息显示优化
-    function errorPlugin { // 错误捕获和处理
+    new FriendlyErrorsWebpackPlugin(), // 命令行信息显示优化
+    function errorPlugin() { // 错误捕获和处理
       this.hooks.done.tap('done', (stats) => {
         if (stats.compilation.errors && stats.compilation.errors.length && process.argv.indexOf('--watch') === -1) {
           process.exit(1);
@@ -121,4 +138,5 @@ module.exports = {
       });
     },
   ].concat(htmlWebpackPlugins), // html文件生成
+  stats: 'errors-only',
 };

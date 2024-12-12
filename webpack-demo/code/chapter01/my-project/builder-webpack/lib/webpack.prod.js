@@ -1,8 +1,9 @@
-const merge = require('webpack-merge');
-const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin');
-const HtmlWebpackExternalsPlugin = require('html-webpack-externals-plugin');
 const cssnano = require('cssnano');
+const merge = require('webpack-merge');
+const HtmlWebpackExternalsPlugin = require('html-webpack-externals-plugin');
+const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 const baseConfig = require('./webpack.base');
+
 /**
  * 代码压缩
  * 文件指纹
@@ -15,7 +16,7 @@ const prodConfig = {
   mode: 'production', // tree shaking, scope hoisting
 
   plugins: [
-    new OptimizeCssAssetsPlugin({ // 代码压缩
+    new OptimizeCSSAssetsPlugin({ // 代码压缩
       assetNameRegExp: /\.css$/g,
       cssProcessor: cssnano,
     }),
@@ -37,7 +38,7 @@ const prodConfig = {
       minSize: 0,
       cacheGroups: {
         commons: {
-          name: 'commons',
+          name: 'vendors',
           chunks: 'all',
           minChunks: 2,
         },
@@ -45,4 +46,5 @@ const prodConfig = {
     },
   },
 };
+
 module.exports = merge(baseConfig, prodConfig);
