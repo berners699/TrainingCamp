@@ -21,7 +21,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
  * CSS提取
 */
 
-// template 目录
+// 返回运行当前脚本的工作目录的路径,template 目录
 const projectRoot = process.cwd();
 
 const setMPA = () => {
@@ -73,7 +73,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.js$/, // 解析es6
+        test: /.js$/, // 解析es6
         use: 'babel-loader',
         // use: ['babel-loader', 'eslint-loader']
       }, {
@@ -83,7 +83,7 @@ module.exports = {
           'css-loader',
         ],
       }, {
-        test: /\.less$/,
+        test: /.less$/,
         use: [
           MiniCssExtractPlugin.loader, // css提取
           'css-loader', // 解析css
@@ -106,7 +106,7 @@ module.exports = {
           },
         ],
       }, {
-        test: /\.(png|jpg)$/, // 解析图片，hash指纹
+        test: /.(png|jpg)$/, // 解析图片，hash指纹
         use: {
           loader: 'file-loader',
           options: {
@@ -114,7 +114,7 @@ module.exports = {
           },
         },
       }, {
-        test: /\.(woff|woff2|eot|ttf|otf)$/, // 解析字体，hash指纹
+        test: /.(woff|woff2|eot|ttf|otf)$/, // 解析字体，hash指纹
         use: {
           loader: 'file-loader',
           options: {
