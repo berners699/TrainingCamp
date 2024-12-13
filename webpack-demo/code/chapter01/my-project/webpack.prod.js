@@ -3,12 +3,16 @@
 const path = require('path');
 const global = require('glob');
 const webpack = require('webpack');
+const SpeedMeasureWebpackPlugin = require('speed-measure-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CleanWebpackPlugin = require('clean-webpack-plugin');
 const HtmlWebpackExternalsPlugin = require('html-webpack-externals-plugin');
 const FirendlyErrorsWebpackPlugin = require('friendly-errors-webpack-plugin');
+const BundleAnalyzerPluginPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
+const smp = new SpeedMeasureWebpackPlugin();
+
 const setMPA = () => {
     const entry = {};
     const htmlWebpackPlugins = [];
@@ -42,7 +46,7 @@ const setMPA = () => {
     }
 }
 const { entry, htmlWebpackPlugins } = setMPA();
-module.exports = {
+module.exports = smp.wrap({
     entry, // 入口
     output: {   // 出口
         path: path.join(__dirname, 'dist'), // 出口路径
@@ -104,20 +108,20 @@ module.exports = {
             assetNameRegExp: /\.css$/g,
             cssProcessor: require('cssnano')
         }),
-        new HtmlWebpackExternalsPlugin({
-            externals: [{
-                module: 'react',
-                entry: 'https://unpkg.com/react@18/umd/react.development.js',
-                global: 'React'
-            },
-            {
-                module: 'react-dom',
-                entry: 'https://unpkg.com/react-dom@18/umd/react-dom.development.js',
-                global: 'ReactDom'
-            }]
-        }),
+        // new HtmlWebpackExternalsPlugin({
+        //     externals: [{
+        //         module: 'react',
+        //         entry: 'https://unpkg.com/react@18/umd/react.development.js',
+        //         global: 'React'
+        //     },
+        //     {
+        //         module: 'react-dom',
+        //         entry: 'https://unpkg.com/react-dom@18/umd/react-dom.development.js',
+        //         global: 'ReactDom'
+        //     }]
+        // }),
         new CleanWebpackPlugin(),
-        new FirendlyErrorsWebpackPlugin(),
+        // new FirendlyErrorsWebpackPlugin(),
         function() {
             this.hooks.done.tap('done', (stats) => {
                 if (stats.compilation.errors && stats.compilation.errors.length && process.argv.indexOf('--watch') == -1)
@@ -127,6 +131,7 @@ module.exports = {
                 }
             })
         },
+        new BundleAnalyzerPluginPlugin()
     ].concat(htmlWebpackPlugins),
     /*optimization: { //分离基础库
         splitChunks: {
@@ -152,6 +157,6 @@ module.exports = {
         }
     },
     mode: 'production',
-    stats: 'errors-only'
+    // stats: 'errors-only'
     // devtool: 'source-map'
-};
+});

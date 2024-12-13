@@ -1,9 +1,10 @@
 {
-  "name": "builder-webpack",
+  "name": "webpack-practice",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "./node_modules/.bin/mocha",
+    "cover": "istanbul cover ./node_modules/.bin/mocha",
     "eslint": "eslint ./lib --fix"
   },
   "keywords": [],
@@ -11,10 +12,12 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "assert": "^2.0.0",
     "babel-eslint": "^10.0.1",
     "eslint": "^5.16.0",
     "eslint-config-airbnb-base": "^13.1.0",
     "glob": "^7.1.4",
+    "istanbul": "^0.4.5",
     "mocha": "^6.1.4",
     "rimraf": "^2.6.3",
     "webpack-merge": "^4.2.1"
