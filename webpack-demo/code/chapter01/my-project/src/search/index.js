@@ -6,6 +6,7 @@ import ReactDOM from 'react-dom';
 import logo from './images/logo.png';
 import './search.less';
 import '../../common';
+import bg from './images/big.jpg';
 import { a } from './treeShaking';
 if (false) {
   a();
@@ -30,6 +31,7 @@ class App extends React.Component {
       {
         Text ? <Text /> : null
       }
+      <img src={bg}/>
       <img src={logo} onClick={ this.loadComponent.bind(this)}/>
     </div>
   }
