@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 module.exports = function(source) {
+    // 参数获取
     const { name } = loaderUtils.getOptions(this);
 
     const url = loaderUtils.interpolateName(this, "[name].[ext]", {
@@ -14,7 +15,7 @@ module.exports = function(source) {
     
     // this.cacheable(false);
     // const callback = this.async();
-    // console.log('name', name);
+    console.log('name', name);
 
     const json = JSON.stringify(source)
         .replace('foo', '')
@@ -28,10 +29,13 @@ module.exports = function(source) {
     //     callback(null, data);
     // });
     // 
-
+    // 抛出错误 1
     // throw new Error('Error');
 
-    return `export default ${json}`;
-    // this.callback(null, json, 2, 3, 4);
+    // return `export default ${json}`;
+    // 抛出错误 2
+    // this.callback(new Error('Error'), json, 2, 3, 4);
+    // 回传多个值
+    this.callback(null, json, 2, 3, 4);
 
 }

@@ -61,7 +61,7 @@ module.exports = class Compiler {
                 require('${this.entry}');
             })({${modules}})
         `;
-    
+    // console.log(bundle)
         fs.writeFileSync(outputPath, bundle, 'utf-8');
     }
 };
