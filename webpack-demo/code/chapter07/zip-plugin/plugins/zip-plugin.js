@@ -1,5 +1,6 @@
 const JSZip = require('jszip');
 const path = require('path');
+// 处理和管理前端资源
 const RawSource = require('webpack-sources').RawSource;
 const zip = new JSZip();
 
