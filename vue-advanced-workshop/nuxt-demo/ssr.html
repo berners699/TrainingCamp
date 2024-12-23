@@ -1,0 +1,276 @@
+<!doctype html>
+<html data-n-head-ssr lang="en" data-n-head="%7B%22lang%22:%7B%22ssr%22:%22en%22%7D%7D">
+
+<head>
+    <meta data-n-head="ssr" charset="utf-8">
+    <meta data-n-head="ssr" name="viewport" content="width=device-width, initial-scale=1">
+    <meta data-n-head="ssr" data-hid="description" name="description" content="">
+    <meta data-n-head="ssr" name="format-detection" content="telephone=no">
+    <meta data-n-head="ssr" data-hid="charset" charset="utf-8">
+    <meta data-n-head="ssr" data-hid="mobile-web-app-capable" name="mobile-web-app-capable" content="yes">
+    <meta data-n-head="ssr" data-hid="apple-mobile-web-app-title" name="apple-mobile-web-app-title" content="nuxt-demo">
+    <meta data-n-head="ssr" data-hid="og:type" name="og:type" property="og:type" content="website">
+    <meta data-n-head="ssr" data-hid="og:title" name="og:title" property="og:title" content="nuxt-demo">
+    <meta data-n-head="ssr" data-hid="og:site_name" name="og:site_name" property="og:site_name" content="nuxt-demo">
+    <title>nuxt-demo</title>
+    <link data-n-head="ssr" rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link data-n-head="ssr" data-hid="shortcut-icon" rel="shortcut icon" href="/_nuxt/icons/icon_64x64.e3e9fb.png">
+    <link data-n-head="ssr" data-hid="apple-touch-icon" rel="apple-touch-icon"
+        href="/_nuxt/icons/icon_512x512.e3e9fb.png" sizes="512x512">
+    <link data-n-head="ssr" rel="manifest" href="/_nuxt/manifest.f18908e4.json" data-hid="manifest">
+    <link rel="preload" href="/_nuxt/runtime.js" as="script">
+    <link rel="preload" href="/_nuxt/commons/app.js" as="script">
+    <link rel="preload" href="/_nuxt/vendors/app.js" as="script">
+    <link rel="preload" href="/_nuxt/app.js" as="script">
+    <link rel="preload" href="/_nuxt/pages/index.js" as="script">
+    <style data-vue-ssr-id="15f0552d:0">
+        /**
+ * prism.js default theme for JavaScript, CSS and HTML
+ * Based on dabblet (http://dabblet.com)
+ * @author Lea Verou
+ */
+
+        code[class*="language-"],
+        pre[class*="language-"] {
+            color: black;
+            background: none;
+            text-shadow: 0 1px white;
+            font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+            font-size: 1em;
+            text-align: left;
+            white-space: pre;
+            word-spacing: normal;
+            word-break: normal;
+            word-wrap: normal;
+            line-height: 1.5;
+
+            -moz-tab-size: 4;
+            -o-tab-size: 4;
+            tab-size: 4;
+
+            -webkit-hyphens: none;
+            hyphens: none;
+        }
+
+        pre[class*="language-"]::-moz-selection,
+        pre[class*="language-"] ::-moz-selection,
+        code[class*="language-"]::-moz-selection,
+        code[class*="language-"] ::-moz-selection {
+            text-shadow: none;
+            background: #b3d4fc;
+        }
+
+        pre[class*="language-"]::-moz-selection,
+        pre[class*="language-"] ::-moz-selection,
+        code[class*="language-"]::-moz-selection,
+        code[class*="language-"] ::-moz-selection {
+            text-shadow: none;
+            background: #b3d4fc;
+        }
+
+        pre[class*="language-"]::selection,
+        pre[class*="language-"] ::selection,
+        code[class*="language-"]::selection,
+        code[class*="language-"] ::selection {
+            text-shadow: none;
+            background: #b3d4fc;
+        }
+
+        @media print {
+
+            code[class*="language-"],
+            pre[class*="language-"] {
+                text-shadow: none;
+            }
+        }
+
+        /* Code blocks */
+
+        pre[class*="language-"] {
+            padding: 1em;
+            margin: .5em 0;
+            overflow: auto;
+        }
+
+        :not(pre)>code[class*="language-"],
+        pre[class*="language-"] {
+            background: #f5f2f0;
+        }
+
+        /* Inline code */
+
+        :not(pre)>code[class*="language-"] {
+            padding: .1em;
+            border-radius: .3em;
+            white-space: normal;
+        }
+
+        .token.comment,
+        .token.prolog,
+        .token.doctype,
+        .token.cdata {
+            color: slategray;
+        }
+
+        .token.punctuation {
+            color: #999;
+        }
+
+        .token.namespace {
+            opacity: .7;
+        }
+
+        .token.property,
+        .token.tag,
+        .token.boolean,
+        .token.number,
+        .token.constant,
+        .token.symbol,
+        .token.deleted {
+            color: #905;
+        }
+
+        .token.selector,
+        .token.attr-name,
+        .token.string,
+        .token.char,
+        .token.builtin,
+        .token.inserted {
+            color: #690;
+        }
+
+        .token.operator,
+        .token.entity,
+        .token.url,
+        .language-css .token.string,
+        .style .token.string {
+            color: #9a6e3a;
+            /* This background color was intended by the author of this theme. */
+            background: hsla(0, 0%, 100%, .5);
+        }
+
+        .token.atrule,
+        .token.attr-value,
+        .token.keyword {
+            color: #07a;
+        }
+
+        .token.function,
+        .token.class-name {
+            color: #DD4A68;
+        }
+
+        .token.regex,
+        .token.important,
+        .token.variable {
+            color: #e90;
+        }
+
+        .token.important,
+        .token.bold {
+            font-weight: bold;
+        }
+
+        .token.italic {
+            font-style: italic;
+        }
+
+        .token.entity {
+            cursor: help;
+        }
+    </style>
+    <style data-vue-ssr-id="e753d390:0">
+        .nuxt-progress {
+            position: fixed;
+            top: 0px;
+            left: 0px;
+            right: 0px;
+            height: 2px;
+            width: 0%;
+            opacity: 1;
+            transition: width 0.1s, opacity 0.4s;
+            background-color: black;
+            z-index: 999999;
+        }
+
+        .nuxt-progress.nuxt-progress-notransition {
+            transition: none;
+        }
+
+        .nuxt-progress-failed {
+            background-color: red;
+        }
+    </style>
+    <style data-vue-ssr-id="04f04095:0">
+        .nuxt__build_indicator[data-v-71e9e103] {
+            box-sizing: border-box;
+            position: fixed;
+            font-family: monospace;
+            padding: 5px 10px;
+            border-radius: 5px;
+            box-shadow: 1px 1px 2px 0px rgba(0, 0, 0, 0.2);
+            width: 88px;
+            z-index: 2147483647;
+            font-size: 16px;
+            line-height: 1.2rem;
+        }
+
+        .v-enter-active[data-v-71e9e103],
+        .v-leave-active[data-v-71e9e103] {
+            transition-delay: 0.2s;
+            transition-property: all;
+            transition-duration: 0.3s;
+        }
+
+        .v-leave-to[data-v-71e9e103] {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        svg[data-v-71e9e103] {
+            display: inline-block;
+            vertical-align: baseline;
+            width: 1.1em;
+            height: 0.825em;
+            position: relative;
+            top: 1px;
+        }
+    </style>
+    <style data-vue-ssr-id="3c0a1d89:0">
+        .nuxt-logo {
+            height: 180px;
+        }
+    </style>
+</head>
+
+<body>
+    <div data-server-rendered="true" id="__nuxt">
+        <!---->
+        <!---->
+        <div id="__layout">
+            <div><svg viewBox="0 0 45 30" fill="none" xmlns="http://www.w3.org/2000/svg" class="nuxt-logo">
+                    <path
+                        d="M24.7203 29.704H41.1008C41.6211 29.7041 42.1322 29.5669 42.5828 29.3061C43.0334 29.0454 43.4075 28.6704 43.6675 28.2188C43.9275 27.7672 44.0643 27.2549 44.0641 26.7335C44.0639 26.2121 43.9266 25.6999 43.6662 25.2485L32.6655 6.15312C32.4055 5.70162 32.0315 5.32667 31.581 5.06598C31.1305 4.8053 30.6195 4.66805 30.0994 4.66805C29.5792 4.66805 29.0682 4.8053 28.6177 5.06598C28.1672 5.32667 27.7932 5.70162 27.5332 6.15312L24.7203 11.039L19.2208 1.48485C18.9606 1.03338 18.5864 0.658493 18.1358 0.397853C17.6852 0.137213 17.1741 0 16.6538 0C16.1336 0 15.6225 0.137213 15.1719 0.397853C14.7213 0.658493 14.3471 1.03338 14.0868 1.48485L0.397874 25.2485C0.137452 25.6999 0.000226653 26.2121 2.8053e-07 26.7335C-0.000226092 27.2549 0.136554 27.7672 0.396584 28.2188C0.656614 28.6704 1.03072 29.0454 1.48129 29.3061C1.93185 29.5669 2.44298 29.7041 2.96326 29.704H13.2456C17.3195 29.704 20.3239 27.9106 22.3912 24.4118L27.4102 15.7008L30.0986 11.039L38.1667 25.0422H27.4102L24.7203 29.704ZM13.0779 25.0374L5.9022 25.0358L16.6586 6.36589L22.0257 15.7008L18.4322 21.9401C17.0593 24.2103 15.4996 25.0374 13.0779 25.0374Z"
+                        fill="#00DC82"></path>
+                </svg>
+                <ul>
+                    <li>
+                        IndexComp</li>
+                    <li>
+                        DetailComp</li>
+                    <li>
+                        Tutorial</li>
+                </ul>
+                <div>index111</div>
+            </div>
+        </div>
+    </div>
+    <script>window.__NUXT__ = (function (a, b) { return { layout: "default", data: [{}], fetch: {}, error: a, serverRendered: true, routePath: b, config: { _app: { basePath: b, assetsPath: "\u002F_nuxt\u002F", cdnURL: a } }, logs: [] } }(null, "\u002F"));</script>
+    <script src="/_nuxt/runtime.js" defer></script>
+    <script src="/_nuxt/pages/index.js" defer></script>
+    <script src="/_nuxt/commons/app.js" defer></script>
+    <script src="/_nuxt/vendors/app.js" defer></script>
+    <script src="/_nuxt/app.js" defer></script>
+</body>
+
+</html>
