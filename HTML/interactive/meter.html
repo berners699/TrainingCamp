@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计量表</title>
+    <style>
+        
+        meter:in-range ~ output::before {
+    content: '一般';
+}
+meter:out-of-range ~ output::before {
+    content: '弱';
+}
+
+meter {
+    width: 120px;
+    border: 0; /* Safari */
+    position: relative;
+    --gradient: linear-gradient(to right, red 39px, transparent 0 41px, orange 0 79px, transparent 0 81px, green 0);
+}
+meter::after {
+    content: '弱 中 强 aaaaaaaaaaaaaaaaaaaaaa';
+    position: absolute;
+    font-size: 14px;
+    line-height: 20px;
+    height: 20px;
+    overflow: hidden;
+    left: calc(20px - .5em);
+    right: calc(20px - .5em);
+    text-align: justify;
+    -webkit-text-fill-color: transparent;
+    background: var(--gradient) calc(.5em - 20px) / 120px;
+    -webkit-background-clip: text;
+}
+::-webkit-meter-bar {
+    height: 12px;
+    width: 120px;
+    /* border-radius: 0; */
+    border: 0;
+    background: #eee;
+    -webkit-mask: var(--gradient);
+    mask: var(--gradient);
+}
+_::-moz-meter-bar,
+meter {
+    height: 12px;
+    width: 120px;
+    background: #eee;
+}
+::-webkit-meter-even-less-good-value {
+    background: red;
+}
+::-webkit-meter-suboptimum-value {
+    background: linear-gradient(to right, red 40px, orange 0);
+}
+::-webkit-meter-optimum-value {
+    background: linear-gradient(to right, red 40px, orange 0 80px, green 0);
+}   
+</style>
+</head>
+
+<body>
+    
+    生命值:<meter min="0 "max="100" low="30" hiqh="60" optimum="80" value="20"> </meter>
+生命值:<meter min="0" max="100" low="30" hiqh="60" optimum="80" value="50"> </meter>
+生命值:<meter min="0" max="100" low="30" high="60" optimum="80" value="70"> </meter>
+密码：<input id="pwd" type="password">
+<meter id="meter" min="0" max="12" low="4" high="8" optimum="10" value="0"></meter>
+</body>
+
+</html>
+<script src="https://cdn.bootcdn.net/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+<script>
+    document.querySelector('#pwd').addEventListener('input', function () {
+        var value = this.value;
+        document.querySelector('#meter').value = zxcvbn(value).guesses_log10;
+    });
+</script>

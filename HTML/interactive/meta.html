@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!--2秒钟后页面跳转到htmlapi.cn站点-->
+    <!-- <meta http-equiv="refresh" content="2; url='https://www.htmlapi.cn/'"> -->
+    <!-- （CSP）安全设置可以指定页面中所有资源的加载与执行规则 -->
+    <!-- 禁止内联的JavaScript代码执行 -->
+    <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'"> -->
+    <!-- 禁止HTML元素上style属性设置的样式的渲染 -->
+    <!-- <meta http-equiv="Content-Security-Policy" content="style-src-attr 'none'"> -->
+    <!-- robots 策略定义 -->
+    <!-- 告诉搜索引擎，当前页面不需要抓取, 跟踪 -->
+    <meta name="robots" content="noindex, nofollow">
+    <!-- 不允许抓取并展示在搜索结果列表页，也不允许抓取页面中的链接，等同于同时设置noindex和nofollow -->
+    <meta name="robots" content="none">
+    <!-- 移动端权重平移,由百度引擎制定 -->
+    <meta http-equiv="mobile-agent" content="format-html5;url=https://mobile.htmlapi.cn">
+    <!-- Open Graph协议,此协议对谷歌的SEO也是非常友好的，有利于信息的抓取和内容的呈现 -->
+    <meta property="og:title"content="文章标题"/>
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.htmlapi.cn/202310/some-url"/>
+    <meta property="og:image" content="https://image.htmlapi.cn/assets/images/example.jpg"/>
+    <!-- 让网页的视窗尺寸跟着设备宽度走 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 不希望数字，邮箱、日期，地址被当作手机号高亮显示 -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="date=no">
+    <meta name="format-detection" content="address=no">
+    <meta name="format-detection" content="email=no">
+    <!-- 　referrer设置与防盗图片显示 -->
+    <meta name="referrer" content="no-referrer">
+    <!-- 网站风格和主题色的设置 -->
+    <meta name="theme-color" content="#0C58C0"/>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="skyblue"/>
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="black"/>
+    <!-- color-scheme可以用来设置网站适配深色模式或者浅色模式 -->
+    <meta name="color-scheme" content="dark light">
+    <!-- prefers-color-scheme属性，它可被用在CSS媒体查询中 -->
+    <meta name="description" content="meta元素很强大，以及复杂">
+    <meta name="keywords" content="html, meta">
+    <title>学习html的meta标签</title>
+    <style>
+        /* body {
+            background: blue;
+        } */
+    </style>
+</head>
+
+<body>
+    <details open>
+        <summary class="one">这是摘要</summary>
+        我是纯文本
+    </details>
+    <details>
+        <p>如果&lt;summary&gt;缺省，则会自动补上</p>
+    </details>
+    <details open>
+        <summary class="two">这是摘要2</summary>
+        <p>如果&lt;11summary&gt;缺省，则会自动补上</p>
+    </details>
+    <details open>
+        <summary class="three">完全自定义小三角图标</summary>
+        <p>如果&lt;11summary&gt;缺省，则会自动补上</p>
+    </details>
+
+    <details>
+        <summary>我的消息</summary>
+        <menu class="menu">
+            <li><a href>我的回答<sup>12</sup></a></li><li><a href>我的私信</a></li>
+            <li><a href>未评价订单<sup>2</sup></a></li>
+            <li><a href>我的关注</a></li>
+        </menu>
+    </details>
+    <aside>
+        <details open>
+            <summary><dt>订单中心</dt></summary>
+            <dd><a href>我的订单</a></dd>
+            <dd><a href>我的活动</a></dd>
+            <dd><a href>评价晒单</a></dd>
+            <dd><a href>购物助手</a></dd>
+        </details>
+        <details open>
+            <summary><dt>关注中心</dt></summary>
+            <dd><a href>关注的商品</a></dd>
+            <dd><a href>关注的店铺</a></dd>
+            <dd><a href>关注的专辑</a></dd>
+            <dd><a href>收藏的内容</a></dd>
+        </details>
+        <details open>
+            <summary><dt style="display:inline">资产中心</dt></summary>
+            <dd><a href>余额</a></dd>
+            <dd><a href>优惠券</a></dd>
+            <dd><a href>礼品卡</a></dd>
+        </details>
+    </aside>
+    <details class="details-3">
+        <summary>我的文档</summary>
+        <details>
+            <summary>你并不精通HTML-正文</summary>
+            <div>第1章.docx</div>
+            <div>第2章.docx</div>
+            <div>第3章.docx</div>
+            <div>第 4章.docx</div>
+        </details>
+        <details>
+            <summary>审批阶段</summary>
+            <div>选题申报.doc</div>
+            <div>选题申报-已完成-预览.pdf</div>
+        </details>
+        <div>备忘.txt</div>
+        <div>html编码规范 2.2.doc</div>
+    </details>
+    <details name="accordion">
+        <summary>你并不精通HTML-正文</summary>
+        <div>第1章.docx</div>
+        <div>第2章.docx</div>
+        <div>第3章.docx</div>
+        <div>第4章.docx</div>
+    </details>
+    <details name="accordion">
+        <summary>审批阶段</summary>
+        <div>选题申报.doc</div>
+        <div>选题申报-已完成-预览.pdf</div>
+        <div>备忘.txt</div>
+        <div>html编码规范2.2.doc</div>
+    </details>
+    <details name="accordion">
+        <summary>审批阶段2</summary>
+        <div>选题申报222.doc</div>
+        <div>选题申报222-已完成-预览.pdf</div>
+        <div>备忘222.txt</div>
+        <div>html编码规范2.2.2.2.2.2.doc</div>
+    </details>
+</body>
+
+</html>
+<script>
+    
+</script>

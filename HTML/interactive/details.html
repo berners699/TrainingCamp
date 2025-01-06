@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>获取当前位置</title>
+    <style>
+        body{
+            /* background-color: blue; */
+
+        }
+        .one {
+            width: fit-content;
+            direction: rtl;
+        }
+        .one::marker {
+            color: red;
+        }
+        .two::marker {
+            content: '🦶'
+        }
+        [open] > .two::marker {
+            content: '👋'
+        }
+        .three::marker {
+            font-size: 0;
+
+        }
+        .three::after {
+            content: '';
+            position: absolute;
+            width: 1em;
+            height: 1em;
+            margin: .2em 0 0 .5ch;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1024 1024' xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cpath d='M472.064 272.448L72.832 671.68c-22.08 22.08-22.08 57.792 0 79.872 22.016 22.016 57.792 22.08 79.872 0L512 392.256l359.296 359.296c22.016 22.016 57.792 22.08 79.872 0s22.016-57.792 0-79.872L551.936 272.448c-22.08-22.016-57.792-22.016-79.872 0z' fill='%238a8a8a'/%3E%3C/svg%3E") no-repeat center / 12px 12px;
+            transform: rotate(90deg);
+            transition: transform .2s;
+        }
+        [open] > .three::after {
+            transform: rotate(180deg);
+        }
+
+        /* 案例3 */
+        .details-3,
+        .details-3 details {
+            padding-left: 20px;
+        }
+        .details-3 summary::before {
+            content: '';
+            display: inline-block;
+            width: 12px; height: 12px;
+            border: 1px solid #999;
+            background: linear-gradient(#999, #999) no-repeat center, linear-gradient(#999, #999) no-repeat center;
+            background-size: 2px 10px, 10px 2px;
+            vertical-align: -2px;
+            margin-right: 6px;
+            margin-left: -20px;
+        }
+        :is([open].details-3, 
+        .details-3 [open]) > summary::before {
+            background: linear-gradient(#999, #999) no-repeat center;
+            background-size: 10px 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <details open>
+        <summary class="one">这是摘要</summary>
+        我是纯文本
+    </details>
+    <details>
+        <p>如果&lt;summary&gt;缺省，则会自动补上</p>
+    </details>
+    <details open>
+        <summary class="two">这是摘要2</summary>
+        <p>如果&lt;11summary&gt;缺省，则会自动补上</p>
+    </details>
+    <details open>
+        <summary class="three">完全自定义小三角图标</summary>
+        <p>如果&lt;11summary&gt;缺省，则会自动补上</p>
+    </details>
+
+    <details>
+        <summary>我的消息</summary>
+        <menu class="menu">
+            <li><a href>我的回答<sup>12</sup></a></li><li><a href>我的私信</a></li>
+            <li><a href>未评价订单<sup>2</sup></a></li>
+            <li><a href>我的关注</a></li>
+        </menu>
+    </details>
+    <aside>
+        <details open>
+            <summary><dt>订单中心</dt></summary>
+            <dd><a href>我的订单</a></dd>
+            <dd><a href>我的活动</a></dd>
+            <dd><a href>评价晒单</a></dd>
+            <dd><a href>购物助手</a></dd>
+        </details>
+        <details open>
+            <summary><dt>关注中心</dt></summary>
+            <dd><a href>关注的商品</a></dd>
+            <dd><a href>关注的店铺</a></dd>
+            <dd><a href>关注的专辑</a></dd>
+            <dd><a href>收藏的内容</a></dd>
+        </details>
+        <details open>
+            <summary><dt style="display:inline">资产中心</dt></summary>
+            <dd><a href>余额</a></dd>
+            <dd><a href>优惠券</a></dd>
+            <dd><a href>礼品卡</a></dd>
+        </details>
+    </aside>
+    <details class="details-3">
+        <summary>我的文档</summary>
+        <details>
+            <summary>你并不精通HTML-正文</summary>
+            <div>第1章.docx</div>
+            <div>第2章.docx</div>
+            <div>第3章.docx</div>
+            <div>第 4章.docx</div>
+        </details>
+        <details>
+            <summary>审批阶段</summary>
+            <div>选题申报.doc</div>
+            <div>选题申报-已完成-预览.pdf</div>
+        </details>
+        <div>备忘.txt</div>
+        <div>html编码规范 2.2.doc</div>
+    </details>
+    <details name="accordion">
+        <summary>你并不精通HTML-正文</summary>
+        <div>第1章.docx</div>
+        <div>第2章.docx</div>
+        <div>第3章.docx</div>
+        <div>第4章.docx</div>
+    </details>
+    <details name="accordion">
+        <summary>审批阶段</summary>
+        <div>选题申报.doc</div>
+        <div>选题申报-已完成-预览.pdf</div>
+        <div>备忘.txt</div>
+        <div>html编码规范2.2.doc</div>
+    </details>
+    <details name="accordion">
+        <summary>审批阶段2</summary>
+        <div>选题申报222.doc</div>
+        <div>选题申报222-已完成-预览.pdf</div>
+        <div>备忘222.txt</div>
+        <div>html编码规范2.2.2.2.2.2.doc</div>
+    </details>
+</body>
+
+</html>
+<script>
+</script>

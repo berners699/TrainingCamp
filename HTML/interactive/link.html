@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="link元素很强大，以及复杂">
+    <meta name="keywords" content="html, link">
+    <link href="default.css" rel="stylesheet" type="text/css" title="默认">
+    <link href="red.css" rel="alternate stylesheet" type="text/css" title="红色">
+    <link href="green.css" rel="alternate stylesheet" type="text/css" title="绿色">
+</head>
+
+<body>
+    <div class="box">
+        <img src="../images/9.png" width="100px">
+        <p>背景色是？文字颜色是？</p>
+    </div>
+    <p>
+        选择样式：
+        <input id="default" type="radio" name="skin" value="default.css" checked><label for="default">默认</label>
+        <input id="red" type="radio" name="skin" value="red.css"><label for="red">红色</label>
+        <input id="green" type="radio" name="skin" value="green.css"><label for="green">绿色</label>
+    </p>
+</body>
+
+</html>
+<script>
+    var eleLinks = document.querySelectorAll('link[title]');
+    var eleRadios = document.querySelectorAll('[type="radio"]');
+    [].slice.call(eleRadios).forEach(function (radio) {
+        radio.addEventListener('click', function () {
+            var value = this.value;
+            [].slice.call(eleLinks).forEach(function (link) {
+                link.disabled = true;
+                if (link.getAttribute('href').includes(value)) {
+                    link.disabled = false;
+                }
+            });
+        });
+    });
+</script>

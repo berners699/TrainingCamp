@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对话框</title>
+    <style>
+        /* .dialog2::backdrop {
+            background: conic-gradient(#eee 25%, white 0deg 50%, #eee 0deg 75%, white 0deg) 0 / 20px 20px;
+        } */
+    </style>
+</head>
+
+<body>
+    <button onclick="opendialog()">打开对话框</button>
+    <dialog class="dialog1">
+        <img src="../images/9.png" alt="示例"/>
+    </dialog>
+    <dialog id="dialog3">
+        <p>描述文字</p>
+        <form method="dialog">
+            <button>我知道了</button>
+        </form>
+    </dialog>
+
+    <button class="button" onclick="show()">点击显示对话框</button>
+    <button class="button" popovertarget="my-popover">点击显示模态对话框</button>
+    <button class="button" onclick="showModal2()">点击显示模态对话框2</button>
+    <p><output id="output">&nbsp;</output></p>
+    <dialog class="dialog2" popover id="my-popover">
+        <form id="form">
+            <p><input placeholder="请输入姓名" required /></p>
+        </form>
+        <form>
+            <button class="button" form="form" onclick="showModal2()">确定</button>
+            <button class="button normal" formmethod="dialog" value="cancel">取消</button>
+        </form>
+    </dialog>
+
+    <div class="ui-select">
+        <button is="ui-select" popovertarget="selectPopover">点击我</button>
+        <select is="ui-select" popup>
+            <option>请选择</option>
+            <option>选项1</option>
+            <option>选项2</option>
+        </select>
+    </div>
+    
+    <ui-popup-container id="selectPopover" popover>
+        <form id="form">
+            <ui-list-item><input type="radio" name="n1" value="请选择" checked data-index="0">请选择</ui-list-item>
+            <ui-list-item><input type="radio" name="n1" value="选项1" data-index="1">选项1</ui-list-item>
+            <ui-list-item><input type="radio" name="n1" value="选项2" data-index="2">选项2</ui-list-item>
+        </form>
+    </ui-popup-container>
+</body>
+
+</html>
+<script>
+    function show() {
+        document.querySelector('.dialog1').show();
+    }
+    function showModal() {
+        document.querySelector('.dialog2').showModal();
+    }
+    function showModal2() {
+        document.querySelector('#dialog3').showModal();
+    }
+    function opendialog() {
+        document.querySelector('.dialog1').open = true
+    }
+    
+    document.querySelector('.dialog2').addEventListener('close', function() {
+        output.textContent = 'returnValue: ' + this.returnValue;
+    });
+    form.onchange = function () {
+        const input = form.querySelector('input:checked');
+        const select = document.querySelector('select');
+        select.selectedIndex = input.dataset.index;
+        select.dispatchEvent(new Event('change'));
+        // 关闭弹层
+        selectPopover.hidePopover();
+    }
+</script>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>del,s,ins,mark标签</title>
+    <style>
+        data:hover::after {
+            content: ' (ID ' attr(value) ')';
+            font-size: 0.7em;
+        }
+        sup {
+            background-color: #eee;
+            border-radius: 5px;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <mark>今夜狂欢</mark>
+    <p>New Products:</p>
+    <ul>
+        <li><data value="398">Mini Ketchup</data></li>
+        <li><data value="399">Jumbo Ketchup</data></li>
+        <li><data value="400">Mega Jumbo Ketchup</data></li>
+    </ul>
+    <p>
+        几乎每个开发者最喜欢的分子是C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>,也被称为咖啡因
+        <p>Ai Help<sup>new beta</sup></p>
+    </p>
+    <dfn><abbr title="超文本标记语言">HTML</abbr></dfn>是前端的基石，对应还有<dfn><abbr title="层叠样式表">CSS</abbr></dfn><dfn><abbr title="动态脚本语言">JS</abbr></dfn>
+</body>
+
+</html>
+<script>
+    
+</script>

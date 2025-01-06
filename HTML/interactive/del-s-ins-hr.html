@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>del,s,ins,mark标签</title>
+    <style>
+        .hr1 {
+            border: 0;
+            color: darkgray;
+            height: .5em;
+            padding-top: .5em;
+            text-align-last: justify;
+            width: 100%;
+        }
+        .hr1::before {
+            content: '\3000\3000';
+            text-decoration-style: wavy;
+            text-decoration-line: overline;
+        }
+        .hr2 {
+            border: none;
+            border-top: 3px double #333;
+            color: #333;
+            overflow: visible;
+            text-align: center;
+            height: 5px;
+        }
+        .hr2::after {
+            background: #fff;
+            content: '内容到底了😂哈哈哈哈';
+            padding: 0 4px;
+            position: relative;
+            top: -13px;
+        }
+        .hr3 {
+            color: gray;
+            border: 0;
+            font-size: 12px;
+            padding: 1em 0;
+            position: relative;
+        }
+        .hr3::before {
+            content: attr(data-content);
+            position: absolute;
+            padding: 0 1ch;
+            line-height: 1px;
+            border: solid darkgray;
+            border-width: 0 99vw;
+            width: fit-content;
+            white-space: nowrap;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+</style>
+</head>
+
+<body>
+    <p>
+        猪是<del cite="http://baidu.com" datetime="2024-10-10">小猪佩奇</del>，猪是<ins>哺乳</ins>动物, <s>老虎</s>狮子
+    </p>
+    <hr class="hr1" />
+
+    <p>§1: The first rule of Fight Club is: You do not talk about Fight Club.</p>
+
+    <hr class="hr2"/>
+
+    <p>§2: The second rule of Fight Club is: Always bring cupcakes.</p>
+
+    <hr class="hr3" data-content="文字自适应，背景透明" />
+</body>
+
+</html>
+<script>
+    
+</script>

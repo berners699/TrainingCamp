@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对话框</title>
+    <style>
+        legend {
+            margin-inline: auto;
+        }
+        fieldset {
+            border: 0;
+            border-top: 1px dashed #ccc;
+        }
+        progress {
+            --theme-color:deepskyblue;
+            --track-color:aliceblue;
+            width:160px;
+            height:14px;
+            border:1px solid var(--theme-color);
+            background-color:var(--track-color);
+        }
+        ::-moz-progress-bar {
+            background:var(--theme-color);
+        }
+
+        ::-webkit-progress-bar{
+            background:var(--track-color);
+        }
+        ::-webkit-progress-value{
+            background:var(--theme-color);
+        }
+        /*不确定态样式*/
+        progress:indeterminate{
+            background-image: linear-gradient(var(--theme-color)var(--theme-color));
+            background-size: 33% 100%;
+            background-repeat: no-repeat;
+            animation: progressIndeterminate ls infinite linear alternate;
+        }
+        :indeterminate::-webkit-progress-bar{
+            background-color:transparent;
+        }
+        :indeterminate::-moz-progress-bar {
+            background-color: transparent;
+        }
+        @keyframes progressIndeterminate{
+            0% {
+                background-position:0% 0;
+            }
+
+            100% {
+                background-position:100% 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <form>
+        <div>
+            <label for="email" class="email">邮箱:</label>
+            <input type="email" id="email">
+        </div>
+        <div>
+            <label for="password">密码:</label>
+            <input type="password"id="password">
+        </div>
+    </form>
+    <form>
+        <fieldset disabled>
+            <legend>收货地址</legend>
+            <label for="province">省:</label>
+            <select id="province">
+                <option>上海市</option>
+            </select>
+            <label for="city">省:</label>
+            <select id="city">
+                <option>上海市</option>
+            </select>
+            <label for="district">区:</label>
+            <select id="district">
+                <option>浦东新区</option>
+            </select>
+            <label for="address">详细地址</label>
+            <input type="text" id="address">
+        </fieldset>
+    </form>
+
+    <label class="p" for="progress">上传进度:</label>
+    <progress id="progress" max="100"></progress>
+    <label for="progress">50%</label>
+
+    <br/>
+</body>
+
+</html>
+<script>
+    document.write(document.querySelector('.email').for)
+    document.write('<br/>')
+    document.write(document.querySelector('.email').htmlFor)
+    document.write('<br/>')
+    document.write(document.querySelector('#progress').position)
+    document.write('<br/>')
+    console.log(document.querySelector('#progress').labels)
+</script>
