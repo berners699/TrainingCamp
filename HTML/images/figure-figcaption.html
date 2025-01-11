@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>figure&figcaption</title>
+    <style>
+        figure {
+            display: grid;
+            text-align: center;
+            width: min-content;
+        }
+        figure > :where(img, figcaption) {
+            grid-area: 1 / 1;
+        }
+        figcaption {
+            color: #fff;
+            background-color: rgba(0, 0, 0, .6);
+            padding: 5px 10px;
+            align-self: end;
+        }
+
+    </style>
+</head>
+<body>
+    <figure>
+        <img src="https://www.htmlapi.cn/assets/example.jpg" alt="示意图">
+        <figcaption>示意图</figcaption>
+    </figure>
+</body>
+</html>
+<script>
+   
+</script>
