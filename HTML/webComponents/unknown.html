@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未知元素</title>
+    <style>
+        username {
+            text-transform: uppercase;
+            color:blue;
+        }
+    </style>
+</head>
+
+<body>
+    <username>小明</username>
+    <div-span>导航</div-span>
+</body>
+
+</html>
+<script>
+    // 注册自定义元素
+    customElements.define('div-span', class extends HTMLElement{
+        constructor(){
+            super();
+            this.style.color = 'yellow';
+        }
+    });
+    const usernameUnknownInstance = document.querySelector('username') instanceof HTMLUnknownElement;
+    console.log(usernameUnknownInstance); // true
+    const divspanUnknownInstance = document.querySelector('div-span') instanceof HTMLUnknownElement;
+    console.log(divspanUnknownInstance); // false
+</script>

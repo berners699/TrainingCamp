@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a id="myLink">pdf跳转</a>
+</body>
+</html>
+<script>
+    var myLink = document.getElementById('myLink');
+    // 为a标签绑定点击事件  
+    myLink.addEventListener('click', function() {  
+        // 在这里编写你想要执行的操作  
+        alert(10)
+        window.location.href = 'openinbrowser://www.greensgcc.com/sg-info/information'
+    });
+</script>

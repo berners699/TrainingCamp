@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>获取当前位置</title>
+    <style>
+        form input {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="">
+        <input type="text" placeholder="请输入">
+        <div tabindex="-1" name="name">姓名</div>
+        <input type="text" placeholder="请输入">
+        <div tabindex="0" name="age">年龄</div>
+        <input type="text" placeholder="请输入">
+        <div tabindex="10">性别</div>
+        <input type="text" placeholder="请输入">
+        <div tabindex="2">爱好</div>
+        <input type="text" placeholder="请输入">
+        <div tabindex="1" name="email">邮箱</div>
+        <input type="text" placeholder="请输入">
+        <button type="submit">提交</button>
+        <div accesskey="3" onClick="this.style.color = 'red';">测试红色</div>
+        <div accessKey="2" onClick="alert(2)">组合键测试</div>
+        <a href="" accesskey="1" hidden onClick="alert('hidden')">链接</a>
+        <a href="https://webaim.org/" accesskey="w">WebAIM.org</a>
+        <input type="text" id="name" accesskey="n">
+        <input type="submit" id="submitform" accesskey="s" value="Submit">
+    </form>
+</body>
+
+</html>
+<script>
+    document.getElementsByName("name")[0].focus();
+    // document.getElementsByName("age")[0].focus();
+    // document.getElementsByName("email")[0].focus();
+</script>
