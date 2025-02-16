@@ -15,18 +15,32 @@
 
 <body>
     <username>小明</username>
+    <username>小明</username>
     <div-span>导航</div-span>
+    <!-- <ul is="expand-list">
+        <li>苹果</li>
+        <li>橘子</li>
+    </ul> -->
+
 </body>
 
 </html>
 <script>
-    // 注册自定义元素
+    // 注册自主自定义元素
     customElements.define('div-span', class extends HTMLElement{
         constructor(){
             super();
             this.style.color = 'yellow';
         }
     });
+    // 注册原生自定义元素
+    // class ExpandingList extends HTMLUListElement {
+    //     constructor(){
+    //         super();
+    //         this.style.color = 'green';
+    //     }
+    // }
+    // customElement.define('expand-list',ExpandingList , { extends: 'ul' })
     const usernameUnknownInstance = document.querySelector('username') instanceof HTMLUnknownElement;
     console.log(usernameUnknownInstance); // true
     const divspanUnknownInstance = document.querySelector('div-span') instanceof HTMLUnknownElement;

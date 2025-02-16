@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML 模板</title>
+    <style>
+    </style>
+</head>
+
+<body>
+    <p id="host"></p>
+    <button popovertarget="my-popover">显示dialog</button>
+    <zxx-alert>
+        <p name="alert">插槽执行成功</p>
+        <p name="alert">插槽执行成功 +1</p>
+        <p name="button">取消</p>
+    </zxx-alert>
+</body>
+<template id="alertTip">
+    <dialog >
+        <slot name="alert">暂无提示信息</slot>
+        <p>
+            <slot name="alert">暂无提示信息 +1</slot>
+        </p>
+        <p>
+            <button>确定</button>
+            <slot name="button"></slot>
+        </p>
+    </dialog>
+</template>
+</html>
+<script>
+    const shadow = document.querySelector('#host').attachShadow({ 'mode': 'open' });
+    const button = document.createElement('button');
+    button.textContent = 'shadow 中的按钮';
+    shadow.appendChild(button);
+    customElements.define('zxx-alert', class extends HTMLElement {
+        constructor() {
+            super();
+            let contentDoc = document.querySelector('#alertTip').content;
+            console.log(contentDoc)
+            const shadowRoot = this.attachShadow({
+                mode: 'open'
+            }).append(contentDoc.cloneNode(true))
+        }
+        connectedCallback() {}
+    })
+</script>

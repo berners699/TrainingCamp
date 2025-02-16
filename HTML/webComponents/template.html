@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML 模板</title>
+    <style>
+    </style>
+</head>
+
+<body>
+    <template id="template">
+        <p>内容</p>
+        <img src="../images/9.png" alt="12" />
+    </template>
+</body>
+
+</html>
+<script>
+    console.log(template.content)
+    const clone = document.importNode(template.content, true);
+    console.log(clone)
+    console.log(document.querySelector('template').innerHTML)
+    console.log(template.content.querySelector('img'))
+</script>
