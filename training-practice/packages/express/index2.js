@@ -5,6 +5,14 @@ const app = express()
 const port = 3001
 const IndexRouter = require('./route2/index.js')
 const RegsitryRouter = require('./route2/registry.js')
+// 配置ejs模板引擎
+app.set('views', path.join(__dirname, 'views'));
+// app.set('view engine', 'ejs');
+
+// 设置模板引擎为html
+app.set('view engine', 'html');
+app.engine('html', require('ejs').renderFile);
+
 // 配置静态资源
 app.use(express.static(path.join(__dirname, 'public')))
 app.use('/static', express.static('static'))
