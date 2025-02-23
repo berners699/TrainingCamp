@@ -1,0 +1,15 @@
+{
+  "name": "vite-basic-vue2",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "2.7.16",
+    "vue-template-compiler": "^2.7.16"
+  }
+}
