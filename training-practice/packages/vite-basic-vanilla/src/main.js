@@ -6,10 +6,31 @@ import { setupCounter } from './counter.js'
 import MyWorker from './worker?worker';
 const worker = new MyWorker();
 console.log('---worker---', worker)
-worker.onmessage = function(ev) {
+worker.onmessage = function (ev) {
   console.log(ev.data);
 }
+// vite 中使用 wasm 文件
+import init from './math.wasm'
+init().then(math => {
+  console.log('---wasm--math-add---', math.add(1, 2))
+})
 
+// 导入json 
+import { text } from './json/data.json'
+console.log('--json--', text)
+// 导入多个模块
+const modules = import.meta.glob('./glob/*');
+// console.log('--modules---', modules)
+console.log(Object.entries(modules))
+Object.entries(modules).forEach(([path, resolve]) => {
+  resolve().then(mod => {
+    console.log('---glob--', path, mod.default)
+  })
+})
+const modules2 = import.meta.globEager('./glob/*');
+Object.entries(modules2).forEach(([path, mod]) => {
+  console.log('---globEager--', path, mod.default)
+})
 document.querySelector('#app').innerHTML = `
   <div>
     <a href="https://vite.dev" target="_blank">
