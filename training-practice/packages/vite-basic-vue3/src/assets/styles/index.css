@@ -1,0 +1,7 @@
+@import url(@styles/test.css);
+
+.app {
+    a {
+        color: green;
+    }
+} 

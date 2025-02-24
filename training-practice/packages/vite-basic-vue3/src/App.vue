@@ -1,20 +1,41 @@
 <script setup>
+import '@styles/index.css'
 import HelloWorld from './components/HelloWorld.vue'
+import { titleSize } from '@styles/example.module.css'
+import '@styles/sass-test.scss'
+import '@styles/less-test.less'
+import '@styles/stylus-test.styl'
+import logo from './assets/vue.svg?url'
+import main from './main.js?raw'
+console.log('--logo---', logo)
+console.log('--main---', main)
+const imgUrl = new URL('./assets/vue.svg', import.meta.url).href
+console.log('---imgUrl---', imgUrl)
 </script>
 
 <template>
-  <div>
+  <div class="app">
+    <h3 class="title">postcss 内联和变基</h3>
     <a href="https://vite.dev" target="_blank">
+      vite
       <img src="/vite.svg" class="logo" alt="Vite logo" />
     </a>
     <a href="https://vuejs.org/" target="_blank">
+      vue3
       <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
     </a>
+    <span :class="titleSize">内置css modules</span>
+    <span class="title2">内置Sass</span>
+    <span class="title3">内置less</span>
+    <span class="title4">内置stylus</span>
+    <img :src="logo" alt="logo">
+    <img :src="imgUrl" alt="logo2">
   </div>
   <HelloWorld msg=" Hello11221 Vite + Vue" />
 </template>
 
 <style scoped>
+
 .logo {
   height: 6em;
   padding: 1.5em;

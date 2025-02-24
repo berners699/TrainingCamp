@@ -37,6 +37,15 @@ const count = ref(0)
 </template>
 
 <style scoped>
+.card {
+  
+  --main-bg-color: yellow;
+  color: var(--main-bg-color);
+  code {
+    color: red;
+  }
+  
+}
 .read-the-docs {
   color: #888;
 }
