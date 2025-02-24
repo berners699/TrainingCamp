@@ -2,6 +2,13 @@ import './style.css'
 import javascriptLogo from './javascript.svg'
 import viteLogo from '/vite.svg'
 import { setupCounter } from './counter.js'
+// const worker = new Worker('./worker.js')
+import MyWorker from './worker?worker';
+const worker = new MyWorker();
+console.log('---worker---', worker)
+worker.onmessage = function(ev) {
+  console.log(ev.data);
+}
 
 document.querySelector('#app').innerHTML = `
   <div>

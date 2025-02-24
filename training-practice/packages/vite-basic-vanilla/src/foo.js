@@ -17,10 +17,10 @@ if (import.meta.hot) {
         amount: import.meta.hot.data.cache?.amount || 0
     }
 }
-let timer = setInterval(() => {
-    cache.amount++;
-    console.log('mout', cache.amount);
-}, 1000);
+// let timer = setInterval(() => {
+//     cache.amount++;
+//     console.log('mout', cache.amount);
+// }, 1000);
 
 export {
     cache
