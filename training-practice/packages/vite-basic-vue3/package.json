@@ -2,10 +2,11 @@
   "name": "vite-basic-vue3",
   "private": true,
   "version": "0.0.0",
-  "type": "module",
   "scripts": {
     "dev": "vite --host --force",
     "build": "vite build",
+    "build:custom": "vite build --base=/vite-basic-vue3",
+    "dev:test": "vite --host --mode test --base=/base_url_test",
     "preview": "vite preview"
   },
   "dependencies": {

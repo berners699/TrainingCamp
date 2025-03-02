@@ -1,7 +1,11 @@
-import { createApp } from 'vue'
-import './style.css'
-import App from './App.vue'
-// import { Test } from './components/test.jsx'
+import App from './App.vue';
 
-// createApp(Test).mount('#app')
-createApp(App).mount('#app')
+import { createSSRApp } from 'vue';
+import { createRouter } from './route/routes'
+
+export function createApp() {
+    const app = createSSRApp(App);
+    const router = createRouter();
+    app.use(router);
+    return { app, router };
+}
