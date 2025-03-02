@@ -6,6 +6,7 @@ const { createServer: createViteServer } = require('vite');
 
 async function createServer(isProd = process.env.NODE_ENV === 'production') {
     const resolve = p => path.join(__dirname, p);
+    const manifest = isProd ? await import('./dist/client/ssr-manifest.json') : {};
     let vite;
     if (!isProd) {
         vite = await createViteServer({
@@ -37,7 +38,7 @@ async function createServer(isProd = process.env.NODE_ENV === 'production') {
                 render = (await import('./dist/server/entry-server.js')).render;
             }
 
-            const appHtml = await render(url);
+            const appHtml = await render(url, manifest);
 
             const html = template.replace('<!--app-html-->', appHtml)
             console.log('---template---', template, '----appHtml----', appHtml, html)

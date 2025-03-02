@@ -10,7 +10,8 @@
     "build:server": "vite build --ssr src/entry-server.js --outDir dist/server",
     "dev:test": "vite --host --mode test --base=/base_url_test",
     "preview": "vite preview",
-    "serve": "cross-env NODE_ENV=production node server"
+    "serve": "cross-env NODE_ENV=production node server",
+    "generate": "vite build --ssrManifest --outDir dist/static && pnpm run build:server node prerender "
   },
   "dependencies": {
     "vite": "^2.9.9"
