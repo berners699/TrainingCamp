@@ -4,21 +4,39 @@ const path = require('path');
 const app = express();
 const { createServer: createViteServer } = require('vite');
 
-async function createServer() {
-    const vite = await createViteServer({
-        server: {
-            //middlewareMode: 'html',
-            middlewareMode: 'ssr'
-        },
-    })
-    app.use(vite.middlewares);
+async function createServer(isProd = process.env.NODE_ENV === 'production') {
+    const resolve = p => path.join(__dirname, p);
+    let vite;
+    if (!isProd) {
+        vite = await createViteServer({
+            server: {
+                //middlewareMode: 'html',
+                middlewareMode: 'ssr'
+            },
+        })
+        app.use(vite.middlewares);
+    } else {
+        app.use(
+            require('serve-static')(resolve('dist/client'), {
+                index: false
+            })
+        )
+    }
     app.use('*', async (req, res) => {
         const url = req.originalUrl;
+        let template;
+        let render;
         try {
-            let template = fs.readFileSync(path.resolve(__dirname, './index.html'), 'utf-8');
-            template = await vite.transformIndexHtml(url, template);
+            if (!isProd) {
+                template = fs.readFileSync(resolve('./index.html'), 'utf-8');
+                template = await vite.transformIndexHtml(url, template);
 
-            const { render } = await vite.ssrLoadModule('./src/entry-server.js');
+                render = await vite.ssrLoadModule('./src/entry-server.js');
+            } else {
+                template = fs.readFileSync(resolve('./dist/client/index.html'), 'utf-8');
+                render = (await import('./dist/server/entry-server.js')).render;
+            }
+
             const appHtml = await render(url);
 
             const html = template.replace('<!--app-html-->', appHtml)
