@@ -1,0 +1,9 @@
+{
+	"lazConfig": {
+		"shareRevard": "500",
+		"shareExtraRevardPersonNum": "3",
+		"shareExtraRevard": "1000",
+		"doAssist PeriodLimit": "3",
+		"beAssist PeriodLimit": "15"
+	}
+}

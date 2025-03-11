@@ -1,0 +1,22 @@
+{
+	"1": {
+		"min": "0",
+		"max": "5",
+		"magnification": "8"
+	},
+	"2": {
+		"min": "5",
+		"max": "10",
+		"magnification": "4"
+	},
+	"3": {
+		"min": "10",
+		"max": "20",
+		"magnification": "2"
+	},
+	"4": {
+		"min": "20",
+		"max": "100",
+		"magnification": "0.5"
+	}
+}
