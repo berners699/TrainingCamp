@@ -1,4 +1,7 @@
+import {useContext} from 'react';
+import msgContext from './MyContext';
 function B({aname}) {
-    return (<div>B组件, {aname}</div>)
+    const msg = useContext(msgContext);
+    return (<div>B组件, {aname}{msg}</div>)
 }
 export default B;

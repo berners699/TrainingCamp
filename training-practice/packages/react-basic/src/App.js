@@ -4,6 +4,7 @@ import _ from 'lodash-es';
 import classNames from 'classnames';
 import './App.css';
 import Son from './Son';
+import msgContext from './MyContext';
 const message = "Hello, world!";
 // 定义组件
 function Button() {
@@ -29,7 +30,7 @@ function App() {
     name: 'xiaoming'
   });
   const [comment, setComment] = useState(list);
-  const [msg, setMsg] = useState('');
+  const [msg, setMsg] = useState('this is msg from app');
 
   const handleClick = () => {
     setCount(count + 1);
@@ -69,6 +70,7 @@ function App() {
     setMsg(msg);
     console.log('---子组件传递过来的-----', msg)
   }
+  
   return (
     <div className="App">
       <nav>
@@ -112,20 +114,21 @@ function App() {
         }
       </ul>
       <button onClick={addItem}>增加</button>
-
-      <Son
-        name={name}
-        age={18}
-        isTrue={false}
-        list={[1, 2, 3, 4]}
-        obj={{ name: '111' }}
-        cb={() => console.log(123)}
-        jsx={<span>jsx</span>}
-        onGetSonMsg={getMsg}
-      >
-        <span>特殊的prop-children</span>
-      </Son>
-      <div>{msg}</div>
+      <msgContext.Provider value={msg}>
+        <Son
+          name={name}
+          age={18}
+          isTrue={false}
+          list={[1, 2, 3, 4]}
+          obj={{ name: '111' }}
+          cb={() => console.log(123)}
+          jsx={<span>jsx</span>}
+          onGetSonMsg={getMsg}
+        >
+          <span>特殊的prop-children</span>
+        </Son>
+      </msgContext.Provider>
+      
     </div>
   );
 }
