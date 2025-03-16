@@ -1,8 +1,9 @@
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import _ from 'lodash-es';
 import classNames from 'classnames';
 import './App.css';
+
 const message = "Hello, world!";
 // 定义组件
 function Button() {
@@ -28,6 +29,7 @@ function App() {
     name: 'xiaoming'
   });
   const [comment, setComment] = useState(list);
+
   const handleClick = () => {
     setCount(count + 1);
   };
@@ -57,6 +59,10 @@ function App() {
       //setComment(comment.sort((a, b) => b.age - a.age));
     }
   }
+  const inputRef = useRef(null);
+  const getDOM = () => {
+    console.log(inputRef.current);
+  }
   return (
     <div className="App">
       <nav>
@@ -77,7 +83,8 @@ function App() {
       </nav>
       this is app
       {message}
-      <input type="text" value={value} onChange={(e) => setValue(e.target.value)} />
+      <input type="text" value={value} onChange={(e) => setValue(e.target.value)} ref={inputRef} />
+      <button onClick={getDOM}>获取dom</button>
       <div>{value}</div>
       <Button />
       <button onClick={handleClick}>修改count</button>
