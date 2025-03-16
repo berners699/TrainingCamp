@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <script src="https://unpkg.com/react@^16/umd/react.production.min.js"></script>
+</head>
+<body>
+    <button id="decrement">-</button>
+    <span id="count">0</span>
+    <button id="increment">+</button>
+</body>
+</html>
+<script>
+    // 1. 定义 reducer 函数
+    // 作用：根据不同的 action 对象，返回不同的新的 state
+    // state 管理的数据初始状态
+    // action 对象type 标记当前想要做什么样的修改
+    function reducer(state = { count: 0 }, action) {
+        // 数据不可变，基于原始状态生成一个新的状态
+        switch (action.type) {
+            case 'INCREMENT':
+                return { count: state.count + 1}
+            case 'DECREMENT':
+                return { count: state.count - 1}
+            default:
+                return state
+        }
+    }
+
+    // 2. 使用 reducer 函数生成 store 实例
+    const store = Redux.createStore(reducer)
+
+    // 3. 通过 store 实例的 subscribe 订阅数据变化
+    // 回调函数可以在每次 state 发生变化的时候自动执行
+    store.subscribe(()=> {
+        console.log('数据变化了', store.getState())
+        document.getElementById('count').innerText = store.getState().count
+    })
+
+    // 4. 通过 store 实例的 dispatch 方法派发 action
+
+    const inBtn = document.getElementById('increment')
+    inBtn.addEventListener('click', ()=> {
+        console.log('---加')
+        store.dispath({type: 'INCREMENT'})
+    })
+
+    const deBtn = document.getElementById('decrement')
+    deBtn.addEventListener('click', ()=> {
+        console.log('---减')
+        store.dispath({type: 'DECREMENT'})
+    })
+
+    // 5. 通过 store 实例的 getState 方法获取最新的 state
+
+</script>
