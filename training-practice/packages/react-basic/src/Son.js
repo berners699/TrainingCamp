@@ -6,6 +6,7 @@ function Son(props) {
    // console.log(props);
     const sonMsg = 'this is son msg'
     const [msg, setMsg] = useState('');
+    const [show, setShow] = useState(true);
     const getMsg = (msg) => {
         setMsg(msg);
     }
@@ -14,7 +15,8 @@ function Son(props) {
             我是子组件 {props.name} {props.children}
             我是子组件的msg: {msg}
             <button onClick={() => props.onGetSonMsg(sonMsg)}>传递数据给父组件</button>
-            <A getAName={getMsg}/>
+            <button onClick={() => setShow(false)}>卸载A组件</button>
+            { show && <A getAName={getMsg}/>}
             <B aname={msg}/>
         </div>
     )
