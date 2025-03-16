@@ -25,6 +25,7 @@
     "@vue/eslint-config-prettier": "^7.0.0",
     "@vue/test-utils": "^2.0.0",
     "@vue/tsconfig": "^0.7.0",
+    "classnames": "^2.5.1",
     "cross-env": "^7.0.3",
     "eslint": "^8.57.1",
     "eslint-config-standard": "^17.1.0",

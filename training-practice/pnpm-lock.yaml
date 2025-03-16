@@ -10,6 +10,7 @@ importers:
       '@vue/eslint-config-prettier': ^7.0.0
       '@vue/test-utils': ^2.0.0
       '@vue/tsconfig': ^0.7.0
+      classnames: ^2.5.1
       cross-env: ^7.0.3
       ejs: ^3.1.10
       eslint: ^8.57.1
@@ -51,6 +52,7 @@ importers:
       '@vue/eslint-config-prettier': 7.1.0_rjjzfyjdefjjs4cuj4iuicmw4e
       '@vue/test-utils': 2.4.6
       '@vue/tsconfig': 0.7.0_vue@3.5.13
+      classnames: 2.5.1
       cross-env: 7.0.3
       eslint: 8.57.1
       eslint-config-standard: 17.1.0_qtbpusqzcwmkoqm2tzlruz2svy
@@ -7850,6 +7852,10 @@ packages:
       isobject: 3.0.1
       static-extend: 0.1.2
     dev: false
+
+  /classnames/2.5.1:
+    resolution: {integrity: sha512-saHYOzhIQs6wy2sVxTM6bUDsQO4F50V9RQ22qBpEdCW+I+/Wmke2HOl6lS6dTpdxVhb88/I6+Hs+438c3lfUow==}
+    dev: true
 
   /clean-css/4.2.4:
     resolution: {integrity: sha512-EJUDT7nDVFDvaQgAo2G/PJvxmp1o/c6iXLbswsBbUFXi1Nr+AjA2cKmfbKDMjMvzEe75g3P6JkaDDAKk96A85A==}

@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import _ from 'lodash-es';
+import classNames from 'classnames';
 import './App.css';
 const message = "Hello, world!";
 // 定义组件
@@ -63,7 +64,10 @@ function App() {
             <div
               key={index}
               onClick={() => handleTab(item.path)}
-              className={type === item.path ? 'tabactive' : ''}
+              // className={type === item.path ? 'tabactive' : ''}
+              className={classNames({
+                'tabactive': type === item.path
+              })}
             >
               {item.name}
             </div>
