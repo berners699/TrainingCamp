@@ -3,7 +3,7 @@ import B from './B'
 import { useState } from 'react'
 function Son(props) {
     // props是父组件传递给子组件的数据对象
-    console.log(props);
+   // console.log(props);
     const sonMsg = 'this is son msg'
     const [msg, setMsg] = useState('');
     const getMsg = (msg) => {
