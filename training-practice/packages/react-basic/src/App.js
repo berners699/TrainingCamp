@@ -29,6 +29,7 @@ function App() {
     name: 'xiaoming'
   });
   const [comment, setComment] = useState(list);
+  const [msg, setMsg] = useState('');
 
   const handleClick = () => {
     setCount(count + 1);
@@ -64,6 +65,10 @@ function App() {
     console.log(inputRef.current);
   }
   const name = 'this is app name'
+  const getMsg = (msg) => {
+    setMsg(msg);
+    console.log('---子组件传递过来的-----', msg)
+  }
   return (
     <div className="App">
       <nav>
@@ -116,9 +121,11 @@ function App() {
         obj={{ name: '111' }}
         cb={() => console.log(123)}
         jsx={<span>jsx</span>}
+        onGetSonMsg={getMsg}
       >
         <span>特殊的prop-children</span>
       </Son>
+      <div>{msg}</div>
     </div>
   );
 }
