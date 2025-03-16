@@ -21,6 +21,7 @@ const tab = [
   { 'name': '最热', 'path': 'hot' }
 ]
 function App() {
+  const [value, setValue] = useState('');
   const [type, setType] = useState('new')
   const [count, setCount] = useState(0);
   const [form, setForm] = useState({
@@ -76,7 +77,8 @@ function App() {
       </nav>
       this is app
       {message}
-      <Button />
+      <input type="text" value={value} onChange={(e) => setValue(e.target.value)} />
+      <div>{value}</div>
       <Button />
       <button onClick={handleClick}>修改count</button>
       <div>{count}</div>
