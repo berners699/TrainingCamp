@@ -108,7 +108,17 @@ function App() {
       </ul>
       <button onClick={addItem}>增加</button>
 
-      <Son name={name} />
+      <Son
+        name={name}
+        age={18}
+        isTrue={false}
+        list={[1, 2, 3, 4]}
+        obj={{ name: '111' }}
+        cb={() => console.log(123)}
+        jsx={<span>jsx</span>}
+      >
+        <span>特殊的prop-children</span>
+      </Son>
     </div>
   );
 }
