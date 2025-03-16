@@ -3,7 +3,7 @@ import { useState, useRef } from 'react';
 import _ from 'lodash-es';
 import classNames from 'classnames';
 import './App.css';
-
+import Son from './Son';
 const message = "Hello, world!";
 // 定义组件
 function Button() {
@@ -63,6 +63,7 @@ function App() {
   const getDOM = () => {
     console.log(inputRef.current);
   }
+  const name = 'this is app name'
   return (
     <div className="App">
       <nav>
@@ -106,6 +107,8 @@ function App() {
         }
       </ul>
       <button onClick={addItem}>增加</button>
+
+      <Son name={name} />
     </div>
   );
 }
