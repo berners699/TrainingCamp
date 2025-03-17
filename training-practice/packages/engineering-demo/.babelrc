@@ -1,8 +1,7 @@
 {
     // "plugins": [
-    //     "babel-plugin-transform-es2015-arrow-functions"
+    //     //箭头函数转换器
+    //     "babel-plugin-transform-es2015-arrow-functions",
     // ]
-    "presets": [
-        "babel-preset-es2015"
-    ]
+    // "presets": ["babel-preset-es2015"]
 }
