@@ -1,5 +1,6 @@
 <script src="./node_modules/requirejs/require.js"></script>
-<script>
-    require(['./main'], function(main) {
+<script type="module">
+    require(['./dist/bundle.umd.js'], utils => {
+        console.log('--amd requirejs:----', utils, utils.WhoAmI)
     })
 </script>

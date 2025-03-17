@@ -1,3 +1,1 @@
-const whoAmI = 'I am utils';
-
-export { whoAmI };
+console.log("abc");const o="HELLo rollup";export{o as WhoAmI};
