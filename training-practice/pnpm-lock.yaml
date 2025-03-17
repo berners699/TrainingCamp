@@ -75,6 +75,14 @@ importers:
       vitest: 0.13.1_3piid6dn2lhhoh2hbop6kf4af4
       vue-tsc: 2.2.4
 
+  packages/engineering-demo:
+    specifiers:
+      requirejs: ^2.3.7
+      rollup: ^4.14.3
+    devDependencies:
+      requirejs: 2.3.7
+      rollup: 4.34.8
+
   packages/nuxt2-demo:
     specifiers:
       nuxt: ^2.0.0
@@ -16945,6 +16953,12 @@ packages:
   /require-from-string/2.0.2:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
+
+  /requirejs/2.3.7:
+    resolution: {integrity: sha512-DouTG8T1WanGok6Qjg2SXuCMzszOo0eHeH9hDZ5Y4x8Je+9JB38HdTLT4/VA8OaUhBa0JPVHJ0pyBkM1z+pDsw==}
+    engines: {node: '>=0.4.0'}
+    hasBin: true
+    dev: true
 
   /requires-port/1.0.0:
     resolution: {integrity: sha512-KigOCHcocU3XODJxsu8i/j8T9tzT4adHiecwORRQ0ZZFcp7ahwXuRU1m+yuO90C5ZUyGeGfocHDI14M3L3yDAQ==}
