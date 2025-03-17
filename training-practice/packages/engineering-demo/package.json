@@ -18,7 +18,12 @@
     "rollup": "^4.14.3"
   },
   "dependencies": {
+    "@babel/core": "^7.24.4",
+    "@babel/generator": "^7.26.10",
+    "@babel/parser": "^7.26.10",
     "@babel/polyfill": "^7.12.1",
+    "@babel/traverse": "^7.26.10",
+    "@babel/types": "^7.26.10",
     "axios": "^1.8.3",
     "jsdom": "^19.0.0"
   }
