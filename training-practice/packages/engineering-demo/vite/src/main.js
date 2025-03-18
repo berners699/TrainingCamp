@@ -2,11 +2,13 @@ import { str } from './moduleA.js'
 
 console.log('----vite---..', str);
 import { createApp, h} from 'vue';
-const App = {
-    render() {
-        return h('div', {}, 'Hello, vite! 第三方库')
-    }
-}
+import App from './App.vue'
+import './index.css'
+// const App = {
+//     render() {
+//         return h('div', {}, 'Hello, vite! 第三方库')
+//     }
+// }
 createApp(App).mount('#app')
 
 // import React from 'react';
