@@ -40,7 +40,7 @@ export default defineComponent({
     return () => {
         const span = condition ? <span>A</span> : <span>B</span>
         return <div onClick={withModifiers(increment, ['self'])}>
-            test tsx 33 {count.value}
+            test: {count.value}
             <input type="text" v-focus v-model={count.value} />
             <div>{ span }</div>
             <ul>
