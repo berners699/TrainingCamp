@@ -2,12 +2,16 @@
   "name": "vite-ts-vue3-sheepui",
   "private": true,
   "version": "0.0.0",
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext .js,.ts,.tsx,.vue,.jsx --fix",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:serve": "vitepress serve docs"
   },
   "dependencies": {
     "vite": "5.4.11",
@@ -27,6 +31,8 @@
     "lint-staged": "^15.5.0",
     "prettier": "2.5.1",
     "typescript": "~5.7.2",
+    "vitepress": "0.22.3",
+    "vitepress-theme-demoblock": "^3.0.7",
     "vue-tsc": "^2.2.4"
   },
   "lint-staged": {
