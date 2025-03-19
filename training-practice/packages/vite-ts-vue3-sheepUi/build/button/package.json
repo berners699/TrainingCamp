@@ -1,0 +1,17 @@
+{
+      "name": "button",
+      "version": "0.0.0",
+      "main": "index.umd.js",
+      "module": "index.mjs",
+      "author": "李学生",
+      "description": "羊村第n个组件库study-UI，以后村里羊圈能不能建好就看它了！",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/57code/sheep-ui.git"
+      },
+      "keywords": ["vue3", "组件库", "tsx", "UI"],
+      "license": "ISC",
+      "bugs": {
+        "url": "https://github.com/57code/sheep-ui/issues"
+      }
+    }
