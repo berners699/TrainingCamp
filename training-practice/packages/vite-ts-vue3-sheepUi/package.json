@@ -2,7 +2,6 @@
   "name": "vite-ts-vue3-sheepui",
   "private": true,
   "version": "0.0.0",
-  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
@@ -14,7 +13,6 @@
     "docs:serve": "vitepress serve docs"
   },
   "dependencies": {
-    "vite": "5.4.11",
     "vue": "^3.5.13"
   },
   "devDependencies": {
@@ -23,16 +21,22 @@
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitejs/plugin-vue-jsx": "^4.1.1",
     "@vue/tsconfig": "^0.7.0",
+    "autoprefixer": "10.4.2",
     "eslint": "8.10.0",
     "eslint-config-prettier": "8.5.0",
     "eslint-plugin-prettier": "4.0.0",
     "eslint-plugin-vue": "8.5.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.0",
+    "postcss": "8.4.8",
     "prettier": "2.5.1",
+    "sass": "1.49.9",
+    "tailwindcss": "^3.0.23",
     "typescript": "~5.7.2",
-    "vitepress": "0.22.3",
-    "vitepress-theme-demoblock": "^3.0.7",
+    "vite": "4.5.9",
+    "vitepress": "1.0.0-alpha.2",
+    "vitepress-theme-demoblock": "^1.4.2",
+    "vitest": "0.6.1",
     "vue-tsc": "^2.2.4"
   },
   "lint-staged": {
