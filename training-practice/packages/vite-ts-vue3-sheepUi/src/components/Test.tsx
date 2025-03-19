@@ -1,1 +1,1 @@
-export default ()=> <div>test tsx</div>
+export default () => <div>test tsx</div>
