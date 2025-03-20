@@ -9,8 +9,11 @@ import { red } from 'kolorist'
 const CREATE_TYPES = ['component', 'lib-entry']
 
 //组件分类
-const DOCS_CATEGORIES = ['通用', '导航', '导航组件']
+const DOCS_CATEGORIES = ['通用', '导航', '反馈', '数据录入', '数据显示']
 
+import createComponent from '../shared/create-component'
+
+// 创建组件的交互式命令行函数
 export async function onCreate(args = { type: ''}) {
     // 先容错，判断用户是否输入type
     let { type } = args;
@@ -88,6 +91,3 @@ export async function onCreate(args = { type: ''}) {
     
 }
 
-function createComponent(info) {
-    console.log(info)
-}
