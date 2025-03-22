@@ -1,0 +1,44 @@
+{
+  "id": "4867330",
+  "name": "lowcode",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "2471377",
+      "name": "模板",
+      "font_class": "moban",
+      "unicode": "e677",
+      "unicode_decimal": 58999
+    },
+    {
+      "icon_id": "1256",
+      "name": "语音",
+      "font_class": "yuyin",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "925495",
+      "name": "天猫购物车 ",
+      "font_class": "tianmaogouwuche",
+      "unicode": "e655",
+      "unicode_decimal": 58965
+    },
+    {
+      "icon_id": "5387394",
+      "name": "文本",
+      "font_class": "wenben",
+      "unicode": "eac5",
+      "unicode_decimal": 60101
+    },
+    {
+      "icon_id": "11372736",
+      "name": "语音",
+      "font_class": "yuyin1",
+      "unicode": "e8c0",
+      "unicode_decimal": 59584
+    }
+  ]
+}

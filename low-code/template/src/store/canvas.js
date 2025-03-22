@@ -37,9 +37,10 @@ const defaultCanvas = {
 };
 
 // 状态
-class Canvas {
+export default class Canvas {
     constructor(_canvas = defaultCanvas) {
         this.canvas = _canvas;
+        this.listeners = [];
     }
     // get
     getCanvas = ()=> {
@@ -55,8 +56,30 @@ class Canvas {
         Object.assign(this.canvas, _canvas);
     }
 
+    addCmp = (_cmp)=> {
+        const cmp = { key: getOnlyKey(), ..._cmp }
+        // 1. 更新画布组件
+        this.canvas.cmps.push(cmp);
+        // 2.组件去做更新
+        this.updateApp();
+        console.log('--this.canvas----', this.canvas)
+    }
+    updateApp = ()=> {
+        // 组件去做更新
+        this.listeners.forEach(listener => listener());
+    }
+    // 订阅
+    subscribe = (listener)=> {
+        this.listeners.push(listener);
+        return ()=> {
+            // 取消订阅
+            this.listeners = this.listeners.filter(item => item !== listener);
+        }
+    }
     getPublicCanvas = ()=> {
         const obj = {
+            addCmp: this.addCmp,
+            subscribe: this.subscribe,
             getCanvas: this.getCanvas,
             getCanvasCmps: this.getCanvasCmps
         }
@@ -64,18 +87,3 @@ class Canvas {
     }
 }
 
-export function useCanvas(canvas) {
-    const canvasRef = useRef();
-
-    if (!canvasRef.current) {
-        if (canvas) {
-            canvasRef.current = canvas;
-        } else {
-            const canvas = new Canvas();
-            canvasRef.current = canvas.getPublicCanvas();
-        }
-        
-    }
-    
-    return canvasRef.current;
-};
