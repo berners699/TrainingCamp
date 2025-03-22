@@ -1,5 +1,4 @@
 import { getOnlyKey } from "../utils";
-import { useRef } from "react";
 
 // 默认画布配置 {
 const defaultCanvas = {
@@ -15,25 +14,7 @@ const defaultCanvas = {
         boxSizing: "content-box",
     },
     // 组件
-    cmps: [],
-
-    // 仅用于测试
-    cmps: [
-        {
-            key: getOnlyKey(),
-            desc: "文本",
-            value: "文本",
-            style: {
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 30,
-                fontSize: 12,
-                color: "red",
-            },
-        },
-    ],
+    cmps: []
 };
 
 // 状态
@@ -41,6 +22,7 @@ export default class Canvas {
     constructor(_canvas = defaultCanvas) {
         this.canvas = _canvas;
         this.listeners = [];
+        this.selectedCmpIndex = null;
     }
     // get
     getCanvas = ()=> {
@@ -51,18 +33,43 @@ export default class Canvas {
         return [...this.canvas.cmps]
     }
 
+    getSelectedCmpIndex = ()=> {
+        return this.selectedCmpIndex;
+    }
+    getSelectedCmp = ()=> {
+        const cmps = this.getCanvasCmps(); 
+        return cmps[this.selectedCmpIndex];
+    }
+    setSelectedCmpIndex = (index)=> {
+        if (this.selectedCmpIndex === index) return;
+
+        this.selectedCmpIndex = index;
+        this.updateApp();
+    }
     // set
     setCanvas = (_canvas)=> {
         Object.assign(this.canvas, _canvas);
     }
-
+    // 新增组件
     addCmp = (_cmp)=> {
         const cmp = { key: getOnlyKey(), ..._cmp }
         // 1. 更新画布组件
         this.canvas.cmps.push(cmp);
-        // 2.组件去做更新
+        // 2.选中新增的组件为选中组件
+        this.selectedCmpIndex = this.canvas.cmps.length - 1;
+        // this.setSelectedCmpIndex(this.canvas.cmps.length - 1)
+        // 3.组件去做更新
         this.updateApp();
-        console.log('--this.canvas----', this.canvas)
+    }
+    updateSelectedCmp = (newStyle ={}, newValue)=> {
+        const selectedCmp = this.getSelectedCmp();
+        Object.assign(this.canvas.cmps[this.getSelectedCmpIndex()], {
+            style: { ...selectedCmp.style, ...newStyle },
+            // todo
+            // value: newValue
+        });
+        //  更新组件
+        this.updateApp();
     }
     updateApp = ()=> {
         // 组件去做更新
@@ -81,7 +88,11 @@ export default class Canvas {
             addCmp: this.addCmp,
             subscribe: this.subscribe,
             getCanvas: this.getCanvas,
-            getCanvasCmps: this.getCanvasCmps
+            getSelectedCmp: this.getSelectedCmp,
+            getCanvasCmps: this.getCanvasCmps,
+            updateSelectedCmp: this.updateSelectedCmp,
+            getSelectedCmpIndex: this.getSelectedCmpIndex,
+            setSelectedCmpIndex: this.setSelectedCmpIndex,
         }
         return obj;
     }
