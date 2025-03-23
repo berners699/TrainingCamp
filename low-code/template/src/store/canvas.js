@@ -6,7 +6,7 @@ const defaultCanvas = {
     style: {
         width: 320,
         height: 568,
-        backgroundColor: "#ffffff00",
+        backgroundColor: "#fff",
         backgroundImage: "",
         backgroundPosition: "center",
         backgroundSize: "cover",
@@ -68,7 +68,15 @@ export default class Canvas {
             // todo
             // value: newValue
         });
-        //  更新组件
+        //  更新组件 
+        this.updateApp();
+    }
+    updateCanvasStyle = (newStyle)=> {
+        this.canvas.style = {
+            ...this.canvas.style,
+            ...newStyle
+        }
+        console.log("this", this.canvas.style); //sy-log
         this.updateApp();
     }
     updateApp = ()=> {
@@ -90,6 +98,7 @@ export default class Canvas {
             getCanvas: this.getCanvas,
             getSelectedCmp: this.getSelectedCmp,
             getCanvasCmps: this.getCanvasCmps,
+            updateCanvasStyle: this.updateCanvasStyle,
             updateSelectedCmp: this.updateSelectedCmp,
             getSelectedCmpIndex: this.getSelectedCmpIndex,
             setSelectedCmpIndex: this.setSelectedCmpIndex,

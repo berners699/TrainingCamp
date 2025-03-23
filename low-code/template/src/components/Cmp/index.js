@@ -31,8 +31,6 @@ export default class Cmp extends Component {
 
         const { cmp } = this.props;
 
-        console.log('---cmp----', cmp)
-
         const move = (e) => {
             const x = e.pageX;
             const y = e.pageY;
