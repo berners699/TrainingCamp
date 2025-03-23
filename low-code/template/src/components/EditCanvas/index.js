@@ -1,7 +1,9 @@
 
-import { useCanvasByContext } from '../../store/hooks'
+import { useCanvasByContext } from '@/store/hooks'
 import styles from './index.less'
-import InputColor from 'react-input-color'
+import InputColor from "@/lib/InputColor";
+import Item from '@/lib/Item'
+
 export default function EditCanvas() {
     const canvas = useCanvasByContext()
     const style = canvas.getCanvas().style
@@ -33,8 +35,8 @@ export default function EditCanvas() {
             <Item label="背景颜色">
                 <InputColor
                     className={styles.itemRight}
-                    initialValue={style.backgroundColor}
-                    onChange={(e)=> {
+                    color={style.backgroundColor}
+                    onChangeComplete={(e)=> {
                         handleStyleChange(e, {name: 'backgroundColor', value: e.hex})
                     }}
                 />
@@ -48,15 +50,6 @@ export default function EditCanvas() {
                 }}
             />
             </Item>
-        </div>
-    )
-}
-
-function Item({label, children}) {
-    return (
-        <div className={styles.item}>
-            <span className={styles.itemLeft}>{label}</span>
-            {children}
         </div>
     )
 }

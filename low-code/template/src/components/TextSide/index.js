@@ -1,5 +1,5 @@
-import { isTextComponent } from "../../layout/Left";
-import { useCanvasByContext } from '../../store/hooks';
+import { isTextComponent } from "@/layout/Left";
+import { useCanvasByContext } from '@/store/hooks';
 import styles from './index.less'
 
 const defaultStyle = {

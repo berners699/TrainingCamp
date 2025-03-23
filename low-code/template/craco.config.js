@@ -1,7 +1,13 @@
 // * 配置完成后记得重启下
+const path = require("path");
 const CracoLessPlugin = require("craco-less");
-
+const pathResolve = (pathUrl) => path.join(__dirname, pathUrl);
 module.exports = {
+  webpack: {
+    alias: {
+      "@": pathResolve("src"),
+    }
+  },
   babel: {
     //用来支持装饰器
     plugins: [["@babel/plugin-proposal-decorators", { legacy: true }]],

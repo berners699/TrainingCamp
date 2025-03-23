@@ -1,5 +1,5 @@
-import { isImgComponent } from "../../layout/Left";
-import { useCanvasByContext } from '../../store/hooks';
+import { isImgComponent } from "@/layout/Left";
+import { useCanvasByContext } from '@/store/hooks';
 import styles from './index.less'
 
 const defaultStyle = {

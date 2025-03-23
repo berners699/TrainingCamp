@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
 import classNames from "classnames";
 import styles from "./index.less";
-import { CanvasContext } from '../../Context';
-import Text from '../Text';
-import Img from '../Img'
+import { CanvasContext } from '@/Context';
+import Text from '@/components/Text';
+import Img from '@/components/Img'
 
 export default class Cmp extends Component {
     static contextType = CanvasContext;

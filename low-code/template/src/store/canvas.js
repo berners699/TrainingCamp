@@ -1,4 +1,4 @@
-import { getOnlyKey } from "../utils";
+import { getOnlyKey } from "@/utils";
 
 // 默认画布配置 {
 const defaultCanvas = {

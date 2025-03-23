@@ -1,5 +1,5 @@
 import { useContext, useRef } from "react";
-import { CanvasContext } from "../Context";
+import { CanvasContext } from "@/Context";
 import Canvas from './canvas'
 
 

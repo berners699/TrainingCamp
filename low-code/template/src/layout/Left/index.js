@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import styles from "./index.less";
-import TextSide from '../../components/TextSide';
-import ImgSide from '../../components/ImgSide';
+import TextSide from '@/components/TextSide';
+import ImgSide from '@/components/ImgSide';
 import classNames from 'classnames';
 
 export const isTextComponent = 1;
