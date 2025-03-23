@@ -7,7 +7,6 @@ import Item from '@/lib/Item'
 export default function EditCanvas() {
     const canvas = useCanvasByContext()
     const style = canvas.getCanvas().style
-    console.log('--canvas-style---', style)
     const handleStyleChange = (e, {name, value}) => {
         canvas.updateCanvasStyle({ [name]: value });
     }

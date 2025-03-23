@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useCanvasByContext } from '@/store/hooks' 
 import styles from "./index.less";
 import Cmp from '@/components/Cmp'
@@ -28,9 +28,14 @@ export default function Center(props) {
 
   const selectedIndex = canvas.getSelectedCmpIndex();
 
+  useEffect(() => {
+    document.getElementById('center').addEventListener('click', (e) => {
+      canvas.setSelectedCmpIndex(-1);
+    })
+  }, [])
   
   return (
-    <div className={styles.main}>
+    <div id="center" className={styles.main}>
       <div className={styles.canvas}
         style={{...canvasData.style,
           backgroundImage: `url(${canvasData.style.backgroundImage})`,

@@ -3,6 +3,7 @@ import styles from "./index.less";
 import TextSide from '@/components/TextSide';
 import ImgSide from '@/components/ImgSide';
 import classNames from 'classnames';
+import { useEffect } from 'react';
 
 export const isTextComponent = 1;
 export const isImgComponent = 2;
@@ -17,8 +18,14 @@ export default function Left(props) {
       setShowSide(which);
     }
   }
+
+  useEffect(() => {
+    document.getElementById('center').addEventListener('click', (e) => {
+      setShowSide(0);
+    });
+  }, [])
   return (
-    <div className={styles.main}>
+    <div  className={styles.main}>
       <ul className={styles.cmps}>
         <li className={
           classNames(styles.cmp, showSide === isTextComponent ? styles.selected : "")
