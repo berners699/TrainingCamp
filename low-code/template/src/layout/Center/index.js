@@ -16,7 +16,6 @@ export default function Center(props) {
     const disY = endY - start[1];
     
     const selectedCmp = canvas.getSelectedCmp();
-    console.log('--canvas---', canvas, selectedCmp)
     const oldStyle = selectedCmp.style
     const top = oldStyle.top + disY;
     const left = oldStyle.left + disX;
