@@ -2,6 +2,8 @@ import React, { Component } from 'react';
 import classNames from "classnames";
 import styles from "./index.less";
 import { CanvasContext } from '../../Context';
+import Text from '../Text';
+import Img from '../Img'
 
 export default class Cmp extends Component {
     static contextType = CanvasContext;
@@ -28,6 +30,8 @@ export default class Cmp extends Component {
         let startY = e.pageY;
 
         const { cmp } = this.props;
+
+        console.log('---cmp----', cmp)
 
         const move = (e) => {
             const x = e.pageX;
@@ -66,7 +70,7 @@ export default class Cmp extends Component {
     }
     render() {
         const { cmp, selected } = this.props;
-        const { style, value } = cmp;
+        const { style } = cmp;
         const { width, height } = style;
         return (
             <div
@@ -80,7 +84,7 @@ export default class Cmp extends Component {
                     style={style}
 
                 >
-                    {value}
+                    {getCmp(cmp)}
                 </div>
                 {/* 组件功能，选中的样式 */}
                 <ul
@@ -159,5 +163,13 @@ export default class Cmp extends Component {
                 </ul>
             </div>
         );
+    }
+}
+
+function getCmp(cmp) {
+    switch(cmp.type) {
+        case 1: return <Text {...cmp} />;
+        case 2: return <Img {...cmp}/>;
+        default: return null;
     }
 }

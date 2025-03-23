@@ -1,3 +1,4 @@
+import { isImgComponent } from "../../layout/Left";
 import { useCanvasByContext } from '../../store/hooks';
 import styles from './index.less'
 
@@ -6,32 +7,29 @@ const defaultStyle = {
     top: 1,
     left: 0,
     width: 80,
-    height: 30,
-    lineHeight: "30px",
-    fontSize: 12,
-    fontWeight: "normal",
-    color: "#000",
-    backgroundColor: "#ffffff00",
-    textAlign: "left",
+    height: 80,
     borderRadius: "0%",
     borderStyle: "none",
     borderWidth: "0",
-    borderColor: "#ffffff00",
+    borderColor: "#ffffff00"
 };
 
 const settings = [
     {
-        value: "标题",
-        style: {
-            ...defaultStyle,
-            fontSize: 28,
-            height: 50,
-            lineHeight: "50px",
-        },
+      value: "https://img1.baidu.com/it/u=4267376894,235711697&fm=253&fmt=auto&app=138&f=JPEG?w=818&h=500",
+      style: defaultStyle,
     },
     {
-        value: "正文",
-        style: defaultStyle,
+      value: "https://img0.baidu.com/it/u=3359332872,4160918337&fm=253&fmt=auto?w=626&h=500",
+      style: defaultStyle,
+    },
+    {
+      value: "https://img0.baidu.com/it/u=636555192,2798116340&fm=253&fmt=auto&app=138&f=JPEG?w=570&h=356",
+      style: defaultStyle,
+    },
+    {
+      value: "https://img0.baidu.com/it/u=2300976960,1781580142&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=400",
+      style: defaultStyle,
     },
 ];
 
@@ -49,9 +47,9 @@ export default function DetailList() {
                     settings.map((item) => {
                         return <li
                         key={item.value}
-                        onClick={()=> addCmp({ ...item })}
+                        onClick={()=> addCmp({ ...item, type: isImgComponent })}
                         className={styles.item}>
-                            {item.value}
+                            <img src={item.value} alt="" />
                         </li>;
                     })
                 }
