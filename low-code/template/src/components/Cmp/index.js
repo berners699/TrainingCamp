@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import classNames from "classnames";
 import styles from "./index.less";
 import { CanvasContext } from '@/Context';
+import { isImgComponent, isTextComponent } from "@/layout/Left";
 import Text from '@/components/Text';
 import Img from '@/components/Img'
 
@@ -55,12 +56,14 @@ export default class Cmp extends Component {
                 height: newHeight
             });
             if (cmp.style.fontSize) {
+                // 文本组件的行高、字体大小跟着高度变化
                 const n = newHeight / cmp.style.height;
-                let newFonSize = n * cmp.style.fontSize;
-                newFonSize = newFonSize < 12 ? 12 : newFonSize > 130 ? 130 : newFonSize;
+                let newFontSize = n * cmp.style.fontSize;
+                newFontSize =
+                    newFontSize < 12 ? 12 : newFontSize > 130 ? 130 : newFontSize;
                 Object.assign(newStyle, {
                     lineHeight: newHeight + 'px',
-                    fontSize: newFonSize
+                    fontSize: parseInt(newFontSize),
                 });
             }
             this.context.updateSelectedCmp(newStyle);
@@ -95,32 +98,35 @@ export default class Cmp extends Component {
         const move = (e) => {
             let x = e.pageX;
             let y = e.pageY;
-        
+
             let disX = x - startX;
             let disY = y - startY;
-        
+
             let deg = (360 * Math.atan2(disY, disX)) / (2 * Math.PI) - 90;
-        
-            deg = deg.toFixed(2);
-        
+
+            deg = parseInt(deg);
+
             this.context.updateSelectedCmp({
                 transform: deg,
             });
         };
-    
+
         const up = () => {
             document.removeEventListener("mousemove", move);
             document.removeEventListener("mouseup", up);
         };
-    
+
         document.addEventListener("mousemove", move);
         document.addEventListener("mouseup", up);
-    }
+    };
+
     render() {
         const { cmp, selected } = this.props;
-        const { style } = cmp;
+        const { style, value } = cmp;
+
         const { width, height } = style;
-        const transform = `rotate(${style.transform}deg)`
+        const transform = `rotate(${style.transform}deg)`;
+
         return (
             <div
                 className={styles.main}
@@ -128,25 +134,22 @@ export default class Cmp extends Component {
                 onDragStart={this.onDragStart}
                 onClick={this.setSelected}>
                 {/* 组件本身 */}
-                <div
-                    className={styles.cmp}
-                    style={{...style, transform}}
-
-                >
+                <div className={styles.cmp} style={{ ...style, transform }}>
                     {getCmp(cmp)}
                 </div>
-                {/* 组件功能，选中的样式 */}
+
+                {/* 组件的功能、选中的样式 */}
                 <ul
                     className={classNames(
                         styles.editStyle,
-                        selected ? styles.selected : styles.unselected)
-                    }
+                        selected ? styles.selected : styles.unselected
+                    )}
                     style={{
                         top: style.top - 2,
                         left: style.left - 2,
                         width: style.width,
                         height: style.height,
-                        transform
+                        transform,
                     }}
                     onMouseDown={this.onMouseDown}>
                     <li
@@ -210,10 +213,9 @@ export default class Cmp extends Component {
                         }}
                         data-direction="left"
                     />
+
                     <li
-                        className={
-                            classNames(styles.rotate, 'iconfont icon-xuanzhuan')
-                        }
+                        className={classNames(styles.rotate, "iconfont icon-xuanzhuan")}
                         style={{
                             top: height + 8,
                             left: width / 2 - 8,
@@ -227,9 +229,13 @@ export default class Cmp extends Component {
 }
 
 function getCmp(cmp) {
-    switch(cmp.type) {
-        case 1: return <Text {...cmp} />;
-        case 2: return <Img {...cmp}/>;
-        default: return null;
+    switch (cmp.type) {
+        case isTextComponent:
+            return <Text {...cmp} />;
+
+        case isImgComponent:
+            return <Img {...cmp} />;
+        default:
+            break;
     }
 }

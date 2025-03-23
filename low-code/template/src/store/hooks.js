@@ -1,7 +1,6 @@
 import { useContext, useRef } from "react";
 import { CanvasContext } from "@/Context";
-import Canvas from './canvas'
-
+import Canvas from "./canvas";
 
 export function useCanvas(canvas) {
     const canvasRef = useRef();
@@ -15,15 +14,16 @@ export function useCanvas(canvas) {
         }
         
     }
-    
+
     return canvasRef.current;
 };
-// 获取操作 canvas 数据的函数
+// 获取操作canvas数据的函数
 export function useCanvasByContext() {
     const canvas = useContext(CanvasContext);
     return canvas
 };
 
+// 获取的是画布数据，this.canvas
 export function useCanvasData() {
     const canvas = useContext(CanvasContext);
     return canvas.getCanvas();
