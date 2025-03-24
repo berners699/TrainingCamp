@@ -1,3 +1,4 @@
+
 import classNames from "classnames";
 import {useState, useEffect} from "react";
 import ImgSide from "@/components/LeftSide/ImgSide";

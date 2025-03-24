@@ -1,9 +1,8 @@
 import EditCanvas from "@/components/EditCanvas";
 import EditCmp from "@/components/EditCmp";
-import { useState } from "react";
-import { useCanvasByContext } from "@/store/hooks";
+import {useCanvasByContext} from "@/store/hooks";
+import {useState} from "react";
 import styles from "./index.less";
-
 
 export default function Right(props) {
   const canvas = useCanvasByContext();
