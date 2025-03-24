@@ -1,7 +1,7 @@
 import {isImgComponent} from "@/layout/Left";
 import {useCanvasByContext} from "@/store/hooks";
 import {defaultCommonStyle} from "@/utils/const";
-import leftsidestyles from "../index.less";
+import leftSideStyles from "../index.less";
 
 const defaultStyle = {
   ...defaultCommonStyle,
@@ -27,22 +27,29 @@ const settings = [
 ];
 
 export default function ImgSide() {
-    const canvas = useCanvasByContext();
-    const addCmp = (_cmp) => {
-      canvas.addCmp(_cmp);
-    };
-    return (
-      <div className={leftsidestyles.main}>
-        <ul className={leftsidestyles.box}>
-          {settings.map((item) => (
-            <li
-              key={item.value}
-              className={leftsidestyles.item}
-              onClick={() => addCmp({...item, type: isImgComponent})}>
-              <img src={item.value} alt="" />
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
-  }
+  const canvas = useCanvasByContext();
+  const addCmp = (_cmp) => {
+    canvas.addCmp(_cmp);
+  };
+
+  const onDragStart = (e, _cmp) => {
+    e.dataTransfer.setData("drag-cmp", JSON.stringify(_cmp));
+  };
+  return (
+    <div className={leftSideStyles.main}>
+      <ul className={leftSideStyles.box}>
+        {settings.map((item) => (
+          <li
+            key={item.value}
+            className={leftSideStyles.item}
+            onClick={() => addCmp({...item, type: isImgComponent})}
+            onDragStart={(e) =>
+              onDragStart(e, {...item, type: isImgComponent})
+            }>
+            <img src={item.value} alt="" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
