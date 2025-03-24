@@ -40,4 +40,10 @@ module.exports = {
       },
     },
   ],
+  devServer: {
+    proxy: {
+      "/api": {target: "//www.bubucuo.cn/", changeOrigin: true},
+      "/all": {target: "//commom.pek3b.qingstor.com", changeOrigin: true},
+    },
+  },
 };

@@ -1,4 +1,4 @@
-import {getOnlyKey} from "@/utils";
+import {getOnlyKey} from "../utils";
 import {cloneDeep} from "lodash";
 
 function getDefaultCanvas() {
@@ -118,14 +118,14 @@ export default class Canvas {
   updateSelectedCmp = (newStyle, newValue) => {
     const selectedCmp = this.getSelectedCmp();
 
-    if (newStyle && selectedCmp) {
+    if (newStyle) {
       this.canvas.cmps[this.getSelectedCmpIndex()].style = {
         ...selectedCmp.style,
         ...newStyle,
       };
     }
 
-    if (newValue !== undefined) {
+    if (newValue != undefined) {
       this.canvas.cmps[this.getSelectedCmpIndex()].value = newValue;
     }
 
