@@ -2,7 +2,8 @@ const {join} = require('path')
 
 let config = {
     renderDir: join(__dirname, '../views'),
-    staticDir: join(__dirname, '../assets')
+    staticDir: join(__dirname, '../assets'),
+    whiteList: ['/', '/api']
 }
 console.log(process.env.NODE_ENV)
 if (process.env.NODE_ENV === 'production') {

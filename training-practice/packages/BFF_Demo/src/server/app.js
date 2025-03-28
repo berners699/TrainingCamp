@@ -1,25 +1,16 @@
 const koa = require('koa');
-const render = require('koa-swig');
-const co = require('co');
-const config = require('./config');
-const { initController } = require('./controllers');
-const static = require('koa-static');
-const { historyApiFallback } = require('koa2-connect-history-api-fallback');
 
+const config = require('./config');
+const initController = require('./controllers');
+const initRender = require('./utils/render');
+const initMiddleware = require('./middlewares');
+const initLogger = require('./utils/log');
 const app = new koa();
 
-app.context.render = co.wrap(render({
-    root: config.renderDir,
-    autoescape: true,
-    cache: 'memory',
-    ext: 'html'
-}));
-app.use(historyApiFallback({
-    whiteList: ['/api']
-}))
-
+initRender(app)
+initMiddleware(app)
 initController(app)
-app.use(static(config.staticDir))
+initLogger(app)
 
 const { port } = config;
 app.listen(port, ()=> {
