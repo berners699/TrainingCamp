@@ -4,6 +4,7 @@ const co = require('co');
 const config = require('./config');
 const { initController } = require('./controllers');
 const static = require('koa-static');
+const { historyApiFallback } = require('koa2-connect-history-api-fallback');
 
 const app = new koa();
 
@@ -13,6 +14,9 @@ app.context.render = co.wrap(render({
     cache: 'memory',
     ext: 'html'
 }));
+app.use(historyApiFallback({
+    whiteList: ['/api']
+}))
 
 initController(app)
 app.use(static(config.staticDir))
