@@ -1,6 +1,6 @@
-const co = require('co');
-const render = require('koa-swig');
-const config = require('../config');
+import co from 'co'
+import render from 'koa-swig'
+import config from '../config'
 function initRender(app) {
     app.context.render = co.wrap(render({
         root: config.renderDir,
@@ -10,4 +10,4 @@ function initRender(app) {
     }));
 }
 
-module.exports = initRender;
+export default initRender;

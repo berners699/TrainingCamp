@@ -1,6 +1,8 @@
-const Controller = require('./Controller');
+import Controller from './Controller'
 class ApiController extends Controller {
-    actionBookList(ctx) {
+    async actionBookList(ctx, next) {
+        await next();
+        throw new Error('这个是一个错误❌！！！');
         ctx.body = {
             code: 0,
             data: [
@@ -16,4 +18,4 @@ class ApiController extends Controller {
     }
 }
 
-module.exports = ApiController;
+export default ApiController;

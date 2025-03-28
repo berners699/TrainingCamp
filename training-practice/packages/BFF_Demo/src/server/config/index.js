@@ -18,4 +18,4 @@ if (process.env.NODE_ENV === 'production') {
     config = {...config, ...devConfig}
 }
 
-module.exports = config
+export default config

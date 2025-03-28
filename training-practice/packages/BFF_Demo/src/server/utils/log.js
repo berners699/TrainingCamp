@@ -1,5 +1,5 @@
-const log4js = require('log4js');
-module.exports = function getNodeLogger() {
+import log4js from 'log4js'
+export default function getNodeLogger() {
     const logger = log4js.getLogger();
     log4js.configure({
         appenders: {

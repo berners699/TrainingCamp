@@ -14,5 +14,5 @@ function initController(app) {
     app.use(router.routes()).use(router.allowedMethods());
 }
 
-module.exports = initController;
+export default initController;
 

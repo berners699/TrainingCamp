@@ -1,4 +1,4 @@
-const Controller = require('./Controller')
+import Controller from './Controller'
 class IndexController extends Controller {
     async actionIndex(ctx) {
         // ctx.body = 'hi, koa2!';
@@ -8,4 +8,4 @@ class IndexController extends Controller {
     }
 }
 
-module.exports = IndexController;
+export default IndexController;

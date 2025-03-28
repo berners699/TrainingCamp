@@ -1,10 +1,10 @@
-const koa = require('koa');
+import koa from 'koa'
 
-const config = require('./config');
-const initController = require('./controllers');
-const initRender = require('./utils/render');
-const initMiddleware = require('./middlewares');
-const initLogger = require('./utils/log');
+import config from './config'
+import initController from './controllers'
+import initRender from './utils/render'
+import initMiddleware from './middlewares'
+import initLogger from './utils/log'
 const app = new koa();
 
 initRender(app)
