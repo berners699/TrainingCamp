@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>history router</title>
+</head>
+<body>
+    <div>
+        <!-- <a href="./home.html">home 页面</a>
+        <a href="./about.html">about 页面</a> -->
+        <a href="/home">home 页面</a>
+        <a href="/about">about 页面</a>
+    </div>
+    <div id="routerView"></div>
+</body>
+</html>
+<script>
+    const routes = [{
+        'path': '/home',
+        'component': '<h1>home 页</h1>'
+    }, {
+        'path': '/about',
+        'component': '<h1>about 页</h1>'
+    }]
+    window.addEventListener('DOMContentLoaded', onload)
+    window.addEventListener('popstate', onPopState)
+
+    function onPopState() {
+        console.log('---popstate----', window.location.pathname)
+        const path = window.location.pathname
+        const route = routes.find(route => route.path === path)
+        document.querySelector('#routerView').innerHTML = route?.component || '路由表外的内容'
+    }
+
+
+    function onload(){
+        const lis = document.querySelectorAll('a')
+        lis.forEach(li => {
+            li.onclick = function (e) {
+                console.log('------', e, this.getAttribute('href'))
+                const path = this.getAttribute('href')
+                // 阻止默认跳转事件
+                e.preventDefault();
+                // 修改浏览器的历史记录
+                window.history.pushState(null, null, path);
+
+                // 渲染页面内容
+                onPopState();
+            }
+        })
+    }
+
+    
+
+
+</script>
