@@ -14,6 +14,9 @@ export default {
     Layout,
     Normal,
   },
+  mounted() {
+    console.log('----page----', this.page)
+  }
 };
 </script>
 

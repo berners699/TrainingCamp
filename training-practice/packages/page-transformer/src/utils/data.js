@@ -1,7 +1,8 @@
 export default {
     "api": "mtop.relationrecommend.wirelessrecommend.recommend",
     "data": {
-        "result": [{
+        "result": [
+            {
             "server": "0",
             "flag": "makeup",
             "contextField": "",
