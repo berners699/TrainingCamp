@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "outDir": "./build",
+        "module": "commonjs",
+        "lib": ["ESNext", "DOM"],
+        "noUncheckedIndexedAccess": false,
+        "strictNullChecks": false,
+    },
+    
+}

@@ -1,0 +1,1 @@
+(()=>{"use strict";console.log("hello raw loader"),console.log(3)})();

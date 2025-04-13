@@ -22,7 +22,7 @@ module.exports = class ZipPlugin {
                 type: 'nodebuffer'
             }).then((content) => {
                 const outputPath = path.join(
-                    compilation.options.output.path, 
+                    compilation.options.output.path,
                     this.options.filename + '.zip'
                 );
 

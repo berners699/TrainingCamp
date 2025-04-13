@@ -1,0 +1,15 @@
+.img1 {
+  background: url("dist/sprite.png") no-repeat 0 0 / 645 500);
+}
+.img2 {
+  background: url("dist/sprite.png") no-repeat 156 500 / 26 26);
+}
+.img3 {
+  background: url("dist/sprite.png") no-repeat 127 500 / 29 29);
+}
+.img4 {
+  background: url("dist/sprite.png") no-repeat 82 500 / 45 48);
+}
+.img5 {
+  background: url("dist/sprite.png") no-repeat 0 500 / 82 82);
+}
