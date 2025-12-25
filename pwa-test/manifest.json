@@ -1,0 +1,25 @@
+{
+    "short_name": "PWA",
+    "name": "第一个 PWA",
+    "icons": [
+        {
+            "src": "/images/qrcode.png",
+            "sizes": "256x256",
+            "type": "image/png"
+        },
+        {
+            "src": "/images/qrcode.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/images/qrcode.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ],
+    "start_url": "/index.html",
+    "display": "standalone",
+    "theme_color": "#000",
+    "background_color": "#fff"
+}

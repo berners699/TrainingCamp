@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pwa test</title>
+    <link rel="manifest" href="manifest.json">
+</head>
+<h1>第一個 pwa</h1>
+<button id="pwainstall">insatall pwa</button>
+<img src="/images/intro.jpeg" alt="jpeg">
+
+<body>
+
+</body>
+
+</html>
+<script type="module">
+    const btn = document.getElementById('pwainstall');
+    btn.addEventListener('click', async () => {
+        console.log('----deferredPrompt---', window.deferredPrompt)
+        if (!window.deferredPrompt) return;
+        window.deferredPrompt.prompt();
+        const { outcome } = await window.deferredPrompt.userChoice;
+        console.log(`用户选择结果: ${outcome}`);
+        window.deferredPrompt = null;
+    });
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        console.log('✅ 可安装 PWA，事件已触发');
+        window.deferredPrompt = e;
+    });
+
+    navigator.serviceWorker.register("./sw.js")
+        .then(() => {
+            console.log("sw.js 注册成功");
+        })
+        .catch(e => {
+            console.log("sw.js 注册失败", e);
+        });
+</script>
