@@ -1,0 +1,27 @@
+div {
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    display: flex;
+    transition: all 1s ease-in-out;
+}
+h1 {
+    color: blue;
+    width: 100px;
+}
+p {
+    height: 100px;
+}
+span {
+    background-color: red;
+}
+h3 {
+    height: 100%;
+}
+input {
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    color: #000;
+    border-radius: 50px;
+}
