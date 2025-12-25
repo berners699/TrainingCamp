@@ -1,0 +1,19 @@
+{
+  "name": "webpack-compile-vue3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "cross-env NODE_ENV=development webpack serve -c ./webpack.config.js",
+    "build": "cross-env NODE_ENV=production webpack -c ./webpack.config.js",
+    "rollup-dev": "cross-env NODE_ENV=development rollup -w -c ./rollup.config.js",
+    "rollup-build": "cross-env NODE_ENV=production -c ./rollup.config.js",
+    "vite-dev": "vite",
+    "vite-build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.5.0"
+}
