@@ -12,5 +12,5 @@ console.log(setInterval)
 
 console.log(__dirname)
 console.log(__filename)
-
+console.log(require('./spr.js'))
 //console.log(process)

@@ -18,7 +18,7 @@ if (playerAction != 'rock' && playerAction != 'paper' && playerAction != 'scisso
     } else {
         computerAction = 'paper'
         console.log('电脑出了布')
-        
+
     }
 
     if (computerAction == playerAction) {
@@ -35,3 +35,15 @@ if (playerAction != 'rock' && playerAction != 'paper' && playerAction != 'scisso
         console.log('你赢了')
     }
 }
+// exports 可以挂任何类型的数据
+exports.hello = '123'
+exports.add = function (a, b) {
+    return a + b
+}
+// 上面是导出的对象
+// 下面是导出的任何类型
+// 这里的 module.exports 会覆盖 exports
+module.exports = function minus(a, b) {
+    return a - b;
+}
+// 这里 导出的数据 和 导入的地方是 同一个引用

@@ -27,7 +27,7 @@ function factory(config) {
 
                 // 如果config.then里抛出乐错误
                 .then(config.then)
-                
+
                 // 如果config.catch返回了null，那这整个请求过程其实是不算失败的
                 .catch(config.catch)
         }

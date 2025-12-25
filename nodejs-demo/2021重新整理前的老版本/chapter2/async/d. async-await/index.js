@@ -4,11 +4,7 @@
     console.log('trip')
 })()
 
-
-
-
 async function findJob() {
-
     try {
         // 进行三轮面试
         await interview(1);
@@ -26,16 +22,10 @@ async function findJob() {
             throw e
         }
         console.log('smile')
-
     } catch (e) {
         console.log('cry at ' + e.round)
     }
 }
-
-
-
-
-
 
 /**
  * 进行第round轮面试
@@ -47,13 +37,13 @@ function interview(round) {
                 const error = new Error('failed');
                 error.round = round;
                 reject(error);
-
             } else {
                 resolve('success');
             }
         }, 500)
     })
 }
+
 /**
  * 寻求家人的意见确定要不要接受offer
  */
@@ -64,7 +54,6 @@ function family(name) {
                 const error = new Error('disagree');
                 error.name = name;
                 reject(error);
-
             } else {
                 resolve('agree');
             }

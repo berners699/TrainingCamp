@@ -83,6 +83,7 @@ http
 
         // 如果访问的是根路径，则把游戏页面读出来返回出去
         if (parsedUrl.pathname == '/') {
+            response
             fs.createReadStream(__dirname + '/index.html').pipe(response);
         }
     })

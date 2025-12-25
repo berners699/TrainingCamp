@@ -91,6 +91,7 @@ function checkComplete(buffer) {
 
 for (let k = 0; k < 100; k++) {
     id = Math.floor(Math.random() * LESSON_IDS.length);
+    // 单工通信
     socket.write(encode({ id }));
 }
 

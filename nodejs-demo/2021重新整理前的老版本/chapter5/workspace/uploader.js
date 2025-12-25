@@ -35,7 +35,7 @@ module.exports = function (
 
     compileTask.outputFileSystem = mfs;
 
-    compileTask.run(function(err) {
+    compileTask.run(function (err) {
         if (err) { return }
         const content = mfs.readFileSync('/whatever/data.js')
         fs.writeFileSync(__dirname + '/../business/' + businessName + '/data.js', content);

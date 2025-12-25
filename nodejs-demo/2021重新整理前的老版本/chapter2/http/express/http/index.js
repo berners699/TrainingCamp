@@ -28,7 +28,7 @@ app.get('/game',
             response.send('我不会再玩了！');
             return;
         }
-        
+
         // 通过next执行后续中间件
         next();
 
@@ -71,22 +71,22 @@ app.get('/game',
     function (req, response) {
         const playerAction = response.playerAction;
         const result = game(playerAction);
-        
+
         // 如果这里执行setTimeout，会导致前面的洋葱模型失效
         // 因为playerWon不是在中间件执行流程所属的那个事件循环里赋值的
         // setTimeout(()=> {
-            response.status(200);
-            if (result == 0) {
-                response.send('平局')
+        response.status(200);
+        if (result == 0) {
+            response.send('平局')
 
-            } else if (result == -1) {
-                response.send('你输了')
+        } else if (result == -1) {
+            response.send('你输了')
 
-            } else {
-                response.send('你赢了')
-                response.playerWon = true;
+        } else {
+            response.send('你赢了')
+            response.playerWon = true;
 
-            }
+        }
         // }, 500)
     }
 )
