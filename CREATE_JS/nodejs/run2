@@ -1,0 +1,29 @@
+#!/usr/bin/env node
+const process = require("node:process");
+/* process.stdout.write('Sign: Start')
+process.stdin.pipe(process.stdout) */
+
+const { spawn } = require('node:child_process');
+const ls = spawn('ls', ['-lh', '/usr']);
+
+// ls.stdout 对自己来说进行读，
+// ls.stdin 对主进程来说进行写
+
+// 拉起 run1
+
+ls.stdout.on('data', (data) => {
+  console.log(`stdout: ${data}`);
+});
+// 子进程和主进程互相之间连通起来了
+ls.stdout.pipe(process.stdout);
+
+// 出错的时候写 exio 非 0 
+ls.stderr.on('data', (data) => {
+  console.error(`stderr: ${data}`);
+});
+
+ls.on('close', (code) => {
+  console.log(`child process exited with code ${code}`);
+});
+
+

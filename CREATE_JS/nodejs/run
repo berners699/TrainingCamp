@@ -1,0 +1,5 @@
+#!/usr/bin/env node
+const process = require("node:process");
+// setInterval(() => console.log('hear beat'), 1000)
+console.log(process.argv);
+process.exit(0)

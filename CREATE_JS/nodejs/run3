@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+const process = require("node:process");
+const { spawn } = require('node:child_process');
+
+// 拉起 run1
+const run1 = spawn('./run', []);
+
+// 子进程和主进程互相之间连通起来了
+run1.stdout.pipe(process.stdout);
+
+run1.on('close', (code) => {
+  console.log(`child process exited with code ${code}`);
+})
+
+
