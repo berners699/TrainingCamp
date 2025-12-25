@@ -10,7 +10,7 @@ class Response {
         const stateLine = line.exec(data);
         const list = stateLine[0].split(' ')
         this.statusCode = list[1];
-        
+
         // while ((result = line.exec(data))) {
         //     console.log('--result=--', result);
         // }
@@ -28,11 +28,11 @@ class Response {
             let bodyLine = line.exec(data);
             const start = line.lastIndex;
             //console.log('---bodyLine--', bodyLine)
-            const end = start+parseInt(bodyLine, 16);
+            const end = start + parseInt(bodyLine, 16);
             if (end === 0 || !end) {
                 break;
             }
-            line.lastIndex += (end +1);
+            line.lastIndex += (end + 1);
             this.body = data.slice(start, end);
             console.log('----this.body---', this.body)
             // while ((bodyLine = line.exec(data))) {
