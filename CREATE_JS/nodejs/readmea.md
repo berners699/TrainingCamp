@@ -4,6 +4,9 @@
 通过这个命令，我们可以通过 Node 来写个脚本， 不需要使用 shell 脚本，
 shell 复用性不是特别好， 比如我们想在 Windows 下运行， 那我们就需要写一个 bat 文件。
 
+kill -9 pid 杀死进程， pid 是进程的 ID。
+
+
 # linux 系统包括 mac 系统，他们都有一个文件是否可执行的要求，chmod +x 
 # 统一环境可以使用 docker
 # process 和函数一样，它有输入、输出、和返回值，

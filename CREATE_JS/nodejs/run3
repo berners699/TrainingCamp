@@ -3,12 +3,15 @@ const process = require("node:process");
 const { spawn } = require('node:child_process');
 
 // 拉起 run1
-const run1 = spawn('./run', []);
+const childProcess = spawn('node', ['./run'], {
+  stdio: ['inherit', 'pipe', 'inherit']
+});
 
+process.stdout.write('\x1b[31m')
 // 子进程和主进程互相之间连通起来了
-run1.stdout.pipe(process.stdout);
+childProcess.stdout.pipe(process.stdout);
 
-run1.on('close', (code) => {
+childProcess.on('close', (code) => {
   console.log(`child process exited with code ${code}`);
 })
 
