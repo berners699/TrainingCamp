@@ -31,7 +31,7 @@ function start(char) {
         // 提交文本token
         emit({
             type: 'text',
-            value:  char
+            value: char
         });
         return start;
     }
@@ -58,7 +58,7 @@ function tag(char) {
 
 function closeTag(char) {
     if (char === '>') {
-        //console.log('---closeTag---', tagToken);
+        // console.log('---closeTag---', tagToken);
         emit(tagToken);
         return start;
     } else {
@@ -69,7 +69,7 @@ function closeTag(char) {
 
 function openTag(char) {
     if (char === '>') {
-        //console.log('---openTag---',tagToken);
+        // console.log('---openTag---', tagToken);
         emit(tagToken);
         return start;
     } else if (char === ' ') {
@@ -83,9 +83,9 @@ function openTag(char) {
 function beforeAttribute(char) {
     if (char === ' ') {
         return beforeAttribute;
-        
+
     } else if (char === '>') {
-        //console.log('---beforeAttribute---',tagToken);
+        // console.log('---beforeAttribute---', tagToken);
         emit(tagToken);
         return start;
     } else {
@@ -126,7 +126,7 @@ function afterAttribute(char) {
     if (char === ' ') {
         return beforeAttribute;
     } else if (char === '>') {
-        //console.log('---afterAttribute---', tagToken);
+        // console.log('---afterAttribute---', tagToken);
         emit(tagToken);
         return start;
     } else {
@@ -141,4 +141,4 @@ function setEmitCallback(newEmit) {
 
 }
 
-module.exports = {start, setEmitCallback};
+module.exports = { start, setEmitCallback };

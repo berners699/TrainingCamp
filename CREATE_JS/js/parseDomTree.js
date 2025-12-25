@@ -1,4 +1,4 @@
-const {start, setEmitCallback} = require('./domAnalyze');
+const { start, setEmitCallback } = require('./domAnalyze');
 const css = require('css');
 const options = { source: 'source.css' };
 let styleSheet = null;
@@ -29,9 +29,9 @@ const html = `<html lang="en">
 </head>
 <body>
     <div class="container">
-        <div class="item item1"></div>
+        <div class="item item1" id="app"></div>
         <div class="item item2"></div>
-        <div class="item"></div>
+        <div class="item" id="btn"></div>
     </div>
 </body>
 </html>`
@@ -73,17 +73,18 @@ setEmitCallback(token => {
             console.error('tag missing match')
         } else {
             // layout 的时机---元素结束的时候
-            layout(stack[stack.length - 1])
+            // layout(stack[stack.length - 1])
         }
         // 找到样式标签，将样式标签种的样式应用到对应的元素上。
         if (token.tagName === 'style') {
-            
+
             const content = stack[stack.length - 1].children[0].value;
+            console.log('----content-style--', stack[stack.length - 1].children, content)
             //const content = 'body { font-size: 12px; }'
             const style = css.parse(content, options);
             styleSheet = style;
-            //const ast = JSON.stringify(style, null, '  ');
-            //console.log('--ast---', ast);
+            // const ast = JSON.stringify(style, null, '  ');
+            // console.log('--ast---', ast);
         }
         stack.pop();
     }
@@ -109,7 +110,7 @@ function layout(container) {
             crossStart = 'top';
             crossEnd = 'bottom';
             mainSign = 1;
-            
+
         } else if (container.style?.['flex-direction']?.value === 'row-reverse') {
             mainSize = 'width';
             mainStart = 'right';
@@ -139,7 +140,7 @@ function layout(container) {
         let restSize = parseFloat(container?.style?.[mainSize]?.value);
         let totalFlex = mainSign === 1 ? 0 : parseFloat(container?.style?.[mainSize]?.value ?? 0)
         let itemCount = 0;
-        for(let c of container.children) {
+        for (let c of container.children) {
             if (c.type === 'text') {
                 continue;
             }
@@ -148,7 +149,7 @@ function layout(container) {
                 restSize -= parseFloat(c?.style?.[mainSize]?.value) ?? 0
                 totalFlex += parseFloat(c?.style?.flex?.value) ?? 0
             }
-            
+
         }
         if (totalFlex === 0) {
             //
@@ -171,7 +172,7 @@ function layout(container) {
                 step = restSize / (itemCount + 1);
                 prev = step;
             }
-            for(let c of container.children) {
+            for (let c of container.children) {
                 let childrenWidth = parseFloat(c?.style?.width?.value ?? 0);
                 c.computedStyle[mainStart] = prev;
                 prev += childrenWidth + step;
@@ -180,7 +181,7 @@ function layout(container) {
             let itemWidth = restSize / totalFlex;
             // 当前循环到哪里了
             let prev = 0;
-            for(let c of container.children) {
+            for (let c of container.children) {
                 if (c.type === 'text') {
                     continue;
                 }
@@ -199,17 +200,17 @@ function layout(container) {
         }
         // 处理cross轴
         const containerHeight = parseFloat(container.style[crossSize].value ?? 0)
-        for(let c of container.children) {
+        for (let c of container.children) {
             let align = container.style['align-items'];
-            if(c?.style?.['align-self']) {
+            if (c?.style?.['align-self']) {
                 align = c?.style?.['align-self']
             }
             if (align === 'stretch') {
                 c.computedStyle[crossStart] = 0;
                 c.computedStyle[crossEnd] = containerHeight; // 父容器高度
             } else if (align === 'center') {
-                c.computedStyle[crossStart] = (containerHeight - c.computedStyle[mainSize])/2;
-                c.computedStyle[crossEnd] = (containerHeight - c.computedStyle[mainSize])/2 + c.computedStyle[mainSize];
+                c.computedStyle[crossStart] = (containerHeight - c.computedStyle[mainSize]) / 2;
+                c.computedStyle[crossEnd] = (containerHeight - c.computedStyle[mainSize]) / 2 + c.computedStyle[mainSize];
             } else if (align === 'start') {
                 c.computedStyle[crossStart] = 0;
                 c.computedStyle[crossEnd] = c.computedStyle[mainSize];
@@ -228,19 +229,20 @@ function applyStyle(element) {
     if (!styleSheet) return false;
     // 检查元素是否匹配标签的要求
     let rules = styleSheet.stylesheet.rules;
-    for(let rule of rules) {
-    
-        //console.log('--rule--',rule, element);
+    for (let rule of rules) {
+
         let selectors = rule.selectors[0].split(' ');
+
         const specificity = compoundSelectorMatch(selectors[selectors.length - 1], element);
+        console.log('--rule--', rule, selectors, element, specificity);
         if (specificity) {
             const declarations = rule.declarations;
-            const newSpecificity = specificity.reduce((p, c)=> c + p * 65536, 0);
+            const newSpecificity = specificity.reduce((p, c) => c + p * 65536, 0);
             element.style = element.style || {};
             element.computedStyle = Object.create(element.style);
-            for(let declaration of declarations) {
+            for (let declaration of declarations) {
                 const old = element.style[declaration.property];
-                
+
                 if (!old || old.specificity < newSpecificity) {
                     element.style[declaration.property] = {
                         value: declaration.value,
@@ -248,21 +250,19 @@ function applyStyle(element) {
                     }
                 }
             }
-            //console.log(selectors, '--match--', element);
+            console.log(selectors, '--match--', element);
             //console.log('------stack------', stack)
         }
     }
-    // console.log('---applyStyle-styleSheet--', JSON.stringify(styleSheet, null, 2));
-    // console.log('---applyStyle-element--', element);
 }
 
 function compoundSelectorMatch(selector, element) {
     // class id type 
     let word = null;
     let regExp = /#[a-z]+|\.[a-z]+|[a-z]+/g;
-    let specificity = [0,0,0];// 优先级
-    while(word = regExp.exec(selector)) {
-        //console.log('-word--', word);
+    let specificity = [0, 0, 0];// 优先级
+    while (word = regExp.exec(selector)) {
+        console.log('-word--', word, element);
         const attributes = element.attributes;
 
         if (word[0].charAt(0) === '#') {
@@ -274,7 +274,7 @@ function compoundSelectorMatch(selector, element) {
         } else if (word[0].charAt(0) === '.') {
             //class
             specificity[1] += 1;
-            if(!attributes.class) return false;
+            if (!attributes.class) return false;
             const classList = attributes.class.split(' ');
             if (!classList.includes(word[0].slice(1))) {
                 return false;
@@ -292,9 +292,9 @@ function compoundSelectorMatch(selector, element) {
 
 function complexMatch(selectors, element) {
     //const self
-    while(selectors.length) {
+    while (selectors.length) {
         const selector = selectors.pop();
-        while(!compoundSelectorMatch(element.parent, selector) && element) {
+        while (!compoundSelectorMatch(element.parent, selector) && element) {
             element = element.parent;
         }
         if (!element) {
@@ -307,10 +307,10 @@ function complexMatch(selectors, element) {
 }
 
 let current = start;
-const stack = [{type: 'document',children: []}];
-for(let c of html) {
+const stack = [{ type: 'document', children: [] }];
+for (let c of html) {
     //console.log(c, current.name)
     current = current(c);
 }
-//console.log('----stack---', JSON.stringify(stack, null, 2));
+// console.log('----stack---', JSON.stringify(stack, null, 2));
 

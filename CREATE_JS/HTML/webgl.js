@@ -23,9 +23,10 @@ let newPng = new PNG({
         blue: 0
     }
 })
+// console.log('----newPng---', newPng.data)
 
-var width   = 100
-var height  = 100
+var width = 100
+var height = 100
 var gl = require('gl')(width, height, { preserveDrawingBuffer: true })
 
 var vertShader = gl.createShader(gl.VERTEX_SHADER);
@@ -96,11 +97,11 @@ var vertexBuffer = gl.createBuffer();
 gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
 // 3.向缓存区对象写入数据
 var tempData = new Float32Array([
-    -1,-1,
-    -1,1,
-    1,1,
-    1,-1,
-    -1,-1
+    -1, -1,
+    -1, 1,
+    1, 1,
+    1, -1,
+    -1, -1
 ])
 gl.bufferData(gl.ARRAY_BUFFER, tempData, gl.STATIC_DRAW);
 // 4. 获取变量存储位置

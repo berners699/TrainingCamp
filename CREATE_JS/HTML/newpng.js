@@ -14,23 +14,23 @@ let newPng = new PNG({
 // for(let i=0; i<20000; i++) {
 //     newPng.data[i] = 255;
 // }
-// drawRect(10, 10, 50, 50, [255,255,0,255])
-// newPng.pack().pipe(fs.createWriteStream('./tmp.png'))
+drawRect(10, 10, 50, 50, [255, 255, 0, 255])
+newPng.pack().pipe(fs.createWriteStream('./tmp.png'))
 function drawRect(x1, y1, x2, y2, color) {
-    for(let i=x1; i<=x2; i++) {
-        for(let j=y1; j<=y2; j++) {
-            newPng.data[(j*100 + i)*4] = color[0];
-            newPng.data[(j*100 + i)*4+1] = color[1];
-            newPng.data[(j*100 + i)*4+2] = color[2];
-            newPng.data[(j*100 + i)*4+3] = color[3];
+    for (let i = x1; i <= x2; i++) {
+        for (let j = y1; j <= y2; j++) {
+            newPng.data[(j * 100 + i) * 4] = color[0];
+            newPng.data[(j * 100 + i) * 4 + 1] = color[1];
+            newPng.data[(j * 100 + i) * 4 + 2] = color[2];
+            newPng.data[(j * 100 + i) * 4 + 3] = color[3];
         }
     }
 }
 //newPng.data[450] = 255;
 //newPng.pack().pipe(fs.createWriteStream('./tmp.png'))
 // Create context
-var width   = 100
-var height  = 100
+var width = 100
+var height = 100
 var gl = require('gl')(width, height, { preserveDrawingBuffer: true })
 
 //Clear screen to red

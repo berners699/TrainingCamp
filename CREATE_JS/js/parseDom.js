@@ -1,4 +1,4 @@
-const start = require('./domAnalyze');
+const { start } = require('./domAnalyze');
 
 const html = `<html lang="en">
 <head>
@@ -64,7 +64,7 @@ const html = `<html lang="en">
 </html>`
 
 let current = start;
-for(let c of html) {
+for (let c of html) {
     console.log(c, current.name)
     current = current(c);
 }
