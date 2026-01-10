@@ -182,7 +182,9 @@ const pool = globalThisStatic.map(p => {
         'path': p
     }
 });
-const record = new Set();
+const record = new Map();
+const node = [];
+const edge = [];
 while (pool.length > 0) {
     const { obj, path } = pool.pop();
 
@@ -190,7 +192,11 @@ while (pool.length > 0) {
     if (flag) {
 
         if (!record.has(obj)) {
-            console.log('--path->', path)
+            // console.log('--path->', path)
+            node.push({
+                'id': obj,
+                'label': path
+            })
             const keys = Reflect.ownKeys(obj);
             for (let key of keys) {
                 const descriper = Object.getOwnPropertyDescriptor(obj, key);
@@ -209,11 +215,33 @@ while (pool.length > 0) {
                         'path': `${path}.setter ${key.toString()}`
                     })
                 }
-
             }
-            record.add(obj);
+            record.set(obj, path);
         }
 
+        const keys = Reflect.ownKeys(obj);
+        for (let key of keys) {
+            const descriper = Object.getOwnPropertyDescriptor(obj, key);
+            if (descriper.value) {
+                if (descriper.value === Object.prototype || descriper.value === Function.prototype) {
+                    continue;
+                }
+                edge.push({
+                    'source': record.get(obj),
+                    'target': `${path}.${key.toString()}`
+                })
+            } else {
+                edge.push({
+                    'source': record.get(obj),
+                    'target': `${path}.getter ${key.toString()}`
+                }, {
+                    'source': record.get(obj),
+                    'target': `${path}.setter ${key.toString()}`
+                });
+            }
+        }
     }
-}
 
+}
+// console.log('---node---', node)
+// console.log('---edge---', edge)

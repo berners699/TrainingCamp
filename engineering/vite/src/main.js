@@ -1,3 +1,4 @@
+// 支持自定义 moduleA.js 文件
 // import { str } from "./moduleA.js";
 // console.log("vite..." + str);
 

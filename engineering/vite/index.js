@@ -4,6 +4,7 @@ const path = require("path");
 const compilerSfc = require("@vue/compiler-sfc");
 const compilerDom = require("@vue/compiler-dom");
 const app = new Koa();
+// 创建静态服务
 app.use(async (ctx) => {
   const { url, query } = ctx.request;
 
