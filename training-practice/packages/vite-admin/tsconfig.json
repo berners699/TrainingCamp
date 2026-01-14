@@ -17,7 +17,12 @@
         "types": [
             "vite/client",
             "unocss",
-            "vite-plugin-pages/client"
+            "vite-plugin-pages/client",
+            "vite-plugin-vue-layouts/client",
+            "vue",
+            "vue-i18n",
+            "@intlify/unplugin-vue-i18n/client",
+            "nprogress/client"
         ],
         "paths": {
             "~/*": [

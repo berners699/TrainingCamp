@@ -8,7 +8,7 @@ import { createApp, h } from "vue";
 import { createRouter, createWebHistory } from 'vue-router';
 import { createPinia } from "pinia";
 import App from "./App.vue";
-
+import "nprogress/nprogress.css"
 // const App = {
 //     render() {
 //         return h('div', {}, [
@@ -18,7 +18,11 @@ import App from "./App.vue";
 //         ])
 //     }
 // }
-import routes from "~pages";
+// import routes from "~pages";
+// 来自于 layouts 插件
+import { setupLayouts } from "virtual:generated-layouts";
+import generateRoutes from "virtual:generated-pages";
+const routes = setupLayouts(generateRoutes);
 const router = createRouter({
     history: createWebHistory(),
     routes
@@ -33,7 +37,7 @@ app.use(router);
 // app.use(pinia);
 // 自动加载
 Object.values(import.meta.glob('./modules/*.ts', { eager: true })).forEach((item: any) => {
-    item.install?.({ app })
+    item.install?.({ app, router, isClient: true })
 })
 // import.meta.globEager('./modules/*.ts')
 app.mount('#app');

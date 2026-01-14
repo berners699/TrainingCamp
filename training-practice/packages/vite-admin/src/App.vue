@@ -1,12 +1,12 @@
 <template>
-    <div>{{ num }}</div>
+    <!-- <div>{{ num }}</div>
     <button @click="add">add</button>
     <button @click="router.push('/')">首页</button>
     <button @click="router.push('/about')">关于</button>
     <button @click="user.increment()">{{ user.count }}</button>
     <button>{{ user.doubleCount }}</button>
     <card></card>
-    <cart></cart>
+    <cart></cart> -->
     <router-view></router-view>
 </template>
 <script setup lang="ts">

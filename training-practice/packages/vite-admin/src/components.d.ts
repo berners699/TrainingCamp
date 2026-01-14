@@ -12,17 +12,39 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    Abc: typeof import('./pages/dashboard/components/abc.vue')['default']
+    About: typeof import('./pages/About.vue')['default']
+    App: typeof import('./App.vue')['default']
     Card: typeof import('./components/card.vue')['default']
     Cart: typeof import('./components/cart.vue')['default']
+    Dark: typeof import('./components/Dark.vue')['default']
+    Default: typeof import('./layouts/default.vue')['default']
+    FooterContent: typeof import('./components/footer-content.vue')['default']
+    Login: typeof import('./layouts/login.vue')['default']
+    Main: typeof import('./layouts/main.vue')['default']
+    Navbar: typeof import('./components/navbar.vue')['default']
+    Pages: typeof import('./pages/index.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    SlideMenu: typeof import('./components/slide-menu.vue')['default']
   }
 }
 
 // For TSX support
 declare global {
+  const Abc: typeof import('./pages/dashboard/components/abc.vue')['default']
+  const About: typeof import('./pages/About.vue')['default']
+  const App: typeof import('./App.vue')['default']
   const Card: typeof import('./components/card.vue')['default']
   const Cart: typeof import('./components/cart.vue')['default']
+  const Dark: typeof import('./components/Dark.vue')['default']
+  const Default: typeof import('./layouts/default.vue')['default']
+  const FooterContent: typeof import('./components/footer-content.vue')['default']
+  const Login: typeof import('./layouts/login.vue')['default']
+  const Main: typeof import('./layouts/main.vue')['default']
+  const Navbar: typeof import('./components/navbar.vue')['default']
+  const Pages: typeof import('./pages/index.vue')['default']
   const RouterLink: typeof import('vue-router')['RouterLink']
   const RouterView: typeof import('vue-router')['RouterView']
+  const SlideMenu: typeof import('./components/slide-menu.vue')['default']
 }
