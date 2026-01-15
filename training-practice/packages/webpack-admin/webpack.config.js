@@ -1,21 +1,38 @@
 const path = require('path');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const { VueLoaderPlugin } = require('vue-loader');
 
 module.exports = {
     mode: "development",
-    entry: path.resolve(__dirname, './src/index.js'),
+    entry: path.resolve(__dirname, './src/main.ts'),
     output: {
         path: path.resolve(__dirname, 'dist'),
         filename: 'js/[name].js'
     },
     module: {
-        // rules: [
-        //     {
-        //         test: /\.css$/,
-        //         use: ['style-loader', 'css-loader']
-        //     }
-        // ]
+        rules: [
+            {
+                test: /\.vue$/,
+                use: ['vue-loader']
+            }, {
+                test: /\.css$/,
+                use: ['style-loader', 'css-loader', 'postcss-loader']
+            }, {
+                test: /\.tsx?$/, // ts or tsx
+                exclude: /node_modules/,
+                use: [{
+                    loader: 'ts-loader',
+                    options: {
+                        appendTsSuffixTo: ['\\.vue$']// 用于编译.vue文件时，自动添加ts后缀
+                    }
+                }]
+            }, {
+                test: /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/,
+                type: 'asset',
+                generator: { filename: 'img/[contenthash:8][ext][query]' },
+            },
+        ]
     },
     resolve: {
         alias: {
@@ -25,6 +42,7 @@ module.exports = {
     },
     plugins: [
         new CleanWebpackPlugin(),
+        new VueLoaderPlugin(),
         new HtmlWebpackPlugin({
             templateContent: `
             <!DOCTYPE html>
@@ -35,16 +53,17 @@ module.exports = {
                     <title>webpack admin</title>
                 </head>
                 <body>
-                    <div id="app"></div>
+                    <div id="app">123123213</div>
                 </body>
             </html>`
         })
     ],
     devServer: {
+        port: 9000,
+        historyApiFallback: true,
         static: {
             directory: path.join(__dirname, 'public'),
         },
-        compress: true,
-        port: 9000
+        compress: true
     }
 }
