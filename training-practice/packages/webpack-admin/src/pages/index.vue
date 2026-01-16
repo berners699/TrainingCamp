@@ -1,0 +1,10 @@
+<template>
+    <h1>index page</h1>
+</template>
+<script>
+
+</script>
+<route lang="yaml">
+meta:
+    layout: login
+</route>

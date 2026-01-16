@@ -1,0 +1,4 @@
+- 当我们想使用 composable 函数时，我们通常会这样做：
+- 通过 import 机制，让其他代码可以访问到 composable 函数。
+- 在 composable 函数内部，我们通常会调用其他 composable 函数。
+- 通常，我们会将 composable 函数放在一个单独的文件中，并通过 import 机制让其他代码可以访问到它们。

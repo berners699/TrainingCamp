@@ -1,0 +1,10 @@
+<template>
+    <main>
+        <div>
+            <navbar></navbar>
+            <slide-menu></slide-menu>
+            <router-view></router-view>
+            <footer-content></footer-content>
+        </div>
+    </main>
+</template>
