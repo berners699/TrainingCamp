@@ -14,6 +14,9 @@ const renderOptions = {
     },
     setElementText(el, text) {
         el.textContent = text;
+    },
+    createElement(tag) {
+        return document.createElement(tag);
     }
 }
 
@@ -25,5 +28,12 @@ function ensureRenderer() {
 export function createApp(rootComponent) {
     // console.log(rootComponent);
     // 接收根组件，返回 app实例
-    return ensureRenderer().createApp(rootComponent);
+    const app = ensureRenderer().createApp(rootComponent);
+    const mount = app.mount;
+    app.mount = function (selectorOrContainer) {
+        const container = document.querySelector(selectorOrContainer);
+        mount(container)
+
+    }
+    return app;
 }
