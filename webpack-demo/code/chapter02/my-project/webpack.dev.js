@@ -5,13 +5,13 @@ const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
-    entry: {
-        index: './src/index.js',
+    entry: { // 入口文件配置
+        index: './src/index.js',// 多入口
         search: './src/search.js'
     },
-    output: {
+    output: {   // 出口文件配置
         path: path.join(__dirname, 'dist'),
-        filename: '[name].js'
+        filename: '[name].js', //name是占位符
     },
     mode: 'development',
     module: {
@@ -85,6 +85,6 @@ module.exports = {
     ],
     devServer: {
         contentBase: './dist',
-        hot: true
+        hot: true // 热更新插件
     }
 };

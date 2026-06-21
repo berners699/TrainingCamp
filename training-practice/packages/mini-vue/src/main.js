@@ -4,5 +4,6 @@ import { createApp, h } from 'vue';
 import './style.css'
 import App from './App.vue'
 import router from './mini-router'
-createApp(App).use(router).mount('#app')
+import { Store } from './mini-vuex/store'
+createApp(App).use(Store).use(router).mount('#app')
 
